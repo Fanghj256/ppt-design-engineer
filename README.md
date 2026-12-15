@@ -16,6 +16,8 @@ PPTX 把这三个状态展开成连续三页，整套共五页。你可以直接
 
 ## 开始使用
 
+[查看八款 Agent 的安装目录与试用方法](docs/hosts.md) · [检查解压目录](docs/hosts.md#可选的离线目录检查)
+
 1. 解压 Skill 下载包，把含 `SKILL.md` 的整个 `ppt-design-engineer` 文件夹放入宿主的技能目录。例如在本仓库用 Codex 时，项目目录 [`.agents/skills/`](.agents/skills) 已经就绪。Claude Code 项目可放入 `.claude/skills/`。
 2. 重新打开项目或会话，确认能找到 `ppt-design-engineer`。若宿主只能读取文件，直接让它阅读 [SKILL.md](.agents/skills/ppt-design-engineer/SKILL.md)，保留旁边的资源与脚本。
 3. 给它材料和场景。没有指定格式时，它会先问你在哪里放映。有固定模板就直接试排，没有模板可以比较几种方向。

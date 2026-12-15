@@ -5,9 +5,19 @@ from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 
 from tools.build_release import SKILL, ROOT, package
+from tools.check_install import check_install
 
 
 class PackageTest(unittest.TestCase):
+    def test_extracted_release_passes_install_check(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "安装测试"
+            package(dest)
+            with ZipFile(dest / "ppt-design-engineer.zip") as archive:
+                archive.extractall(dest)
+            self.assertEqual(check_install(dest / SKILL.name), [])
+            self.assertTrue(any("多套" in msg for msg in check_install(dest)))
+
     def test_self_contained_skill(self):
         with tempfile.TemporaryDirectory() as tmp:
             package(Path(tmp))
