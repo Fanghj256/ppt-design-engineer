@@ -25,6 +25,8 @@ class PackageTest(unittest.TestCase):
                 files = set(archive.namelist())
                 for path in ["LICENSE", "SKILL.md", "assets/deck-stage.js",
                              "assets/deck-editor.js", "references/editor.md",
+                             "references/pptx-export.md", "scripts/export_capture.cjs",
+                             "scripts/export_pptx.py",
                              "licenses/garden-skills.txt", "licenses/frontend-slides.txt",
                              "scripts/check_pptx.py"]:
                     self.assertIn(f"{SKILL.name}/{path}", files)

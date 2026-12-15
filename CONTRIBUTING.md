@@ -34,6 +34,10 @@ node tests/editor.cjs msedge
 
 编辑器试用稿是 `output/rain.edit.html`。单独发布这份可编辑文件，保留其他两套纯放映用 HTML 的独立下载。
 
+按[转稿说明](.agents/skills/ppt-design-engineer/references/pptx-export.md)安装可选依赖。运行 Python 全套测试前设置 `PPTX_EXPORT_CHANNEL` 为 `chrome` 或 `msedge`，启用浏览器改字、调序、纯稿下载和 PPTX 转稿的联合检查。未设置时会跳过这些测试。
+
+发布《三色印样》时，在仓库根目录运行 `python .agents/skills/ppt-design-engineer/scripts/export_pptx.py tests/fixtures/export/index.html --out output/inks`。检查成品后仅将 `output/inks/deck.pptx` 以 `inks.pptx` 的名字发布，校样和报告留在本地。
+
 ## 改动 Skill 后的对话检查
 
 | 试用请求 | 预期行为 |
