@@ -1,0 +1,17 @@
+# Local source notes and draft research may contain private sharing links.
+/ppt_skill 调研视频解读.md
+/docs/2026-12-14_*.md
+/docs/2026-12-15_交互式HTML-PPT主体选型建议.md
+/.local/
+/.worktrees/
+/output/
+/tmp/
+.env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
+*.pyc
+~$*
+.DS_Store
+Thumbs.db
