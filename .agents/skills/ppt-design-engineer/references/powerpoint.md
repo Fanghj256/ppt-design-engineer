@@ -15,7 +15,9 @@
 1. 在固定舞台尺寸下逐页激活，等字体、图片、图表和动画稳定，隐藏控制条。保存每个目标状态的参考截图。默认取讲解完成态，关键推演可分成连续页，记录源页与步骤对应关系。
 2. 可按 [PPTAgent](https://github.com/icip-cas/PPTAgent/tree/main/skills/pptagent) 的工作流试转、渲染和复查。Slidev 项目先确认本地版本支持 [可编辑导出](https://sli.dev/guide/exporting#editable-pptx)，再用 `slidev export --format pptx-editable --with-clicks false`。需要展开点击步骤时移除最后两个参数。普通 `--format pptx` 输出图片页，可编辑模式也要查逐页回退日志。
 3. 工具不适用或丢失对象时，参考 [Huashu Design](https://github.com/alchaincyf/huashu-design/blob/43dc901889c24750a5661fd8defdd98695c57155/references/pptx-from-rendered-html.md)，按浏览器实际渲染的元素边界减去舞台原点，等比映射到幻灯片。记录字体、换行、层叠和裁剪，用上面的原生工具重建。优先调整字框内边距、行距和字体回退，保留原文。
-4. 复杂滤镜、Canvas、三维等无法还原时，只截取该区域的清晰静帧。分离可编辑标签，避免底图重复文字。保留 HTML 中的互动，列出静态替代项。遇到整页截图回退，重建该页的文字、表格和独立图片。
+4. 复杂图表、渐变、滤镜、Canvas、三维等难以还原时，只截取该区域的清晰静帧。分离可编辑标签，避免底图重复文字。保留 HTML 中的互动，列出静态替代项。遇到整页截图回退，重建该页的文字、表格和独立图片。
+
+可查看[第 01 套示例的双格式实现](https://github.com/Fanghj256/ppt-design-engineer/tree/main/examples/01-type)。它将网页里的三种排版状态展开成三页，保留可编辑的标题与正文。该示例按显式换行测量，自动折行、旋转文字与复杂图表需要单独处理。
 
 ## 验收与交付
 
