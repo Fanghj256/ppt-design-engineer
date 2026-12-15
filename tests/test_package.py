@@ -24,6 +24,7 @@ class PackageTest(unittest.TestCase):
             with ZipFile(Path(tmp) / "ppt-design-engineer.zip") as archive:
                 files = set(archive.namelist())
                 for path in ["LICENSE", "SKILL.md", "assets/deck-stage.js",
+                             "assets/deck-editor.js", "references/editor.md",
                              "licenses/garden-skills.txt", "licenses/frontend-slides.txt",
                              "scripts/check_pptx.py"]:
                     self.assertIn(f"{SKILL.name}/{path}", files)

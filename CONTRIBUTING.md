@@ -27,7 +27,12 @@ node tests/stage.cjs chrome
 node tests/stage.cjs msedge
 node examples/02-transit/test.cjs chrome --bundled
 node examples/02-transit/test.cjs msedge --bundled
+node tests/editor-example.cjs
+node tests/editor.cjs chrome
+node tests/editor.cjs msedge
 ```
+
+编辑器试用稿是 `output/rain.edit.html`。单独发布这份可编辑文件，保留其他两套纯放映用 HTML 的独立下载。
 
 ## 改动 Skill 后的对话检查
 

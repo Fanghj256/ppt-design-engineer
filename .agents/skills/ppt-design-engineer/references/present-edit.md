@@ -1,5 +1,7 @@
 # 演讲控制、四种编辑方式与跨页返工
 
+若用户只想在本地改文字和调页序，优先读[单文件网页改稿](editor.md)。内置可选组件支持标记过的纯文本、撤销、整页移动与导出。以下的设计工具、批注与圈选需要对应宿主或另行实现。
+
 参考大师的 AI 小灶的[进阶讲解](https://vupyskvyxk.feishu.cn/wiki/IouWw3ihmihAsXkNILdc6DZ2nhc#Xt2rd5xqcorgNGxtfQDcutomnxb)、[Claude Design 编辑教程](https://vupyskvyxk.feishu.cn/wiki/IouWw3ihmihAsXkNILdc6DZ2nhc#Jt14ddbt5oYAs8xQEO8cyxX3nLc)和[HTML PPT 的缺陷与补救](https://vupyskvyxk.feishu.cn/wiki/IouWw3ihmihAsXkNILdc6DZ2nhc#Rqq6d1CQ3oqMuDxJT3hckuyYnZe)。以下给出网页演示稿中的对应设计与操作。Claude Design 的编辑工具不会随任意 HTML 文件自动附带。
 
 ## 讲者怎样控制演示

@@ -2,11 +2,13 @@
 
 一个从真实材料出发的演示设计 Skill。给它一份讲稿、论文或产品资料，先用最难讲的一页试设计，再决定整套怎么做。可以交付离线 HTML、原生 PPTX，或两种都要。
 
-**[下载 Skill](https://github.com/Fanghj256/ppt-design-engineer/releases/download/v0.1.0/ppt-design-engineer.zip)**　·　[试放单文件 HTML](https://github.com/Fanghj256/ppt-design-engineer/releases/download/v0.1.0/01-type.html)　·　[下载可编辑 PPTX](https://github.com/Fanghj256/ppt-design-engineer/releases/download/v0.1.0/01-type.pptx)　·　[查看设计流程](.agents/skills/ppt-design-engineer/SKILL.md)
+**[下载稳定版 Skill](https://github.com/Fanghj256/ppt-design-engineer/releases/download/v0.1.0/ppt-design-engineer.zip)**　·　[试用新版 Skill 和编辑器](https://github.com/Fanghj256/ppt-design-engineer/releases/tag/v0.2.0-alpha.1)　·　[查看设计流程](.agents/skills/ppt-design-engineer/SKILL.md)
 
 ![第 01 套作品《先读哪一行？》。左侧是拆成两行的问题，右侧的月字映在水中。](examples/01-type/opening.png)
 
 ### 01　先读哪一行？
+
+[试放单文件 HTML](https://github.com/Fanghj256/ppt-design-engineer/releases/download/v0.1.0/01-type.html) · [下载可编辑 PPTX](https://github.com/Fanghj256/ppt-design-engineer/releases/download/v0.1.0/01-type.pptx)
 
 同一首短诗，三种排版。打开下载的 HTML，按方向键进入第二页，再按两次，看错开的诗句如何对齐、诗题怎样从正文中显出来。退一步可以回看。按 Home 回到开头，F 尝试全屏。
 
@@ -21,6 +23,10 @@ PPTX 把这三个状态展开成连续三页，整套共五页。你可以直接
 [下载离线 HTML](https://github.com/Fanghj256/ppt-design-engineer/releases/download/v0.2.0-alpha.1/02-transit.html) · [查看试算规则与源码](examples/02-transit/README.md)
 
 第 3 页点一次「＋」，把公交发车时间从 08:00 调到 08:01。用这份虚构时刻表试一试，为什么晚发一分钟，最后却晚到十二分钟？按 Esc 离开控件，翻到下一页对照两趟行程。
+
+### 试用网页编辑器
+
+下载[《雨后的校园》可编辑练习稿](https://github.com/Fanghj256/ppt-design-engineer/releases/download/v0.2.0-alpha.1/rain.edit.html)，用桌面浏览器打开，按 **E** 改虚线框内的文字，试试整页移动和撤销。选「保存可编辑稿」下载一份能继续修改的文件，或选「导出纯放映稿」移除编辑工具。**刷新和退出不会自动保存。** [接入与交付说明](.agents/skills/ppt-design-engineer/references/editor.md)
 
 ## 开始使用
 
@@ -46,7 +52,7 @@ PPTX 把这三个状态展开成连续三页，整套共五页。你可以直接
 | 现场没网，或只收 PPTX | 网页可以使用[离线舞台](.agents/skills/ppt-design-engineer/references/html-stage.md)。办公文稿优先[原生制作](.agents/skills/ppt-design-engineer/references/powerpoint.md)，转稿时优先保真，尽量保留可编辑对象 |
 | 交付前又要改一页 | 按[改稿指南](.agents/skills/ppt-design-engineer/references/present-edit.md)局部修改，复查关联结论、步骤和[最终文件](.agents/skills/ppt-design-engineer/references/acceptance.md) |
 
-**v0.1 的范围**　提供设计指令、按需读取的参考资料、网页放映组件、PPTX 结构检查脚本与一套双格式示例。查资料、生图、生成文件和实际渲染取决于宿主工具。示例脚本只处理本套样稿。通用转换器、内嵌编辑器和多端兼容测试仍待开发。
+**版本范围**　v0.1.0 稳定版含设计指令、按需读取的参考资料、网页放映组件和 PPTX 结构检查工具。v0.2.0-alpha.1 新增可选的网页编辑器。查资料、生图、生成文件和实际渲染取决于宿主工具。第 01 套的 PPTX 脚本只适用于本套样稿。
 
 ## 社区来源与许可
 
