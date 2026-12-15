@@ -48,6 +48,6 @@ document.addEventListener('stepchange', ({ detail }) => {
 });
 ```
 
-启用系统「减少动态效果」时，舞台关闭页内 CSS 动画和过渡。请确保静态样式可读，视频和 JS 动画自行处理。交付前断网双击文件，实测逐步前进、跨页回退、刷新、控件点击与全屏。触控和翻页笔需在目标设备另测。
+启用系统「减少动态效果」时，舞台关闭页内 CSS 动画和过渡。请确保静态样式可读，视频和 JS 动画自行处理。交付前断网双击文件，实测逐步前进、跨页回退、刷新、控件点击与全屏。内嵌预览可能拒绝全屏请求，此时在独立浏览器打开，使用浏览器菜单中的全屏功能。触控和翻页笔需在目标设备另测。
 
 改编自 [Zara Zhang 的 frontend-slides](https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/bold-template-pack/deck-stage.js)，保留自定义元素、缩放、页面标记与导航接口，增加分步、进度恢复和全屏。此版省略原浮层、讲稿通信和打印导出，不含编辑器或双屏控制。[MIT 许可](../licenses/frontend-slides.txt)随脚本保留。
