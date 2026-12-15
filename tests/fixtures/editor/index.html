@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雨后的校园</title>
+  <style>
+    deck-stage:not(:defined) { visibility:hidden }
+    section { padding:164px; background:#eff5ec; color:#173f39; font:46px/1.6 system-ui,sans-serif }
+    section::before { content:attr(data-screen-label); color:#276960; font-size:32px }
+    h1 { margin:80px 0 44px; font-size:94px; line-height:1.25 }
+    p { max-width:28em; white-space:pre-wrap }
+    #yard { background:#153932; color:#f0f4df }
+    #yard::before { color:#b3e4cb }
+    #yard[data-step="0"] p, #yard[data-step="1"] p:last-child { visibility:hidden }
+  </style>
+</head>
+<body>
+<deck-stage data-deck-id="rain">
+  <section id="gate" data-label="校门">
+    <h1 data-edit="title">雨停了，水去了哪里？</h1>
+    <p>从校门走到花园，沿途看看脚下的地面。</p>
+  </section>
+  <section id="yard" data-label="操场" data-steps="2">
+    <h1 data-edit="title">跑道旁的两条水路</h1>
+    <p data-edit="drain">一部分水顺着坡道流向排水沟。</p>
+    <p data-edit="soil">另一部分慢慢渗进草地。</p>
+  </section>
+  <section id="garden" data-label="花园">
+    <h1 data-edit="title">下次下雨，再走一遍。</h1>
+    <p>哪些地方的积水先消失？</p>
+  </section>
+</deck-stage>
+<template data-deck-private>讲者提示：先请听众猜一猜。</template>
+<!-- LICENSE -->
+<script data-deck-editor>/* EDITOR */</script>
+<script>/* STAGE */</script>
+</body>
+</html>
