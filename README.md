@@ -1,20 +1,47 @@
 # PPT Design Engineer
 
-从真实稿件出发，设计适合演讲、阅读和现场演示的幻灯片。让内容决定画面，用户决定交付格式。
+一个从真实材料出发的演示设计 Skill。给它一份讲稿、论文或产品资料，先用最难讲的一页试设计，再决定整套怎么做。可以交付离线 HTML、原生 PPTX，或两种都要。
 
-**开发预览** · 已有真实内容选样、离线 HTML 放映组件、原生 PPTX 制作指南和结构检查工具。
+**[下载 Skill](https://github.com/Fanghj256/ppt-design-engineer/releases/download/v0.1.0/ppt-design-engineer.zip)**　·　[试放单文件 HTML](https://github.com/Fanghj256/ppt-design-engineer/releases/download/v0.1.0/01-type.html)　·　[下载可编辑 PPTX](https://github.com/Fanghj256/ppt-design-engineer/releases/download/v0.1.0/01-type.pptx)　·　[查看设计流程](.agents/skills/ppt-design-engineer/SKILL.md)
 
-![先读哪一行？中文排版习作](examples/01-type/opening.png)
+![第 01 套作品《先读哪一行？》。左侧是拆成两行的问题，右侧的月字映在水中。](examples/01-type/opening.png)
 
-克隆仓库后双击[第 01 套样稿](examples/01-type/index.html)。按方向键前进或后退，第二页可以对照同一首诗的三种排版。
+### 01　先读哪一行？
 
-- [项目 Skill](.agents/skills/ppt-design-engineer/SKILL.md)
-- [放映组件](.agents/skills/ppt-design-engineer/references/html-stage.md)
-- [原生 PowerPoint 与 HTML 转稿](.agents/skills/ppt-design-engineer/references/powerpoint.md)
-- [视觉灵感与前端资源](.agents/skills/ppt-design-engineer/references/visual-resources.md)
-- [从三维素材到放映](.agents/skills/ppt-design-engineer/references/3d-workflow.md)
-- [讲解控制与四种改稿方式](.agents/skills/ppt-design-engineer/references/present-edit.md)
+同一首短诗，三种排版。打开下载的 HTML，按方向键进入第二页，再按两次，看错开的诗句如何对齐、诗题怎样从正文中显出来。退一步可以回看。按 Home 回到开头，F 尝试全屏。
 
-欢迎通过 Issues 分享可公开的复现材料，通过拉取请求参与开发。请勿提交个人讲稿、密钥或未经授权的素材。
+<img src="examples/01-type/step2.png" width="49%" alt="标题放大，行首对齐，旁边标注字号"> <img src="examples/01-type/poem.png" width="49%" alt="夜色中的一轮月，右侧是船和水波，左侧是完整的诗">
 
-[MIT](LICENSE) · 设计方法参考 [Garden · web-design-engineer](https://github.com/ConardLi/garden-skills/tree/bd5d426380cf7cded41104f271a819be55c6068b/skills/web-design-engineer)。放映组件改编自 [Frontend Slides](https://github.com/zarazhangrui/frontend-slides)。[上游许可](.agents/skills/ppt-design-engineer/licenses)随 Skill 提供。
+PPTX 把这三个状态展开成连续三页，整套共五页。你可以直接改标题和诗句，插画与标尺保留为图片。[查看两种格式的制作代码和实测范围](examples/01-type/README.md)
+
+## 开始使用
+
+1. 解压 Skill 下载包，把含 `SKILL.md` 的整个 `ppt-design-engineer` 文件夹放入宿主的技能目录。例如在本仓库用 Codex 时，项目目录 [`.agents/skills/`](.agents/skills) 已经就绪。Claude Code 项目可放入 `.claude/skills/`。
+2. 重新打开项目或会话，确认能找到 `ppt-design-engineer`。若宿主只能读取文件，直接让它阅读 [SKILL.md](.agents/skills/ppt-design-engineer/SKILL.md)，保留旁边的资源与脚本。
+3. 给它材料和场景。没有指定格式时，它会先问你在哪里放映。有固定模板就直接试排，没有模板可以比较几种方向。
+
+> 用 ppt-design-engineer 读附件，给大一同学做一次 8 分钟的课堂汇报。教室没网，交付 HTML。先拿最难的对比页做两个视觉样稿，等我选。
+
+> 参考第 01 套作品的中文排版，用学院模板做一份 PPTX。评委需要修改表格，保留原始数据。时间紧，直接做完。
+
+> 这是产品拆解稿，现场可用浏览器，客户还要一份 PPTX。帮我判断哪处值得做旋转展示，说明断网时怎么讲。
+
+## 设计时怎么取舍
+
+| 遇到的问题 | Skill 会怎么做 |
+|---|---|
+| 稿子长、重点散 | 在保留事实和归属的前提下梳理讲述顺序。用真实正文做可查看的 V0，默认确认后再展开 |
+| 只有主题，想不出风格 | 分别决定构图、密度、动效、素材和品牌还原程度。[设计判断与样例](.agents/skills/ppt-design-engineer/references/design.md) |
+| 讲者需要反复指向同一处 | 提出能讲清差异的[交互方案](.agents/skills/ppt-design-engineer/references/visual-resources.md)，必要时查找[三维素材](.agents/skills/ppt-design-engineer/references/3d-workflow.md)。静态图已经清楚就保留静态 |
+| 现场没网，或只收 PPTX | 网页可以使用[离线舞台](.agents/skills/ppt-design-engineer/references/html-stage.md)。办公文稿优先[原生制作](.agents/skills/ppt-design-engineer/references/powerpoint.md)，转稿时优先保真，尽量保留可编辑对象 |
+| 交付前又要改一页 | 按[改稿指南](.agents/skills/ppt-design-engineer/references/present-edit.md)局部修改，复查关联结论、步骤和[最终文件](.agents/skills/ppt-design-engineer/references/acceptance.md) |
+
+**v0.1 的范围**　提供设计指令、按需读取的参考资料、网页放映组件、PPTX 结构检查脚本与一套双格式示例。查资料、生图、生成文件和实际渲染取决于宿主工具。示例脚本只处理本套样稿。通用转换器、内嵌编辑器和多端兼容测试仍待开发。
+
+## 社区来源与许可
+
+设计方法以 [Garden · web-design-engineer](https://github.com/ConardLi/garden-skills/tree/bd5d426380cf7cded41104f271a819be55c6068b/skills/web-design-engineer) 为主。放映组件改编自 [Frontend Slides](https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/bold-template-pack/deck-stage.js)，加入逐步回退、进度恢复和减少动态效果支持。
+
+中文编辑设计参考[归藏](https://github.com/op7418/guizang-ppt-skill)，分步聚焦参考 [DynamicDecks](https://pjhprojects.github.io/dynamic-decks-skill/#9)，原生对象拆分参考 [PPT Master](https://github.com/hugohe3/ppt-master)，素材与编辑线索来自[大师的 AI 小灶](https://vupyskvyxk.feishu.cn/wiki/IouWw3ihmihAsXkNILdc6DZ2nhc)。这些项目提供方法和案例，未打包其模板或素材。
+
+[MIT 许可证](LICENSE) · [上游版权声明](.agents/skills/ppt-design-engineer/licenses) · [参与开发](CONTRIBUTING.md)
