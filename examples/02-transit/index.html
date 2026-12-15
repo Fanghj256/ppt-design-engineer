@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>少等一班车，能省几分钟？</title>
+<style>
+:root {
+  --ink: #071d36;
+  --paper: #f4f5ee;
+  --blue: #124ce3;
+  --sun: #ffda21;
+  --mist: #b8cbe0;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+deck-stage:not(:defined) { visibility: hidden }
+section {
+  padding: 0 108px;
+  color: var(--ink);
+  background: var(--paper);
+  font: 600 38px/1.3 "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+h1,h2,p { margin: 0 }
+h2 { font-size: 92px; font-weight: 900; letter-spacing: -.04em; margin-top: 48px }
+header {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  height: 142px;
+  border-bottom: 4px solid;
+  font-size: 34px;
+}
+header svg { width: 166px; height: 68px }
+header span { margin-left: auto; font-size: 30px }
+header b { font: bold 32px Arial, sans-serif; border-left: 3px solid; padding-left: 26px }
+.num { font: 700 1em/1 Arial, sans-serif; letter-spacing: -.035em }
+#try { background: var(--ink); color: var(--paper) }
+#try header svg, #try strong { color: var(--sun) }
+button {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: 3px solid currentColor;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 82px;
+}
+button:hover:enabled { color: var(--ink); background: var(--sun); border-color: var(--sun) }
+button:disabled { opacity: .4; cursor: default }
+:focus-visible { outline: 5px dashed var(--paper); outline-offset: 7px }
+#reset { position: absolute; top: 211px; right: 108px; gap: 17px; padding: 0 29px; font-size: 35px }
+.controls { display: flex; align-items: center; margin-top: 64px; gap: 28px }
+.controls button { width: 82px; font: 57px/1 Arial, sans-serif }
+#time { font-size: 84px; width: 224px; text-align: center }
+.ruler { position: relative; flex: 1; height: 98px; margin-left: 48px }
+input {
+  appearance: none;
+  margin: 0;
+  width: calc(100% + 48px);
+  position: absolute;
+  left: -24px;
+  height: 64px;
+  background: transparent;
+  cursor: pointer;
+  z-index: 1;
+}
+input::-webkit-slider-thumb {
+  appearance: none; background: var(--sun); border: 7px solid var(--ink);
+  border-radius: 50%; width: 48px; height: 48px; box-shadow: 0 0 0 4px var(--sun);
+}
+input::-moz-range-thumb {
+  background: var(--sun); border: 7px solid var(--ink);
+  border-radius: 50%; width: 34px; height: 34px; box-shadow: 0 0 0 4px var(--sun);
+}
+.ticks { position: absolute; inset: 28px 0 auto; height: 8px; background: var(--mist) }
+.ticks i { position: absolute; height: 26px; width: 4px; background: inherit; top: -9px; margin-left: -2px }
+.ruler span { position: absolute; top: 70px; font-size: 34px; color: var(--mist) }
+.ruler span:nth-of-type(2) { left: 40%; transform: translateX(-50%); color: var(--sun) }
+.ruler span:last-child { right: 0 }
+#platform { display: block; margin-top: 40px; width: 100% }
+#platform text { fill: var(--mist); font-size: 38px; text-anchor: middle }
+#platform .selected, #platform #arrival { fill: var(--sun) }
+#platform .selected { font-weight: 900 }
+.result {
+  position: absolute; inset: auto 0 0;
+  display: flex; align-items: center;
+  height: 214px; padding: 0 108px; gap: 26px;
+  background: var(--sun); color: var(--ink);
+  font-size: 45px; font-weight: 800;
+}
+.result .num { font-size: 110px }
+.result svg { margin: 0 22px }
+.result span:nth-child(3) { margin-right: auto }
+#opening { background: var(--sun) }
+#opening h1 { font-size: 148px; line-height: 1.15; letter-spacing: -.055em; font-weight: 950; margin: 130px 0 74px -6px }
+#opening p { font-size: 48px; font-weight: 700 }
+#opening .hero { position: absolute; right: 0; bottom: 0; width: 944px }
+#opening .route { display: flex; align-items: center; gap: 24px; font-size: 39px; position: absolute; bottom: 100px }
+#opening .route svg { width: 56px; height: 56px }
+#schedule h2 span, #compare h2 span { color: var(--blue) }
+.stops { width: 100%; display: block; margin: 60px 0 66px }
+.stops text { fill: var(--ink); font-size: 48px; font-weight: 800 }
+.stops .leg { font-size: 40px; font-weight: 600; text-anchor: middle }
+.stops .station { text-anchor: middle }
+.schedule-grid { display: grid; grid-template-columns: 57% auto; gap: 95px; align-items: center }
+table { width: 100%; border-collapse: collapse; text-align: left }
+th,td { padding: 16px 24px }
+th { font-size: 35px; color: white; background: var(--blue) }
+td { font: bold 63px Arial, sans-serif; border-bottom: 3px solid var(--ink) }
+.schedule-grid p { font-size: 41px; line-height: 1.55; font-weight: 600 }
+.schedule-grid p b { display: block; margin-bottom: 16px; font-size: 50px; font-weight: 900 }
+mark { color: var(--ink); background: linear-gradient(transparent 56%,var(--sun) 56%) }
+#compare svg.chart { margin-top: 52px; display: block; width: 100% }
+.chart text { font-weight: 700; fill: var(--ink); font-size: 42px }
+.chart .time { font-size: 56px; font-family: Arial, sans-serif }
+.chart .bar { fill: white; font-size: 36px; text-anchor: middle }
+.chart .axis { font-size: 35px; text-anchor: middle }
+#compare p { border-top: 4px solid; padding-top: 40px; font-size: 51px; font-weight: 800 }
+#close { background: var(--blue); color: white }
+#close h2 { margin-top: 76px; font-size: 108px; line-height: 1.18 }
+#close h2 span { color: var(--sun) }
+#close p { margin-top: 53px; font-size: 47px; line-height: 1.55 }
+#close .step-chart { position: absolute; width: 890px; top: 246px; right: 85px }
+.step-chart text { fill: white; font-weight: 700; font-size: 37px }
+.step-chart .at { fill: var(--sun); font: 700 68px Arial,sans-serif }
+#close footer { position: absolute; bottom: 0; left: 0; width: 100%; display: flex; align-items: center; gap: 38px; background: var(--sun); color: var(--ink); height: 202px; padding: 0 108px; font-size: 57px; font-weight: 850 }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <rect width="9" height="16" fill="var(--sun)"/>
+    </pattern>
+    <path id="arrow" d="M4 32H60 M36 8L60 32 36 56" fill="none" stroke="currentColor" stroke-width="9"/>
+    <g id="bus" fill="currentColor">
+      <path fill-rule="evenodd" d="M7 48V14Q7 4 18 4H46Q57 4 57 14V48Q57 54 52 54V60H43V54H21V60H12V54Q7 54 7 48 M14 16H50V35H14Z M21 9H43V12H21Z M21 44a4 4 0 1 0-8 0 4 4 0 1 0 8 0 M51 44a4 4 0 1 0-8 0 4 4 0 1 0 8 0"/>
+      <path d="M0 19H5V32H0ZM59 19H64V32H59Z"/>
+    </g>
+    <g id="rail" fill="currentColor">
+      <path fill-rule="evenodd" d="M8 40V17Q8 3 32 3T56 17V40Q56 51 44 51H20Q8 51 8 40 M14 17V33H30V17Z M34 17V33H50V17Z M24 9H40V12H24Z M22 42a4 4 0 1 0-8 0 4 4 0 1 0 8 0 M50 42a4 4 0 1 0-8 0 4 4 0 1 0 8 0"/>
+      <path d="M20 48H27L16 62H7ZM44 48H37L48 62H57ZM16 55H48V59H16Z"/>
+    </g>
+    <g id="sign">
+      <use href="#bus"/><use href="#arrow" transform="translate(69 14) scale(.55)"/><use href="#rail" x="110"/>
+    </g>
+  </defs>
+</svg>
+<deck-stage data-deck-id="transit">
+  <section id="opening" data-label="少等一班车，能省几分钟？">
+    <header><svg viewBox="0 0 174 64" aria-hidden="true"><use href="#sign"/></svg>双桥站换乘指南<span>教学用虚构时刻表</span><b>01 / 05</b></header>
+    <h1>少等一班车，<br>能省几分钟？</h1>
+    <p>从一趟晚发一分钟的公交说起</p>
+    <div class="route">槐园<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#arrow"/></svg>双桥<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#arrow"/></svg>东港</div>
+    <svg class="hero" viewBox="0 0 944 920" aria-hidden="true">
+      <!-- Elevated tracks converge toward the rear of the train. -->
+      <path fill="var(--ink)" d="M944 603L80 920H944Z"/>
+      <path fill="var(--paper)" d="M944 630L233 920H330ZM944 640L635 920H740Z"/>
+      <path fill="var(--blue)" d="M944 397L609 122 669 722 944 609Z"/>
+      <path fill="var(--ink)" d="M944 483L610 331 640 527 944 543Z M944 596L668 660 589 788 944 616Z"/>
+      <path fill="var(--paper)" d="M944 568L677 574V610L944 572Z M944 411L666 218 689 273 944 420Z"/>
+      <path fill="var(--blue)" d="M780 354L824 377V620L780 637Z M888 421L909 432V602L888 612Z"/>
+      <path stroke="var(--ink)" stroke-width="7" fill="none" d="M783 634V362L823 385V628M803 375V632 M888 610V434L909 444V607M898 441V610"/>
+      <path stroke="var(--blue)" stroke-width="9" d="M746 344V560 M857 410V551 M929 463V553"/>
+      <path fill="var(--ink)" d="M183 646H662V754Q662 790 620 790H225Q183 790 183 754Z"/>
+      <path fill="var(--blue)" d="M112 316Q112 98 295 98H550Q733 98 733 316V645Q733 729 649 729H196Q112 729 112 645Z"/>
+      <path fill="var(--ink)" d="M150 320Q150 138 300 138H545Q695 138 695 320V445Q695 512 628 512H217Q150 512 150 445Z"/>
+      <path fill="var(--paper)" d="M181 317Q181 275 220 275H405V469H224Q181 469 181 426Z M440 275H625Q664 275 664 317V426Q664 469 621 469H440Z"/>
+      <path fill="#a0c4ff" d="M323 275H375L239 469H224Q205 469 195 459Z M571 275H625L489 469H440V462Z M664 310V343L577 469H554Z"/>
+      <g fill="none" stroke="var(--ink)" stroke-width="9"><path d="M232 473L342 406M285 406H390M486 473L596 406M539 406H644"/></g>
+      <text fill="var(--sun)" x="422" y="235" text-anchor="middle" font-size="66" font-weight="900" letter-spacing="12">东港</text>
+      <path fill="var(--paper)" d="M112 574H733V610H112Z"/>
+      <g stroke="var(--ink)" stroke-width="18" fill="var(--sun)">
+        <circle cx="229" cy="592" r="55"/><circle cx="616" cy="592" r="55"/>
+      </g>
+      <path stroke="var(--ink)" stroke-width="12" d="M356 645H489 M356 670H489 M356 695H489"/>
+      <rect x="370" y="740" width="105" height="31" fill="#7e95ab"/>
+    </svg>
+  </section>
+  <section id="schedule" data-label="路线与时刻表">
+    <header><svg viewBox="0 0 174 64" aria-hidden="true"><use href="#sign"/></svg>槐园至东港<span>教学用虚构时刻表</span><b>02 / 05</b></header>
+    <h2>公交发车后，<span>10 分钟</span>到列车站台</h2>
+    <svg class="stops" viewBox="0 0 1704 207" role="img" aria-label="从槐园乘公交八分钟到双桥，下车步行两分钟到站台，换乘列车后六分钟到东港">
+      <path stroke="var(--ink)" stroke-width="25" d="M60 100H738"/>
+      <path stroke="var(--ink)" stroke-width="12" stroke-dasharray="16 18" d="M738 100H1103"/>
+      <path stroke="var(--blue)" stroke-width="25" d="M1103 100H1644"/>
+      <g stroke="var(--ink)" stroke-width="13" fill="var(--paper)">
+        <circle cx="60" cy="100" r="26"/><circle cx="738" cy="100" r="26"/>
+        <circle stroke="var(--blue)" cx="1103" cy="100" r="26"/><circle stroke="var(--blue)" cx="1644" cy="100" r="26"/>
+      </g>
+      <text class="leg" x="399" y="45">公交 8 分钟</text><text class="leg" x="920" y="45">步行 2 分钟</text><text class="leg" x="1374" y="45">列车 6 分钟</text>
+      <text class="station" x="60" y="192">槐园</text><text class="station" x="738" y="192">双桥下车</text><text class="station" x="1103" y="192">双桥站台</text><text class="station" x="1644" y="192">东港</text>
+    </svg>
+    <div class="schedule-grid">
+      <table aria-label="双桥至东港列车时刻表">
+        <thead><tr><th>双桥发车</th><th>东港到达</th></tr></thead>
+        <tbody><tr><td>08:10</td><td>08:16</td></tr><tr><td>08:22</td><td>08:28</td></tr></tbody>
+      </table>
+      <p><b>两班列车相隔 <mark>12 分钟</mark></b>假设列车准点，按整分钟计算。<br>发车那一分钟到站台，<br>也算赶得上。</p>
+    </div>
+  </section>
+  <section id="try" data-label="换乘试算">
+    <header><svg viewBox="0 0 174 64" aria-hidden="true"><use href="#sign"/></svg>双桥站换乘试算<span>教学用虚构时刻表</span><b>03 / 05</b></header>
+    <h2>晚发一分钟，还赶得上吗？</h2>
+    <button id="reset">
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
+        <path d="M5 20a16 16 0 1 1 4 12M5 5V20H20"/>
+      </svg>复位
+    </button>
+    <div class="controls" data-deck-interactive>
+      <label for="start">公交发车</label>
+      <button id="earlier" aria-label="提前一分钟">−</button>
+      <strong class="num" id="time"></strong>
+      <button id="later" aria-label="推迟一分钟">+</button>
+      <div class="ruler">
+        <input type="range" id="start" min="476" max="486" value="480" step="1">
+        <div class="ticks" aria-hidden="true"></div>
+        <span class="num">07:56</span><span class="num">08:00</span><span class="num">08:06</span>
+      </div>
+    </div>
+    <svg id="platform" viewBox="0 0 1704 310" role="img" aria-label="到站台时间与两班列车的发车时间，刻度间隔一分钟">
+
+      <path d="M116 153H1588" stroke="#58748e" stroke-width="9"/>
+      <path id="minutes" stroke="#92aac5" stroke-width="5"/>
+      <rect id="waiting" y="133" height="40" fill="url(#hatch)"/>
+      <g fill="var(--ink)" stroke="var(--mist)" stroke-width="8">
+        <circle cx="484" cy="153" r="21"/><circle cx="1588" cy="153" r="21"/>
+      </g>
+      <g id="pointer" fill="var(--sun)">
+        <text id="arrival" y="74"></text>
+        <path d="M-20 93H20L0 122Z"/><circle cy="153" r="13"/>
+      </g>
+      <text id="first" x="484" y="247">08:10 发车</text>
+      <text id="next" x="1588" y="247">08:22 发车</text>
+    </svg>
+    <div class="result" aria-live="polite" aria-atomic="true">
+      <span>等车</span><b class="num" id="wait"></b><span>分钟</span>
+      <span>乘坐</span><b class="num" id="train"></b>
+      <svg width="76" height="76" viewBox="0 0 64 64" aria-hidden="true"><use href="#arrow"/></svg>
+      <span>到达</span><b class="num" id="end"></b>
+    </div>
+  </section>
+  <section id="compare" data-label="多等与晚到">
+    <header><svg viewBox="0 0 174 64" aria-hidden="true"><use href="#sign"/></svg>两趟行程对照<span>教学用虚构时刻表</span><b>04 / 05</b></header>
+    <h2>多等 <span>11 分钟</span>，为什么晚到 <span>12 分钟</span>？</h2>
+    <svg class="chart" viewBox="0 0 1704 485" role="img" aria-label="八点发车，十分钟后直接换乘，八点十六分到。八点零一发车，八点十一到站台，等十一分钟再乘车，八点二十八分到。">
+      <!-- Shared clock, 44 design pixels per minute from 08:00. -->
+      <g stroke="#99a6b2" stroke-width="3" stroke-dasharray="9 8">
+        <path d="M225 82V418M665 82V418M1193 82V418"/>
+      </g>
+      <text class="axis" x="225" y="55">08:00</text>
+      <text class="axis" x="665" y="55">08:10</text>
+      <text class="axis" x="1193" y="55">08:22</text>
+      <text x="0" y="186">准点发</text>
+      <text x="0" y="366">晚发 1 分</text>
+      <path fill="var(--ink)" d="M225 112h440v112H225Z M269 292h440v112H269Z"/>
+      <path fill="var(--blue)" d="M665 112h264v112H665Z M1193 292h264v112H1193Z"/>
+      <path fill="url(#hatch)" d="M709 292h484v112H709Z"/>
+      <g>
+        <text class="bar" x="445" y="181">公交＋步行 10 分</text><text class="bar" x="797" y="181">列车 6 分</text>
+        <text class="bar" x="489" y="361">公交＋步行 10 分</text><text class="bar" x="1325" y="361">列车 6 分</text>
+        <text x="951" y="363" text-anchor="middle">等车 11 分</text>
+        <text class="time" x="961" y="187">08:16 到</text><text class="time" x="1489" y="367">08:28 到</text>
+      </g>
+    </svg>
+    <p>公交晚发 1 分钟，再加上站台多等的 11 分钟，<mark>正好差一班车。</mark></p>
+  </section>
+  <section id="close" data-label="换乘临界点">
+    <header><svg viewBox="0 0 174 64" aria-hidden="true"><use href="#sign"/></svg>双桥站换乘结论<span>教学用虚构时刻表</span><b>05 / 05</b></header>
+    <h2>想在 08:16 到，<br>公交最晚要在<br><span>08:00 发车。</span></h2>
+    <p>07:59 发车，能留出一分钟换乘余量。<br>08:01 发车，就要到 08:28 才能抵达。</p>
+    <svg class="step-chart" viewBox="0 0 890 540" role="img" aria-label="公交在七点五十六至八点整发车，均在八点十六到东港。八点零一至八点零六发车，均在八点二十八到东港。">
+      <text x="56" y="58">东港到达时间</text>
+      <path stroke="white" opacity=".45" stroke-width="3" d="M56 391H836M56 391V84"/>
+      <path stroke="var(--sun)" stroke-width="9" d="M56 306H368M446 122H836"/>
+      <path stroke="var(--sun)" stroke-width="5" stroke-dasharray="10 10" fill="none" d="M368 306H407V122H446"/>
+      <g fill="var(--sun)">
+        <circle cx="56" cy="306" r="13"/><circle cx="134" cy="306" r="13"/><circle cx="212" cy="306" r="13"/><circle cx="290" cy="306" r="13"/><circle cx="368" cy="306" r="13"/>
+        <circle cx="446" cy="122" r="13"/><circle cx="524" cy="122" r="13"/><circle cx="602" cy="122" r="13"/><circle cx="680" cy="122" r="13"/><circle cx="758" cy="122" r="13"/><circle cx="836" cy="122" r="13"/>
+      </g>
+      <text class="at" x="116" y="267">08:16</text><text class="at" x="547" y="83">08:28</text>
+      <g text-anchor="middle">
+        <text x="56" y="448">07:56</text><text x="368" y="448">08:00</text><text x="836" y="448">08:06</text>
+        <text x="446" y="526">公交发车时间</text>
+      </g>
+    </svg>
+    <footer><svg width="80" height="80" viewBox="0 0 64 64" aria-hidden="true"><use href="#arrow"/></svg>从列车发车时间倒推，给换乘留出余量。</footer>
+  </section>
+</deck-stage>
+<script id="timetable">
+  // All times are whole minutes after midnight. Boarding at departure counts.
+  function journey(start) {
+    const platform = start + 8 + 2;
+    const train = [490, 502].find(time => time >= platform);
+    if (train === undefined) throw new RangeError('超出示例班次');
+    return { platform, train, wait: train - platform, end: train + 6 };
+  }
+  function clock(time) {
+    return [Math.floor(time / 60), time % 60].map(n => String(n).padStart(2, '0')).join(':');
+  }
+</script>
+<script>
+  const byId = id => document.getElementById(id);
+  const start = byId('start');
+  const x = time => 116 + 92 * (time - 486);
+  byId('minutes').setAttribute('d', Array.from({ length: 17 }, (_, i) => 'M' + x(486+i) + ' 140v26').join(''));
+  for (let i = 0; i <= 10; i++) {
+    const tick = document.createElement('i');
+    tick.style.left = i * 10 + '%';
+    document.querySelector('.ticks').append(tick);
+  }
+  function renderTrip() {
+    const time = start.valueAsNumber;
+    const trip = journey(time);
+    start.setAttribute('aria-valuetext', clock(time));
+    byId('time').textContent = clock(time);
+    if ((document.activeElement === byId('earlier') && time === Number(start.min)) ||
+        (document.activeElement === byId('later') && time === Number(start.max))) start.focus();
+    byId('earlier').disabled = time === Number(start.min);
+    byId('later').disabled = time === Number(start.max);
+    byId('arrival').textContent = clock(trip.platform) + ' 到站台';
+    byId('pointer').setAttribute('transform', 'translate(' + x(trip.platform) + ' 0)');
+    byId('waiting').setAttribute('x', x(trip.platform));
+    byId('waiting').setAttribute('width', x(trip.train) - x(trip.platform));
+    byId('first').classList.toggle('selected', trip.train === 490);
+    byId('next').classList.toggle('selected', trip.train === 502);
+    byId('wait').textContent = trip.wait;
+    byId('train').textContent = clock(trip.train);
+    byId('end').textContent = clock(trip.end);
+  }
+  start.addEventListener('input', renderTrip);
+  byId('earlier').onclick = () => { start.stepDown(); renderTrip() };
+  byId('later').onclick = () => { start.stepUp(); renderTrip() };
+  byId('reset').onclick = () => { start.value = start.defaultValue; renderTrip() };
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && event.target.closest('#try')) event.target.blur();
+  });
+  renderTrip();
+</script>
+<script src="../../.agents/skills/ppt-design-engineer/assets/deck-stage.js"></script>
+</body>
+</html>

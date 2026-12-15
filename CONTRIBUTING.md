@@ -17,7 +17,7 @@ node --check .agents/skills/ppt-design-engineer/assets/deck-stage.js
 python tools/build_release.py
 ```
 
-打包脚本从 Git 已跟踪的 Skill 文件读取工作区内容，生成 `output/ppt-design-engineer.zip` 与 `output/01-type.html`。新文件先加入 Git 暂存区。发布前从干净的提交重新构建，检查 ZIP、两个上游许可及成品元数据。PPTX 单独按[示例说明](examples/01-type/README.md)构建。
+打包脚本从 Git 已跟踪的 Skill 文件读取工作区内容，生成 `output/ppt-design-engineer.zip`、`output/01-type.html` 和 `output/02-transit.html`。新文件先加入 Git 暂存区。发布前从干净的提交重新构建，检查 ZIP、两个上游许可及成品元数据。PPTX 单独按[示例说明](examples/01-type/README.md)构建。
 
 浏览器检查需要本机有相应浏览器。先构建单文件示例，再运行以下命令。
 
@@ -25,6 +25,8 @@ python tools/build_release.py
 npm install --no-save --package-lock=false playwright-core@1.66.0
 node tests/stage.cjs chrome
 node tests/stage.cjs msedge
+node examples/02-transit/test.cjs chrome --bundled
+node examples/02-transit/test.cjs msedge --bundled
 ```
 
 ## 改动 Skill 后的对话检查

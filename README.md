@@ -14,6 +14,14 @@
 
 PPTX 把这三个状态展开成连续三页，整套共五页。你可以直接改标题和诗句，插画与标尺保留为图片。[查看两种格式的制作代码和实测范围](examples/01-type/README.md)
 
+### 02　少等一班车，能省几分钟？
+
+<img src="examples/02-transit/opening.png" width="49%" alt="蓝黄交通导视风格的换乘课封面"> <img src="examples/02-transit/missed.png" width="49%" alt="出发时间滑杆与等待十一分钟的换乘时间轴">
+
+[下载离线 HTML](https://github.com/Fanghj256/ppt-design-engineer/releases/download/v0.2.0-alpha.1/02-transit.html) · [查看试算规则与源码](examples/02-transit/README.md)
+
+第 3 页点一次「＋」，把公交发车时间从 08:00 调到 08:01。用这份虚构时刻表试一试，为什么晚发一分钟，最后却晚到十二分钟？按 Esc 离开控件，翻到下一页对照两趟行程。
+
 ## 开始使用
 
 [查看八款 Agent 的安装目录与试用方法](docs/hosts.md) · [检查解压目录](docs/hosts.md#可选的离线目录检查)
