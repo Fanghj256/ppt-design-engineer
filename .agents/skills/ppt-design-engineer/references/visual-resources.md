@@ -30,9 +30,10 @@
 
 ## 视觉风格
 
-- 打开飞书[48 张风格参考图](https://vupyskvyxk.feishu.cn/wiki/IouWw3ihmihAsXkNILdc6DZ2nhc#Obltdjc1RohUL7xWlXscJFwVnXe)，在嵌入表格的「画册」视图浏览。选中喜欢的参考，提供有权分享的截图或描述具体特征。若画册受限，可从下列方向直接选，不要求用户取得整套素材。
+- 需要选择风格时，先查本地[风格配方索引](style-recipes/INDEX.md)，方向确定后只读选中的一份。已有品牌手册或母版时优先沿用。
+- 如需额外灵感，可浏览飞书[48 张风格参考图](https://vupyskvyxk.feishu.cn/wiki/IouWw3ihmihAsXkNILdc6DZ2nhc#Obltdjc1RohUL7xWlXscJFwVnXe)，在嵌入表格的「画册」视图浏览。选中喜欢的参考，提供有权分享的截图或描述具体特征。无需访问画册也能完成设计。
 - **代码美学**可用等宽标注解释真实技术结构。**半调迷雾**可让同一幅图在章节间保持材质联系。**撞色糖果**可用强色块区分参与者或产品系列。每种特征都可以单独取用。
-- [Garden 视觉案例目录](https://github.com/ConardLi/garden-skills/blob/main/skills/web-design-engineer/references/style-recipes/INDEX.md)可按情绪和内容查找。[归藏案例](https://github.com/op7418/guizang-ppt-skill)中的电子杂志排法适合图文叙述，瑞士网格可用于对象对照。可以从自己的材料另创方向。
+- 其他可选灵感来源包括 [Garden 视觉案例目录](https://github.com/ConardLi/garden-skills/blob/main/skills/web-design-engineer/references/style-recipes/INDEX.md)，可按情绪和内容查找。[归藏案例](https://github.com/op7418/guizang-ppt-skill)中的电子杂志排法适合图文叙述，瑞士网格可用于对象对照。可以从自己的材料另创方向。
 - 把选择翻译成具体取舍，例如「借第二张图的粗细字对比，沿用第一张图的留白，去掉粒子，保留中文来源」。用难页检验换行、视觉焦点和证据可读性。
 
 ## 从想达到的效果选资源

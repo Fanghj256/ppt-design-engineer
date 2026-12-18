@@ -1,11 +1,10 @@
-"""Package tracked Skill files and self-contained lessons. No network."""
+"""Package tracked Skill files. No network."""
 import subprocess
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / ".agents/skills/ppt-design-engineer"
-EXAMPLES = ("01-type", "02-transit")
 
 
 def package(dest):
@@ -24,15 +23,6 @@ def package(dest):
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             archive.writestr(info, path.read_bytes(), compress_type=ZIP_DEFLATED)
-    script = (SKILL / "assets/deck-stage.js").read_text(encoding="utf-8")
-    ref = '<script src="../../.agents/skills/ppt-design-engineer/assets/deck-stage.js"></script>'
-    license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
-    for name in EXAMPLES:
-        html = (ROOT / "examples" / name / "index.html").read_text(encoding="utf-8")
-        if html.count(ref) != 1 or "</script" in script.lower():
-            raise ValueError(f"Review script embedding for {name}")
-        html = html.replace(ref, f"<!--\n{license_text}-->\n<script>\n{script}\n</script>")
-        (dest / f"{name}.html").write_bytes(html.encode("utf-8"))
 
 
 if __name__ == "__main__":

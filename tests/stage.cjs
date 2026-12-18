@@ -1,4 +1,4 @@
-// Run after tools/build_release.py. Uses an isolated browser with networking off.
+// Uses an isolated browser with networking off.
 const { chromium } = require('playwright-core');
 const assert = require('node:assert/strict');
 const { join } = require('node:path');
@@ -22,7 +22,7 @@ async function test() {
       });
       assert.deepEqual(state, [1, id, step, 1024, 576, 0]);
     };
-    await page.goto(pathToFileURL(join(__dirname, '../output/01-type.html')).href);
+    await page.goto(pathToFileURL(join(__dirname, 'fixtures/stage/index.html')).href);
     await check('opening', 0);
     await page.keyboard.press('PageDown');
     await check('experiment', 0);
@@ -33,7 +33,7 @@ async function test() {
     await page.keyboard.press('Space');
     await check('experiment', 2);
     await page.keyboard.press('ArrowRight');
-    await check('poem', 0);
+    await check('closing', 0);
     await page.mouse.click(140, 400);
     await check('experiment', 2);
     await page.keyboard.press('PageUp');

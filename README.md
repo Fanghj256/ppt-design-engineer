@@ -1,64 +1,71 @@
 # PPT Design Engineer
 
-一个从真实材料出发的演示设计 Skill。给它一份讲稿、论文或产品资料，先用最难讲的一页试设计，再决定整套怎么做。可以交付离线 HTML、原生 PPTX，或两种都要。
+把讲稿、表格或零散笔记交给 AI，告诉它要讲给谁听、讲多久。这个 Skill 会先问你要 **HTML 网页、PowerPoint 文件（PPTX），还是两者都要**。默认先和你确认大纲和风格，再挑最难讲的 **1–3 页**做初版。你看过效果、确认方向后，它再做完整套。
 
-**[下载 Skill v0.2.0](https://github.com/Fanghj256/ppt-design-engineer/releases/download/v0.2.0/ppt-design-engineer.zip)**　·　[试用网页编辑器](https://github.com/Fanghj256/ppt-design-engineer/releases/download/v0.2.0/rain.edit.html)　·　[查看设计流程](.agents/skills/ppt-design-engineer/SKILL.md)
+- **现场演示选 HTML**。用浏览器打开，可以分步讲解、拖动模型或点击图表。现场没网，开始时就说一声。
+- **要交文件或让同事接着改，选 PPTX**。可以指定哪些文字、表格或图表必须能编辑。
+- **两者都要**，可以现场用网页演示，会后发 PPTX。提前选好哪些交互步骤值得单独留一页。
 
-![第 01 套作品《先读哪一行？》。左侧是拆成两行的问题，右侧的月字映在水中。](examples/01-type/opening.png)
+## 安装和第一次使用
 
-### 01　先读哪一行？
+1. 下载并解压仓库源码，找到 [ppt-design-engineer 文件夹](.agents/skills/ppt-design-engineer/)。如果看不到 `.agents`，请开启显示隐藏文件。
+2. 按[八款 AI 工具的安装指南](docs/hosts.md)把整个文件夹放到对应位置。在项目里新开对话，选中 `ppt-design-engineer`。可以打开 [SKILL.md](.agents/skills/ppt-design-engineer/SKILL.md) 查看完整流程。
+3. 附上可以分享的材料，试试这句话。
 
-[试放单文件 HTML](https://github.com/Fanghj256/ppt-design-engineer/releases/download/v0.1.0/01-type.html) · [下载可编辑 PPTX](https://github.com/Fanghj256/ppt-design-engineer/releases/download/v0.1.0/01-type.pptx)
+> 我要给学院老师做 8 分钟答辩，附件里有论文和学院模板。请做 PPTX，先给我看大纲，再试排实验结果和局限性两页。表格里的数字要能改。
 
-同一首短诗，三种排版。打开下载的 HTML，按方向键进入第二页，再按两次，看错开的诗句如何对齐、诗题怎样从正文中显出来。退一步可以回看。按 Home 回到开头，F 尝试全屏。
+## 八套中文风格怎么选
 
-<img src="examples/01-type/step2.png" width="49%" alt="标题放大，行首对齐，旁边标注字号"> <img src="examples/01-type/poem.png" width="49%" alt="夜色中的一轮月，右侧是船和水波，左侧是完整的诗">
+有学校模板或公司规范就直接发给 AI。没有固定要求，可以按下面的场景挑，也可以让 AI 用同一页材料说明几种排法有什么区别。
 
-PPTX 把这三个状态展开成连续三页，整套共五页。你可以直接改标题和诗句，插画与标尺保留为图片。[查看两种格式的制作代码和实测范围](examples/01-type/README.md)
+| 你要讲什么 | 风格 | 这一页怎么排 |
+| --- | --- | --- |
+| 社区走访、城市观察 | 中文杂志专题 | 用一张现场照片带出故事，图注交代时间和地点 |
+| 新品亮相、功能发布 | 克制发布会 | 放大产品细节，用一句话讲清它解决了什么问题 |
+| 周报、预算或方案比选 | 瑞士网格简报 | 把成本、周期和收益逐列对齐，方便横向比较 |
+| 科研答辩、实验复盘 | 研究图版 | 把测量值、误差和实验条件放在图旁，方便答疑 |
+| 技术分享、故障复盘 | 精密暗色工程 | 在深色背景上沿着请求路径标出出错的一步 |
+| 大会开场、大屏演讲 | 高对比舞台演说 | 用醒目的轮廓和短句，让后排也能看清 |
+| 辩论、社团提案 | 先锋粗野报刊 | 像报纸头版一样抛出问题，紧跟一条有力证据 |
+| 读书会、人物故事 | 温暖人文出版 | 给原话留出空间，保留署名、页码和上下文 |
 
-### 02　少等一班车，能省几分钟？
+[查看八套风格配方和选择建议](.agents/skills/ppt-design-engineer/references/style-recipes/INDEX.md)
 
-<img src="examples/02-transit/opening.png" width="49%" alt="蓝黄交通导视风格的换乘课封面"> <img src="examples/02-transit/missed.png" width="49%" alt="出发时间滑杆与等待十一分钟的换乘时间轴">
+## 进阶玩法：搭配第三方网站做高表现力 PPT
 
-[下载离线 HTML](https://github.com/Fanghj256/ppt-design-engineer/releases/download/v0.2.0/02-transit.html) · [查看试算规则与源码](examples/02-transit/README.md)
+**不知道去哪找效果？** 做 HTML 或双格式时，AI 会在确认大纲时主动找出值得升级的页。比如一张销售图里有六条线，观众很难跟上你讲的两条，AI 可以建议点击时依次突出它们。先挑最有用的 1–2 页就好。静态标注或普通翻页已经讲得清，就省掉额外组件。
 
-第 3 页点一次「＋」，把公交发车时间从 08:00 调到 08:01。用这份虚构时刻表试一试，为什么晚发一分钟，最后却晚到十二分钟？按 Esc 离开控件，翻到下一页对照两趟行程。
+**自己看到了喜欢的效果？** 打开下表的网站，挑一个接近的例子。把链接、允许复用的示例代码、嵌入代码或文件发给 AI，加上你的真实材料，再说清楚希望观众做什么、看到什么。
 
-### 试用网页编辑器
+| 想让观众看到什么 | 去哪里找，带什么回来 | 断网或发 PPTX 时 |
+| --- | --- | --- |
+| 点击图例比较不同地区的销量 | [ECharts](https://echarts.apache.org/examples/zh/index.html) 选图，复制示例链接或图表配置，附上自己的表格和单位 | 用两幅标好重点的图 |
+| 转动现成的 3D 场景 | [Spline Community](https://app.spline.design/community) 选可复用的场景，发公开链接或嵌入代码 | 留下正面和侧面图 |
+| 镜头转到产品背面，再拆开外壳 | [Three.js](https://threejs.org/examples/) 挑镜头效果，附上自己的模型文件和零件名称 | 按顺序放几张分解图 |
+| 封面有缓慢流动的光影 | 从 [Shadertoy](https://www.shadertoy.com/browse) 带回允许改写的代码和纹理，或复制 [Unicorn Studio](https://www.unicorn.studio/dashboard/community) 的嵌入代码 | 选一帧能看清标题的画面 |
+| 拖动小球，观察碰撞 | [Matter.js](https://brm.io/matter-js/demo/) 挑实验，说明起始位置、速度和要改变的条件 | 并排展示碰撞前后 |
+| 点击开关，看按钮如何响应 | [Rive](https://rive.app/marketplace/) 选 2D 交互动画，附上 `.riv` 文件和要切换的状态 | 展示开关的两种状态 |
+| 沿地图逐站讲解行程 | [Mapbox](https://docs.mapbox.com/mapbox-gl-js/example/flyto/) 挑移动效果，附上地点清单和路线顺序 | 用标了序号的路线示意图 |
 
-下载[《雨后的校园》可编辑练习稿](https://github.com/Fanghj256/ppt-design-engineer/releases/download/v0.2.0/rain.edit.html)，用桌面浏览器打开，按 **E** 改虚线框内的文字，试试整页移动和撤销。选「保存可编辑稿」下载一份能继续修改的文件，或选「导出纯放映稿」移除编辑工具。**刷新和退出不会自动保存。** [接入与交付说明](.agents/skills/ppt-design-engineer/references/editor.md)
+AI 会先检查素材许可和联网要求，在可修改的部分沿用整套稿的配色与字体，把示例数字换成你的真实数据。缺数据时请先补齐，别让演示数字混进结论。确认大纲时一起定好离线和 PPTX 备选画面。第三方服务可能需要账号或授权，请勿把私密密钥贴进对话。
 
-### HTML 改好后还要交 PPTX
+**可以直接这样说**
 
-下载[《三色印样》PPTX](https://github.com/Fanghj256/ppt-design-engineer/releases/download/v0.2.0/inks.pptx)，试改左侧的表格、替换右上角的图片。右下角的渐变保留在底图上。
+> 这是各门店过去一年的月销量。帮我做网页汇报，看看哪一两页值得加交互。老板最关心的是，暑假以后哪家店掉得最快。
 
-要转换自己的稿件，可以请 Agent 阅读[导出说明](.agents/skills/ppt-design-engineer/references/pptx-export.md)，为受信任的本地 `deck-stage` 标记需要修改的对象，选择每页完成态或把讲解步骤展开为连续页，再逐页核对。生成普通 PPTX 也可以直接使用原生工具。
+> 我喜欢这个 ECharts 示例的效果。请用附件里的销售表替换示例数据，沿用我们前面定的深蓝色。点一下只看华东，再点一下对比全国。PPTX 里分成两页。
 
-## 开始使用
+> 这是产品模型和 Three.js 的示例链接。讲到滤芯时请让镜头绕到背面，停下来等我讲。展厅可能断网，另外留三张能按顺序讲的图。
 
-[查看八款 Agent 的安装目录与试用方法](docs/hosts.md) · [检查解压目录](docs/hosts.md#可选的离线目录检查)
+更多操作见[可视化资源指南](.agents/skills/ppt-design-engineer/references/visual-resources.md)和 [3D 操作指南](.agents/skills/ppt-design-engineer/references/3d-workflow.md)。
 
-1. 解压 Skill 下载包，把含 `SKILL.md` 的整个 `ppt-design-engineer` 文件夹放入宿主的技能目录。例如在本仓库用 Codex 时，项目目录 [`.agents/skills/`](.agents/skills) 已经就绪。Claude Code 项目可放入 `.claude/skills/`。
-2. 重新打开项目或会话，确认能找到 `ppt-design-engineer`。若宿主只能读取文件，直接让它阅读 [SKILL.md](.agents/skills/ppt-design-engineer/SKILL.md)，保留旁边的资源与脚本。
-3. 给它材料和场景。没有指定格式时，它会先问你在哪里放映。有固定模板就直接试排，没有模板可以比较几种方向。
+## 交付前要知道的事
 
-> 用 ppt-design-engineer 读附件，给大一同学做一次 8 分钟的课堂汇报。教室没网，交付 HTML。先拿最难的对比页做两个视觉样稿，等我选。
+- 生成文件、查资料、生图和预览都取决于你使用的 AI 工具及其权限。请在实际放映设备上检查字体、布局和离线效果。
+- [网页编辑器](.agents/skills/ppt-design-engineer/references/editor.md)适用于已标记的静态单文件。改完要手动保存，刷新或退出不会自动保存。
+- [网页转 PPTX](.agents/skills/ppt-design-engineer/references/pptx-export.md)需要 Python、Node.js、浏览器和相关依赖。可保留部分文本、普通图片和简单表格供编辑，复杂画面可能变成底图，网页交互不会一起转过去。
 
-> 参考第 01 套作品的中文排版，用学院模板做一份 PPTX。评委需要修改表格，保留原始数据。时间紧，直接做完。
-
-> 这是产品拆解稿，现场可用浏览器，客户还要一份 PPTX。帮我判断哪处值得做旋转展示，说明断网时怎么讲。
-
-## 设计时怎么取舍
-
-| 遇到的问题 | Skill 会怎么做 |
-|---|---|
-| 稿子长、重点散 | 在保留事实和归属的前提下梳理讲述顺序。用真实正文做可查看的 V0，默认确认后再展开 |
-| 只有主题，想不出风格 | 分别决定构图、密度、动效、素材和品牌还原程度。[设计判断与样例](.agents/skills/ppt-design-engineer/references/design.md) |
-| 讲者需要反复指向同一处 | 提出能讲清差异的[交互方案](.agents/skills/ppt-design-engineer/references/visual-resources.md)，必要时查找[三维素材](.agents/skills/ppt-design-engineer/references/3d-workflow.md)。静态图已经清楚就保留静态 |
-| 现场没网，或只收 PPTX | 网页可以使用[离线舞台](.agents/skills/ppt-design-engineer/references/html-stage.md)。办公文稿优先[原生制作](.agents/skills/ppt-design-engineer/references/powerpoint.md)，转稿时优先保真，尽量保留可编辑对象 |
-| 交付前又要改一页 | 按[改稿指南](.agents/skills/ppt-design-engineer/references/present-edit.md)局部修改，复查关联结论、步骤和[最终文件](.agents/skills/ppt-design-engineer/references/acceptance.md) |
-
-**适用范围**　查资料、生图、生成文件和实际渲染取决于宿主工具。编辑器适用于标记过的静态单文件。可选导出器需要 Python、Node.js、浏览器与相应依赖，支持显式换行的文本、普通图片与简单表格。复杂画面可保留为底图，交互逻辑不会随之迁移，换机后还需核对字体和版式。
+高质量真题成品样例将在本轮验收后补充。
 
 ## 社区来源与许可
 

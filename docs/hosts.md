@@ -4,7 +4,7 @@
 
 ## 把文件夹放在哪里
 
-1. 从 [Releases](https://github.com/Fanghj256/ppt-design-engineer/releases) 下载 `ppt-design-engineer.zip` 并解压。也可以直接用仓库里的 [ppt-design-engineer](../.agents/skills/ppt-design-engineer/) 文件夹。
+1. 下载并解压仓库源码，找到 [ppt-design-engineer](../.agents/skills/ppt-design-engineer/) 文件夹。
 2. 在下表选一行。建议先用项目目录，只有希望其他项目也能用时才选用户目录。项目路径从宿主打开的项目根目录算起，`~` 代表你的用户主目录。表中列的是**父目录**，缺少时可手动创建。若宿主已经能找到仓库里的技能，跳过复制。
 3. 把整个 `ppt-design-engineer` 文件夹放进去，保留脚本、参考资料和许可。例如 Claude Code 项目中应看到 `.claude/skills/ppt-design-engineer/SKILL.md`。如果解压后出现两层同名文件夹，只取直接包含 `SKILL.md` 的内层。不要同时安装多份同名技能或覆盖已有改动。
 4. 在该项目新开会话，用对应入口选中技能，再发送下方试用请求。找不到时先检查目录层级、文件名大小写和是否启用，必要时重开客户端。

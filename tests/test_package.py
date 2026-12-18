@@ -39,12 +39,8 @@ class PackageTest(unittest.TestCase):
                             continue
                         target = (ROOT / path).parent / link.split("#")[0]
                         self.assertIn(target.resolve().relative_to(ROOT).as_posix(), files)
-            for name in ("01-type", "02-transit"):
-                with self.subTest(name=name):
-                    html = (Path(tmp) / f"{name}.html").read_text(encoding="utf-8")
-                    self.assertIn("Copyright (c) 2025 Zara Zhang", html)
-                    self.assertIn("Fanghj256", html)
-                    self.assertIn("customElements.define('deck-stage'", html)
-                    self.assertNotIn("data-deck-editor", html)
-                    self.assertNotRegex(html, r"""(?:src|href)=["'](?!#)|@import|url\((?!#)""")
+            recipes = SKILL / "references/style-recipes"
+            paths = {p.relative_to(SKILL.parent).as_posix() for p in recipes.glob("*.md")}
+            self.assertEqual(len(paths), 9)
+            self.assertTrue(paths <= files, paths - files)
             self.assertEqual((ROOT / "LICENSE").read_bytes(), (SKILL / "LICENSE").read_bytes())

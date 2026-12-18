@@ -77,9 +77,9 @@ class TestExport(unittest.TestCase):
 
     def test_typography(self):
         pages, slides = self.export("--mode", "steps", "--text-selector",
-                                    "h1,h2,p,.kicker,.proof span", path=ROOT / "examples/01-type/index.html")
+                                    "h1,h2,p,.proof span", path=ROOT / "tests/fixtures/stage/index.html")
         self.assertEqual([p["step"] for p in pages], [0, 0, 1, 2, 0])
-        self.assertEqual([s["text_shapes"] for s in slides], [6, 8, 8, 8, 3])
+        self.assertEqual([s["text_shapes"] for s in slides], [2, 3, 3, 3, 1])
         self.assertEqual([s["pictures"] for s in slides], [1] * 5)
 
     def test_export_after_browser_edit_and_reorder(self):

@@ -17,26 +17,24 @@ node --check .agents/skills/ppt-design-engineer/assets/deck-stage.js
 python tools/build_release.py
 ```
 
-打包脚本从 Git 已跟踪的 Skill 文件读取工作区内容，生成 `output/ppt-design-engineer.zip`、`output/01-type.html` 和 `output/02-transit.html`。新文件先加入 Git 暂存区。发布前从干净的提交重新构建，检查 ZIP、两个上游许可及成品元数据。PPTX 单独按[示例说明](examples/01-type/README.md)构建。
+打包脚本只生成 `output/ppt-design-engineer.zip`，读取 Git 已跟踪的 Skill 文件的工作区内容。新增文件先暂存，发布前从干净的提交重新构建，检查八份配方、索引和两个上游许可。
 
-浏览器检查需要本机有相应浏览器。先构建单文件示例，再运行以下命令。
+浏览器检查需要本机有相应浏览器。舞台和转稿测试直接使用 `tests/fixtures/` 下的测试稿。
 
 ```sh
 npm install --no-save --package-lock=false playwright-core@1.66.0
 node tests/stage.cjs chrome
 node tests/stage.cjs msedge
-node examples/02-transit/test.cjs chrome --bundled
-node examples/02-transit/test.cjs msedge --bundled
 node tests/editor-example.cjs
 node tests/editor.cjs chrome
 node tests/editor.cjs msedge
 ```
 
-编辑器试用稿是 `output/rain.edit.html`。单独发布这份可编辑文件，保留其他两套纯放映用 HTML 的独立下载。
+编辑器测试稿生成在 `output/rain.edit.html`，仅供本地验证。
 
 按[转稿说明](.agents/skills/ppt-design-engineer/references/pptx-export.md)安装可选依赖。运行 Python 全套测试前设置 `PPTX_EXPORT_CHANNEL` 为 `chrome` 或 `msedge`，启用浏览器改字、调序、纯稿下载和 PPTX 转稿的联合检查。未设置时会跳过这些测试。
 
-发布《三色印样》时，在仓库根目录运行 `python .agents/skills/ppt-design-engineer/scripts/export_pptx.py tests/fixtures/export/index.html --out output/inks`。检查成品后仅将 `output/inks/deck.pptx` 以 `inks.pptx` 的名字发布，校样和报告留在本地。
+单独验证转稿时，在仓库根目录运行 `python .agents/skills/ppt-design-engineer/scripts/export_pptx.py tests/fixtures/export/index.html --out output/inks`。生成的演示文稿、校样和报告留在本地。
 
 ## 改动 Skill 后的对话检查
 
