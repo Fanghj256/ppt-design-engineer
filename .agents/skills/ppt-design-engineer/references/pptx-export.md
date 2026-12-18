@@ -59,10 +59,10 @@ $env:NODE_PATH = "$deps/js/node_modules"
 ```powershell
 $s = ".agents/skills/ppt-design-engineer/scripts"
 & $python "$s/export_pptx.py" tests/fixtures/export/index.html --out output/inks
-& $python "$s/export_pptx.py" examples/01-type/index.html --out output/type-steps --mode steps --text-selector "h1,h2,p,.kicker,.proof span"
+& $python "$s/export_pptx.py" tests/fixtures/stage/index.html --out output/type-steps --mode steps --text-selector "h1,h2,p,.proof span"
 & $python "$s/check_pptx.py" output/type-steps/deck.pptx
 $env:PPTX_EXPORT_CHANNEL = "chrome"
 & $python tests/test_export_pptx.py -v
 ```
 
-`--text-selector` 为已有 HTML 补选文字，显式标记优先。第 01 套默认产生 3 页，展开产生 5 页，中间的实验页分别取第 0、1、2 步。展开版与专用示例一样有 33 个文字形状和 5 张底图。插画里的「月」、标尺和数字仍是静态像素。最小样例补测独立图片、原生表格、按步骤显隐和渐变背景。Windows 本机 PowerPoint 16.0 与 WPS 演示（自动化接口版本 12.0）均已逐页导图，并在最小样例副本上改标题、单元格和图片宽度后重开确认。其他系统和字体环境需另验。
+`--text-selector` 为已有 HTML 补选文字，显式标记优先。舞台测试稿（`tests/fixtures/stage/index.html`）默认导出 3 页。上面的 `--mode steps` 命令将中间实验页的第 0、1、2 步分别导出，全稿共 5 页，每页分别有 2、3、3、3、1 个可编辑文字对象，合计 12 个，另有 5 张底图。`tests/fixtures/export/index.html` 单独测试独立图片、原生表格、按步骤显隐和渐变背景。请在目标办公软件中复查字体、版式和编辑效果。
