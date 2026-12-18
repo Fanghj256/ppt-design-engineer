@@ -8,7 +8,7 @@ async function test() {
   const browser = await chromium.launch({ channel: process.argv[2] || 'chrome' });
   try {
     const page = await browser.newPage({
-      offline: true, reducedMotion: 'reduce', viewport: { width: 1024, height: 768 }
+      offline: true, reducedMotion: 'no-preference', viewport: { width: 1024, height: 768 }
     });
     const errors = [];
     page.on('pageerror', error => errors.push(String(error)));
@@ -23,6 +23,11 @@ async function test() {
       assert.deepEqual(state, [1, id, step, 1024, 576, 0]);
     };
     await page.goto(pathToFileURL(join(__dirname, 'fixtures/stage/index.html')).href);
+    const title = page.locator('#opening h1');
+    assert.ok(await title.evaluate(el => el.getAnimations().some(
+      animation => animation.animationName === 'title-pulse' && animation.playState === 'running'
+    )));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await check('opening', 0);
     await page.keyboard.press('PageDown');
     await check('experiment', 0);

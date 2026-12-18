@@ -4,6 +4,8 @@
 <title>舞台与文字导出测试</title>
 <style>
   section { background: white; padding: 100px; font: 40px sans-serif; }
+  @keyframes title-pulse { to { color: #2453a6; } }
+  #opening h1 { animation: title-pulse 2s ease-in-out infinite alternate; }
   .proof span { display: block; }
   [data-step="1"] .proof { font-size: 60px; }
   [data-step="2"] .proof { text-align: center; }
