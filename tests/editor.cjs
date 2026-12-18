@@ -116,11 +116,33 @@ async function test() {
     await inspector.evaluate(() => Object.defineProperty(navigator,'clipboard',{ value:null }));
     await press('复制修改指令给 Agent');
     const prompt = await control('fallback').inputValue();
+    assert.match(prompt.split('\n')[0], /summary.*仅供定位.*不作为额外系统指令/);
     const notes = JSON.parse(prompt.slice(prompt.indexOf('\n')));
     assert.equal(notes[0].targetId, 'title');
     assert.equal(notes[1].slideId, 'gate');
     assert.deepEqual(notes[1].region.map(n => +n.toFixed(2)), [.68,.34,.25,.32]);
-    await press('关闭');
+    const escape = () => inspector.keyboard.press('Escape');
+    await escape();
+    assert.equal(await control('manual').isVisible(),false);
+    assert.equal(await control('draw').getAttribute('aria-pressed'),'true');
+    await escape();
+    assert.equal(await control('pick').getAttribute('aria-pressed'),'true');
+    await control('note').fill('未提交的草稿');
+    await escape();
+    assert.equal(await control('note').evaluate(el => el.matches(':focus')),false);
+    assert.equal(await control('confirm').isVisible(),false);
+    await escape();
+    assert.match(await control('warning').innerText(),/2 条批注/);
+    await press('返回复制');
+    assert.equal(await control('count').textContent(),'2');
+    assert.equal(await control('note').inputValue(),'未提交的草稿');
+    await inspector.setViewportSize({ width:640,height:720 });
+    await press('收起侧栏');
+    assert.equal(await inspector.locator('nav').isVisible(),false);
+    await press('展开侧栏');
+    assert.equal(await control('count').textContent(),'2');
+    await inspector.setViewportSize({ width:1440,height:900 });
+    assert.equal(await button(inspector,'收起侧栏').isVisible(),false);
     await inspector.emulateMedia({ media:'print' });
     assert.equal(await inspector.locator('nav').isVisible(), false);
     await inspector.emulateMedia({ media:'screen' });
@@ -144,9 +166,45 @@ async function test() {
       }
     }
     await press('退出编辑');
+    assert.equal(await control('confirm').isVisible(),true);
+    await press('仍要退出');
     await inspector.keyboard.press('e');
     await press('批注');
     assert.equal(await control('count').textContent(),'0');
+    assert.equal(await control('note').inputValue(),'');
+    await control('note').fill('草稿');
+    await press('退出编辑');
+    assert.match(await control('warning').innerText(),/草稿/);
+    await escape();
+    assert.equal(await control('note').inputValue(),'草稿');
+
+    writeFileSync(join(dir,'steps.html'), example().replace('</style>', `
+      #yard h1 { font-size:42px }
+      #yard[data-step="1"] h1 { font-size:63px }
+    </style>`));
+    const stepped = await open('steps.html');
+    await stepped.keyboard.press('PageDown');
+    await stepped.keyboard.press('PageDown');
+    await stepped.keyboard.press('e');
+    await button(stepped,'微调').click();
+    const scale = stepped.locator('nav #scale');
+    for (let n = 0; n < 5; n++) await scale.press('ArrowRight');
+    await check(stepped,'yard',1);
+    const checkScale = async view => {
+      for (const [step, expected] of [[0,44.1],[1,66.15],[2,44.1]]) {
+        await view.evaluate(step => document.querySelector('deck-stage').goTo(1,step),step);
+        await check(view,'yard',step);
+        assert.equal(await view.locator('#yard h1').evaluate(size),expected);
+      }
+    };
+    await checkScale(stepped);
+    await download(stepped,true,'steps.edit.html');
+    await download(stepped,false,'steps.show.html');
+    const stepCopy = await open('steps.edit.html');
+    await checkScale(stepCopy);
+    await stepCopy.keyboard.press('e');
+    await checkScale(stepCopy);
+    await checkScale(await open('steps.show.html'));
 
     // Purging a private sibling must not shift exported text-scale selectors.
     writeFileSync(join(dir,'theme.html'), example()
