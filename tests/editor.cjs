@@ -1,7 +1,7 @@
 // node tests/editor.cjs [chrome|msedge]
 const { chromium } = require('playwright-core');
 const assert = require('node:assert/strict');
-const { mkdtempSync, readFileSync, writeFileSync, rmSync } = require('node:fs');
+const { mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } = require('node:fs');
 const { join } = require('node:path');
 const { tmpdir } = require('node:os');
 const { pathToFileURL } = require('node:url');
@@ -43,6 +43,129 @@ async function test() {
     };
 
     writeFileSync(join(dir, 'start.html'), example());
+    const inspector = await open('start.html');
+    await inspector.setViewportSize({ width:1440, height:900 });
+    const shot = async name => {
+      if (!process.env.EDITOR_VIEWS) return;
+      mkdirSync(process.env.EDITOR_VIEWS, { recursive:true });
+      await inspector.screenshot({ path:join(process.env.EDITOR_VIEWS, name + '.png') });
+    };
+    const press = name => button(inspector, name).click();
+    const field = inspector.locator('#gate h1');
+    const control = id => inspector.locator('nav #' + id);
+    const setRange = (id, value) => control(id).evaluate((el, v) => {
+      el.value = v;
+      for (const type of ['input','change']) el.dispatchEvent(new Event(type, { bubbles:true }));
+    }, value);
+    await shot('01-closed');
+    await inspector.keyboard.press('e');
+    await field.click();
+    await shot('02-edit-tab');
+    await press('换边');
+    assert.equal((await inspector.locator('nav').boundingBox()).x, 16);
+    await press('换边');
+    await control('px').fill('76');
+    await inspector.keyboard.press('Tab');
+    assert.equal(await field.evaluate(el => el.style.fontSize), '76px');
+    await control('weight').selectOption('600');
+    await press('居中');
+    await setRange('spacing', 2);
+    await setRange('leading', 1.5);
+    assert.deepEqual(await field.evaluate(el => [el.style.fontWeight,el.style.textAlign,el.style.letterSpacing,el.style.lineHeight]),
+      ['600','center','2px','1.5']);
+    await press('恢复默认样式');
+    assert.equal(await field.getAttribute('style'), null);
+    await setRange('size', 78);
+    await press('#137569');
+    await press('撤销');
+    assert.equal(await field.evaluate(el => el.style.color), '');
+    assert.equal(await field.evaluate(el => el.style.fontSize), '78px');
+    await press('#137569');
+    await press('微调');
+    await setRange('scale', 105);
+    await press('舒展');
+    await press('减少动效');
+    await inspector.mouse.move(0,0);
+    await shot('03-tweaks-tab');
+    const size = el => parseFloat(getComputedStyle(el).fontSize);
+    assert.equal(await field.evaluate(size), 81.9);
+    await press('重置全部微调');
+    assert.equal(await field.evaluate(size), 78);
+    await setRange('scale', 102);
+    await press('批注');
+    await field.click();
+    await control('note').fill('标题再精简一点');
+    await press('添加批注');
+    await press('框选区域');
+    const r = await inspector.locator('#gate').boundingBox();
+    const box = async () => {
+      await inspector.mouse.move(r.x+r.width*.68, r.y+r.height*.34);
+      await inspector.mouse.down();
+      await inspector.mouse.move(r.x+r.width*.93, r.y+r.height*.66, { steps:6 });
+      await inspector.mouse.up();
+    };
+    await box();
+    await shot('04-comment-box');
+    await control('note').fill('把水滴向上移动一点');
+    await press('添加批注');
+    await inspector.evaluate(() => Object.defineProperty(navigator,'clipboard',{
+      configurable:true, value:{ writeText:async text => { window.copied = text; } }
+    }));
+    await press('复制修改指令给 Agent');
+    assert.match(await inspector.evaluate(() => window.copied),/把水滴向上移动一点/);
+    await inspector.evaluate(() => Object.defineProperty(navigator,'clipboard',{ value:null }));
+    await press('复制修改指令给 Agent');
+    const prompt = await control('fallback').inputValue();
+    const notes = JSON.parse(prompt.slice(prompt.indexOf('\n')));
+    assert.equal(notes[0].targetId, 'title');
+    assert.equal(notes[1].slideId, 'gate');
+    assert.deepEqual(notes[1].region.map(n => +n.toFixed(2)), [.68,.34,.25,.32]);
+    await press('关闭');
+    await inspector.emulateMedia({ media:'print' });
+    assert.equal(await inspector.locator('nav').isVisible(), false);
+    await inspector.emulateMedia({ media:'screen' });
+    const annotated = await download(inspector,true,'annotated.html');
+    const clean = await download(inspector,false,'clean.html');
+    for (const html of [annotated,clean]) {
+      assert.doesNotMatch(html,/标题再精简一点|把水滴向上移动一点/);
+      assert.match(html,/data-pptx="text"/);
+    }
+    assert.doesNotMatch(clean,/data-edit|deck-editor|deck-private|deck-tweaks|<button/);
+    for (const name of ['annotated.html','clean.html']) {
+      const reopened = await open(name);
+      const heading = reopened.locator('#gate h1');
+      assert.equal(await heading.evaluate(size),79.56);
+      assert.equal(await heading.evaluate(el => getComputedStyle(el).color),'rgb(19, 117, 105)');
+      if (name === 'annotated.html') {
+        await reopened.keyboard.press('e');
+        await button(reopened,'微调').click();
+        await button(reopened,'重置全部微调').click();
+        assert.equal(await heading.evaluate(size),78);
+      }
+    }
+    await press('退出编辑');
+    await inspector.keyboard.press('e');
+    await press('批注');
+    assert.equal(await control('count').textContent(),'0');
+
+    // Purging a private sibling must not shift exported text-scale selectors.
+    writeFileSync(join(dir,'theme.html'), example()
+      .replace('data-deck-id="rain"', 'data-deck-id="rain" style="--accent:#175942"')
+      .replace('<h1 data-edit="title"', '<aside hidden data-deck-private>PRIVATE_NOTE</aside><h1 data-edit="title"'));
+    const themed = await open('theme.html');
+    await themed.keyboard.press('e');
+    await themed.locator('#gate h1').evaluate(el => el.style.setProperty('--transient','TEMP_VALUE'));
+    await themed.locator('#gate h1').click();
+    await button(themed,'#137569').click();
+    await button(themed,'微调').click();
+    await themed.locator('nav #theme').fill('#123456');
+    await themed.locator('nav #scale').press('ArrowRight');
+    const themedHTML = await download(themed,false,'themed-show.html');
+    assert.doesNotMatch(themedHTML,/PRIVATE_NOTE|TEMP_VALUE|data-deck-private/);
+    const themedShow = await open('themed-show.html');
+    assert.equal(await themedShow.locator('#gate h1').evaluate(size),84.84);
+    assert.equal(await themedShow.locator('deck-stage').evaluate(el =>
+      getComputedStyle(el).getPropertyValue('--accent').trim()),'#123456');
     const page = await open('start.html');
     const key = k => page.keyboard.press(k);
     const click = name => button(page, name).click();
@@ -179,7 +302,13 @@ async function test() {
     await check(invalid, 'yard', 0);
     assert.equal(errors.length, 1);
     assert.match(errors[0], /^\[deck-editor\]/);
-    console.log(browser.version(), 'offline editor, IME, undo, reorder, resume and clean export passed');
+    writeFileSync(join(dir,'duplicate.html'), example().replace('id="garden"', 'id="gate"'));
+    const duplicate = await open('duplicate.html');
+    await duplicate.keyboard.press('e');
+    assert.equal(await duplicate.locator('nav').count(),0);
+    assert.equal(errors.length,2);
+    assert.match(errors[1], /^\[deck-editor\]/);
+    console.log(browser.version(), 'offline inspector, styles, tweaks, comments, IME, undo, reorder, resume and clean export passed');
   } finally {
     await browser.close();
     rmSync(dir, { recursive: true, force: true });

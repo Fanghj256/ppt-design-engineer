@@ -6,10 +6,14 @@
   <title>雨后的校园</title>
   <style>
     deck-stage:not(:defined) { visibility:hidden }
-    section { padding:164px; background:#eff5ec; color:#173f39; font:46px/1.6 system-ui,sans-serif }
-    section::before { content:attr(data-screen-label); color:#276960; font-size:32px }
-    h1 { margin:80px 0 44px; font-size:94px; line-height:1.25 }
-    p { max-width:28em; white-space:pre-wrap }
+    section { padding:124px 132px; background:#f5f2e6; color:#174439; font:40px/1.6 "Microsoft YaHei",sans-serif }
+    section::before { content:'FIELD NOTES    /    ' attr(data-screen-label); white-space:pre; color:#367263; font:600 24px/1.4 Arial,sans-serif; letter-spacing:4px }
+    section::after { content:'校园自然观察     ·     雨水篇'; white-space:pre; position:absolute; bottom:88px; left:132px; font-size:24px; letter-spacing:4px }
+    h1 { margin:244px 0 56px; width:fit-content; max-width:100%; font:700 94px/1.3 "Songti SC",SimSun,serif }
+    p { margin:18px 0; width:fit-content; max-width:28em; white-space:pre-wrap }
+    #gate svg { position:absolute; right:0; top:0; height:100%; width:39%; border-radius:54% 0 0 0 }
+    #gate h1 { max-width:56%; font-size:84px }
+    #gate p { color:#4a6256 }
     #yard { background:#153932; color:#f0f4df }
     #yard::before { color:#b3e4cb }
     #yard[data-step="0"] p, #yard[data-step="1"] p:last-child { visibility:hidden }
@@ -18,6 +22,37 @@
 <body>
 <deck-stage data-deck-id="rain">
   <section id="gate" data-label="校门">
+    <svg viewBox="0 0 748 1080" data-cid="pond" aria-label="雨滴落在荷塘上" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="water" x2=".35" y2="1">
+          <stop stop-color="#98b6a0"/><stop offset=".5" stop-color="#397d72"/><stop offset="1" stop-color="#103f39"/>
+        </linearGradient>
+        <g id="rings" fill="none" stroke="#f7f4d6">
+          <ellipse rx="42" ry="13" stroke-width="5"/><ellipse rx="82" ry="25" stroke-width="3"/>
+          <ellipse rx="138" ry="42" stroke-width="2"/><ellipse rx="207" ry="63" opacity=".8" stroke-width="2"/>
+          <ellipse rx="285" ry="87" opacity=".6" stroke-width="2"/><ellipse rx="380" ry="116" opacity=".45"/>
+        </g>
+        <g id="pad">
+          <path d="M0 0L-58 -62A145 68 0 1 1 -103 -48Z"/>
+          <path d="M-115 -24L0 0L110 24M-116 28L0 0L68 -46M-28 56L0 0L12 -56M0 0L122 -18" stroke="#f1e8a0" opacity=".35" fill="none" stroke-width="2"/>
+        </g>
+      </defs>
+      <path fill="url(#water)" d="M0 0H748V1080H0Z"/>
+      <use href="#rings" transform="translate(586 215) scale(.66)" opacity=".6"/>
+      <use href="#rings" transform="translate(310 562)"/>
+      <use href="#rings" transform="translate(52 841) scale(.54)" opacity=".65"/>
+      <path fill="#ffe3a1" d="M310 404C300 444 276 477 310 482C342 477 320 444 310 404"/>
+      <circle fill="#ffebb8" cx="310" cy="518" r="6"/>
+      <use href="#pad" fill="#91ac68" transform="translate(718 748) rotate(8)"/>
+      <use href="#pad" fill="#bccc77" transform="translate(522 872) rotate(-12) scale(1.12)"/>
+      <use href="#pad" fill="#779b59" transform="translate(742 975) rotate(9) scale(1.5)"/>
+      <use href="#pad" fill="#96b368" transform="translate(240 1080) rotate(-13) scale(1.5)"/>
+      <g fill="#fff6dc" transform="translate(566 803)">
+        <path d="M0 0Q-53 -22 0 -91Q48 -24 0 0"/>
+        <path d="M0 0Q-70 1 -77 -62Q-15 -55 0 0M0 0Q74 0 74 -62Q18 -53 0 0" fill="#f5d7ad"/>
+        <path d="M0 0Q-70 12 -96 -25Q-27 -35 0 0M0 0Q72 10 95 -25Q30 -35 0 0"/>
+      </g>
+    </svg>
     <h1 data-edit="title" data-pptx="text">雨停了，水去了哪里？</h1>
     <p data-pptx="text">从校门走到花园，沿途看看脚下的地面。</p>
   </section>
