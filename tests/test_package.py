@@ -30,6 +30,10 @@ class PackageTest(unittest.TestCase):
                              "licenses/garden-skills.txt", "licenses/frontend-slides.txt",
                              "scripts/check_pptx.py"]:
                     self.assertIn(f"{SKILL.name}/{path}", files)
+                for name in ("apple-keynote", "swiss-grid", "editorial-magazine", "linear-studio"):
+                    preview = f"{SKILL.name}/references/style-recipes/previews/{name}.jpg"
+                    self.assertIn(preview, files)
+                    self.assertLessEqual(archive.getinfo(preview).file_size, 380 * 1024)
                 for path in files:
                     self.assertEqual(PurePosixPath(path).parts[0], SKILL.name)
                     if not path.endswith(".md"):

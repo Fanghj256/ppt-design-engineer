@@ -7,6 +7,7 @@
 
     references/style-recipes/
     ├── INDEX.md
+    ├── previews/
     ├── editorial-magazine.md
     ├── apple-keynote.md
     ├── swiss-grid.md
@@ -15,6 +16,13 @@
     ├── stage-contrast.md
     ├── raw-editorial.md
     └── warm-humanist.md
+
+## 先看整套 2×2 参考图
+
+用户发来飞书画册或自选多页拼图，优先看图提取跨页共性，不把图中素材直接搬进成稿。
+没有用户参考时，选定配方后只打开对应的内置原创图（MIT）。宿主不能看图时按文字配方执行。
+
+[克制发布会](previews/apple-keynote.jpg) · [瑞士网格简报](previews/swiss-grid.jpg) · [中文杂志专题](previews/editorial-magazine.jpg) · [精密暗色工程](previews/linear-studio.jpg)
 
 ## 先确定入口
 
