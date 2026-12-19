@@ -20,7 +20,7 @@
 ## 先看整套 2×2 参考图
 
 用户发来飞书画册或自选多页拼图，优先看图提取跨页共性，不把图中素材直接搬进成稿。
-没有用户参考时，选定配方后只打开对应的内置原创图（MIT）。宿主不能看图时按文字配方执行。
+没有用户参考时，只看所选配方附带的内置原创图（MIT）。有对应参考图且宿主能看图时，才将成稿总览与参考图并排对照。无图或无法看图时按文字规范执行。
 
 [克制发布会](previews/apple-keynote.jpg) · [瑞士网格简报](previews/swiss-grid.jpg) · [中文杂志专题](previews/editorial-magazine.jpg) · [精密暗色工程](previews/linear-studio.jpg)
 
@@ -96,9 +96,9 @@
 
 | 模式 | 候选 | 实机先检 |
 |---|---|---|
-| 浅底优先 | [杂志](editorial-magazine.md)、[网格](swiss-grid.md)、[图版](research-tufte.md)、[人文](warm-humanist.md) | 白底投影时宋体横画、细线和图注是否消失 |
+| 浅底优先 | [发布会](apple-keynote.md)、[杂志](editorial-magazine.md)、[网格](swiss-grid.md)、[图版](research-tufte.md)、[人文](warm-humanist.md) | 白底投影时宋体横画、细线和图注是否消失 |
 | 深底优先 | [工程](linear-studio.md)、[舞台](stage-contrast.md) | 暗部是否糊成一片，亮字有无溢光 |
-| 明暗皆可 | [发布会](apple-keynote.md)、[粗野报刊](raw-editorial.md) | 反转底色后主体轮廓、强调色与字重是否仍成立 |
+| 明暗皆可 | [粗野报刊](raw-editorial.md) | 反转底色后主体轮廓、强调色与字重是否仍成立 |
 
 明暗皆可表示可以选定其中一种，也可为明确转折安排反白页。
 若目标设备无法辨认暗部细节，在方向确认前更换候选。别把整套偷偷调成另一种风格。
