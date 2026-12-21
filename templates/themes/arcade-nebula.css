@@ -1,0 +1,54 @@
+/* MIT · Arcade Nebula */
+:root {
+  --bg: #110B26;
+  --surface: #1C133D;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #F5F3FF;
+  --ink-muted: #CCC4ED;
+  --accent: #22D3EE;
+  --accent-alt: #F472B6;
+  --accent-ink: #110B26;
+  --border: #22D3EE;
+  --font-mono: "JetBrains Mono", Consolas, var(--sans);
+  --font-body: var(--sans);
+  --font-display: "JetBrains Mono", Consolas, var(--sans);
+  --signal: var(--accent);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .06em;
+}
+
+.slide .kpi-label {
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide {
+  background-image: radial-gradient(#F472B640 1px, transparent 2px),
+                    radial-gradient(#22D3EE38 1px, transparent 2px);
+  background-position: 0 0, 37px 53px;
+  background-size: 119px 97px, 89px 131px;
+}
+.slide .is-browser::before, .slide .step-item:nth-child(2)::before {
+  background: #F472B6;
+  color: #110B26;
+}
+.slide :is(.step-item,.kpi-item,.compare-col):nth-child(2) {
+  --border: #F472B6;
+  box-shadow: 10px 10px var(--border);
+}
+.slide .cover-title {
+  color: var(--signal);
+  text-shadow: 5px 5px #952663;
+}

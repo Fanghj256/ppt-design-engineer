@@ -1,0 +1,59 @@
+/* MIT · Spectra Pink */
+:root {
+  --bg: #ECEDEF;
+  --surface: #FFFFFF;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #111214;
+  --ink-muted: #494950;
+  --accent: #C91868;
+  --accent-alt: #111214;
+  --accent-ink: #FFFFFF;
+  --border: #111214;
+  --font-mono: "JetBrains Mono", Consolas, var(--sans);
+  --font-body: var(--sans);
+  --font-display: Impact, "Arial Black", var(--sans);
+  --signal: var(--accent);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .kpi-label {
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide .cover-title {
+  letter-spacing: -.065em;
+  font-weight: 900;
+}
+.slide .cover-media {
+  border-inline-start: 18px solid #C91868;
+}
+.slide :is(.step-item:first-child,.kpi-item:first-child,.compare-col.is-highlight) {
+  background: linear-gradient(118deg, #C91868 20%, #91104F);
+  color: #FFFFFF;
+}
+.slide .is-browser::before {
+  background: #C91868;
+  color: #FFFFFF;
+}
+.slide .kpi-val {
+  letter-spacing: -.07em;
+}
+
+.slide.is-accent {
+  --surface: var(--bg);
+  --surface-2: var(--bg);
+}

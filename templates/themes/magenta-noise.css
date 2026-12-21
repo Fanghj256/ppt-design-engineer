@@ -1,0 +1,56 @@
+/* MIT · Magenta Noise */
+:root {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #181218;
+  --ink-muted: #604754;
+  --accent: #C2185B;
+  --accent-alt: #181218;
+  --accent-ink: #FFFFFF;
+  --border: #181218;
+  --font-mono: "JetBrains Mono", Consolas, var(--sans);
+  --font-body: var(--sans);
+  --font-display: Impact, "Arial Black", var(--sans);
+  --signal: var(--accent);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .kpi-label {
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide .cover-title {
+  color: var(--signal);
+  font-weight: 900;
+}
+
+.slide.is-dark, .slide.is-accent {
+  --bg: #C2185B;
+  --ink: #FFFFFF;
+  --ink-muted: #FFFFFF;
+  --surface: #981044;
+  --surface-2: #840D39;
+  --border: #FFFFFF;
+  --accent: #FFFFFF;
+  --accent-ink: #111111;
+  --signal: #FFFFFF;
+}
+.slide .cover-meta {
+  border-inline-start: 12px double currentColor;
+  padding-inline-start: 18px;
+}
