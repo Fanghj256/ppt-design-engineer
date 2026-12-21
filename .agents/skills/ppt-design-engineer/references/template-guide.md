@@ -1,38 +1,22 @@
 # HTML 模板速查
 
 在完整仓库根目录运行命令。单独安装技能后若找不到画廊或工具，先定位完整仓库。
-打开 `gallery/index.html` 离线看样式，也可将画廊连同依赖发布到 GitHub Pages。
-首批 6 种底盘、12 套原创 MIT 主题，计划逐步扩到约 48 套。以当前清单为准。
+内置 6 种底盘、48 套原创 MIT 主题（编号 `01`–`48`）。
+打开 `gallery/index.html` 离线看预览，或运行 `python tools/compose_deck.py --list` 浏览全部主题。
 
 ## 选一个主题
 
-`templates/registry.json` 含 `chassis` 和 `themes`。
-主题字段为 `id`、`code`、`name`、`chassis`、`mode`、`bestFor`、`css`、`preview`。
-用户给出数字编号 `code` 时先查对应 `id`。命令行用 `id`，无需打开其他主题的 CSS。
+用户给出数字编号 `code` 时，从 `templates/registry.json` 的 `themes` 查对应 `id`。
+命令行用 `id`，无需打开其他主题的 CSS。
 
-| 底盘 | 风格 | 适合的画面 |
-|---|---|---|
-| `swiss-grid` | 瑞士与精密网格 | 多列数字对齐 |
-| `editorial-magazine` | 杂志与人文画廊 | 现场照片与长叙事 |
-| `modern-product` | 现代浅色产品与清新风 | 产品特写与界面 |
-| `dark-instrument` | 深色科技与精密仪器 | 监测数据与工程流程 |
-| `bold-poster` | 高对比海报与撞色风 | 开场与行动号召 |
-| `retro-pixel` | 像素、复古界面与网点实验 | 创意工具与展览 |
-
-| 编号 | 主题 ID | 底盘 | 可试的材料 |
-|---|---|---|---|
-| 01 | `swiss-ikb` | swiss-grid | 交通研究 |
-| 02 | `swiss-red-ink` | swiss-grid | 产能与质量 |
-| 03 | `editorial-warm` | editorial-magazine | 书店观察 |
-| 04 | `monocle-journal` | editorial-magazine | 城市漫游 |
-| 05 | `meridian-light` | modern-product | 账单服务 |
-| 06 | `apple-stage` | modern-product | 新品发布 |
-| 07 | `linear-obsidian` | dark-instrument | 开发工具 |
-| 08 | `pulse-radar` | dark-instrument | 网络监控 |
-| 09 | `acid-code` | bold-poster | 社区招募 |
-| 10 | `tempo-vermilion` | bold-poster | 赛事发布 |
-| 11 | `retro-os-window` | retro-pixel | 创意工作坊 |
-| 12 | `overprint-dot` | retro-pixel | 像素艺术展 |
+| 底盘 | 套数 | 适合的画面 | 主题 ID 示例 |
+|---|---:|---|---|
+| `swiss-grid` | 8 | 多列数字对齐 | `swiss-ikb`、`blueprint-ink` |
+| `editorial-magazine` | 9 | 现场照片与长叙事 | `editorial-warm`、`aesop-botanical` |
+| `modern-product` | 8 | 产品特写与界面 | `meridian-light`、`breeze-sky` |
+| `dark-instrument` | 9 | 监测数据与工程流程 | `pulse-radar`、`vercel-prism` |
+| `bold-poster` | 8 | 开场与行动号召 | `tempo-vermilion`、`route-sunshine` |
+| `retro-pixel` | 6 | 创意工具与展览 | `retro-os-window`、`arcade-nebula` |
 
 ## 初始化离线稿
 

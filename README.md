@@ -31,17 +31,17 @@
 
 ## 画廊里有什么
 
-首批 12 套主题共用 6 类版式，计划逐步扩展到约 48 套主题。
-先看哪一类最适合你的材料，再到画廊比较同类的两种风格。
+内置 6 大布局系列 × 48 套原创 MIT 主题（编号 `01`–`48`）。
+打开 `gallery/index.html` 比较同类预览，或运行 `python tools/compose_deck.py --list` 查看全部主题。
 
-| 主要材料 | 可以先看 | 主题编号示例 |
+| 主要材料 | 布局系列 | 主题 ID 示例 |
 |---|---|---|
-| 预算和方案对照 | 瑞士网格 | `swiss-ikb` |
-| 访谈和现场照片 | 人文杂志 | `editorial-warm` |
-| 产品截图 | 浅色产品展示 | `meridian-light` |
-| 技术流程 | 深色仪表 | `pulse-radar` |
-| 大屏开场 | 高对比海报 | `tempo-vermilion` |
-| 复古界面 | 像素与网点 | `retro-os-window` |
+| 预算和方案对照 | 瑞士网格（8 套） | `swiss-ikb`、`blueprint-ink` |
+| 访谈和现场照片 | 人文杂志（9 套） | `editorial-warm`、`aesop-botanical` |
+| 产品截图 | 浅色产品展示（8 套） | `meridian-light`、`breeze-sky` |
+| 技术流程 | 深色仪表（9 套） | `pulse-radar`、`vercel-prism` |
+| 大屏开场 | 高对比海报（8 套） | `tempo-vermilion`、`route-sunshine` |
+| 复古界面 | 像素与网点（6 套） | `retro-os-window`、`arcade-nebula` |
 
 模板库 `templates/` 和离线画廊 `gallery/index.html` 独立于 [Skill](.agents/skills/ppt-design-engineer/SKILL.md)。AI 每次只读选中的那一套，把更多空间留给你的材料。画廊也可以发布到 GitHub Pages。以后还能把同一套模板接入 DeepSeek harness 或 OpenCode 插件。
 

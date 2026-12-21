@@ -1,7 +1,8 @@
 """Offline template contract and optional real-browser checks."""
 import copy
 import json
-from tools.compose_deck import validate_registry
+from tools.compose_deck import bundle, validate_registry
+from tools.build_gallery import STUDIES, artwork, gallery, showcase, write_deck
 import os
 import re
 import struct
@@ -50,14 +51,19 @@ class Templates(unittest.TestCase):
         families = {c["id"] for c in DATA["chassis"]}
         self.assertEqual(len(DATA["chassis"]), 6)
         self.assertEqual(len(families), 6)
+        counts = {"swiss-grid": 8, "editorial-magazine": 9, "modern-product": 8,
+                  "dark-instrument": 9, "bold-poster": 8, "retro-pixel": 6}
+        self.assertEqual(families, set(counts))
         for c in DATA["chassis"]:
             self.assertTrue(all(c[k] for k in ("name", "nameEn", "summary", "bestFor")))
             self.assertEqual(c["layouts"], LAYOUTS)
             self.assertEqual(c["css"], f"chassis/{c['id']}.css")
-            self.assertEqual(sum(t["chassis"] == c["id"] for t in DATA["themes"]), 2)
-        self.assertEqual([t["code"] for t in DATA["themes"]], [f"{i:02}" for i in range(1, 13)])
-        self.assertEqual(len({t["id"] for t in DATA["themes"]}), 12)
+            self.assertEqual(sum(t["chassis"] == c["id"] for t in DATA["themes"]), counts[c["id"]])
+        self.assertEqual([t["code"] for t in DATA["themes"]], [f"{i:02}" for i in range(1, 49)])
+        self.assertEqual(len({t["id"] for t in DATA["themes"]}), 48)
         for t in DATA["themes"]:
+            self.assertEqual(set(t), {"id", "code", "name", "nameEn", "chassis", "mode", "tags",
+                                      "bestFor", "palette", "css", "preview"})
             self.assertIn(t["chassis"], families)
             self.assertIn(t["mode"], ("light", "dark", "mixed"))
             self.assertTrue(all(t[k] for k in ("name", "nameEn", "bestFor")))
@@ -82,6 +88,8 @@ class Templates(unittest.TestCase):
                 validate_registry(data)
 
     def test_css(self):
+        self.assertEqual({p.name for p in (LIB / "themes").glob("*.css")},
+                         {f"{t['id']}.css" for t in DATA["themes"]})
         for entry in [*DATA["chassis"], *DATA["themes"], {"css": "chassis/_base.css"}]:
             css = read(LIB / entry["css"])
             self.assertNotRegex(css, r"@import|https?://")
@@ -100,6 +108,14 @@ class Templates(unittest.TestCase):
 
     def test_gallery(self):
         html = read(GALLERY / "index.html")
+        self.assertEqual(html, gallery(DATA))
+        self.assertEqual(html.count('<button class="card"'), 48)
+        self.assertEqual(re.findall(r'data-id="([^"]+)"', html), [t["id"] for t in DATA["themes"]])
+        self.assertEqual(set(STUDIES), {t["id"] for t in DATA["themes"]})
+        self.assertEqual(len({study["artStyle"] for study in STUDIES.values()}), 48)
+        self.assertEqual(len({artwork(t) for t in DATA["themes"]}), 48)
+        self.assertEqual({p.name for p in (GALLERY / "previews").glob("*.jpg")},
+                         {f"{t['id']}.jpg" for t in DATA["themes"]})
         links = re.findall(r'(?:src|href)="([^"]+)"', html)
         self.assertCountEqual(links, [t["preview"] for t in DATA["themes"]])
         for link in links:
@@ -124,6 +140,62 @@ class Templates(unittest.TestCase):
             self.assertIn(expected, html)
             for name in ("deck-stage.js", "deck-editor.js"):
                 self.assertIn(read(folder / name), html)
+
+    @unittest.skipUnless(os.getenv("PPTX_EXPORT_CHANNEL"), "Set PPTX_EXPORT_CHANNEL for Chrome/Edge")
+    def test_all_showcases_and_layouts(self):
+        # Reuse the gallery's populated slots. Exercise the remaining layouts
+        # once per family, including both comparison and process endings.
+        slots = {}
+        with tempfile.TemporaryDirectory() as tmp:
+            expected = {}
+            for theme in DATA["themes"]:
+                slides = showcase(theme)
+                if theme["mode"] == "mixed":
+                    self.assertEqual(re.findall(r'<section class="slide is-dark" data-layout="(L..)"', slides),
+                                     ["L03", "L08" if STUDIES[theme["id"]].get("comparison") else "L09"])
+                write_deck(Path(tmp) / theme["id"], bundle(DATA, theme), slides)
+                expected[theme["id"]] = 4
+                for section in re.findall(r"<section .*?</section>", slides, re.S):
+                    code = re.search(r'data-layout="(L..)"', section)[1]
+                    slots.setdefault(code, section.replace("slide is-dark", "slide").replace('id="steps"', f'id="{code}"'))
+
+            frame = '<div class="shot-frame"><svg viewBox="0 0 500 300"><circle cx="250" cy="150" r="110"/></svg></div>'
+            card = f'<figure class="media-card">{frame}<figcaption class="shot-caption">现场</figcaption></figure>'
+            for code, body in {
+                "L02": '<p class="sec-num">01</p><h2 class="sec-title">现场</h2><p class="sec-desc">观察动线</p>',
+                "L04": f'<h2 class="slide-head">入口</h2><figure class="stage-media">{frame}</figure>',
+                "L05": f'<h2 class="slide-head">记录</h2><div class="media-grid cols-3">{card*3}</div>',
+                "L06": '<p class="quote-kicker">速记</p><p class="quote-text">先看路标</p><p class="quote-attr">访谈</p>',
+                "L10": '<p class="closing-kicker">小结</p><h2 class="closing-title">下一站</h2>'
+                       '<ul class="closing-points"><li>调整路标</li></ul><p class="closing-cta">复测</p>',
+            }.items():
+                slots[code] = f'<section class="slide" data-layout="{code}" id="{code}">{body}</section>'
+            self.assertCountEqual(slots, LAYOUTS)
+            for family in DATA["chassis"]:
+                key = family["id"]
+                theme = next(t for t in DATA["themes"] if t["chassis"] == key)
+                write_deck(Path(tmp) / key, bundle(DATA, theme), "".join(slots[k] for k in LAYOUTS))
+                expected[key] = 10
+
+            script = """
+            const { launch, validate } = require(process.argv[1]);
+            const { join } = require("node:path");
+            (async () => {
+              const browser = await launch();
+              try {
+                for (const key of process.argv.slice(3)) {
+                  const report = await validate(browser, join(process.argv[2], key, "index.html"));
+                  console.log(JSON.stringify([key, report]));
+                }
+              } finally { await browser.close(); }
+            })();
+            """
+            output = subprocess.check_output(["node", "-e", script, VALIDATE, tmp, *expected])
+            reports = dict(json.loads(line) for line in output.splitlines())
+            self.assertEqual(reports.keys(), expected.keys())
+            for key, count in expected.items():
+                with self.subTest(deck=key):
+                    self.assertEqual(reports[key], dict(slides=count, states=count, errors=[], warnings=[]))
 
     @unittest.skipUnless(os.getenv("PPTX_EXPORT_CHANNEL"), "Set PPTX_EXPORT_CHANNEL for Chrome/Edge")
     def test_validator(self):

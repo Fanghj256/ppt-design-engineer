@@ -11,7 +11,7 @@
   --border: color-mix(in srgb, var(--bg), var(--ink) 24%);
   --font-body: var(--sans);
   --font-display: "SF Pro Display", var(--sans);
-  --signal: var(--accent);
+  --signal: #006BD6;
 }
 
 .slide .cover-meta {

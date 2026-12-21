@@ -4,57 +4,278 @@ import json
 import subprocess
 import tempfile
 from html import escape
+from math import cos, sin
 from pathlib import Path
 
-from PIL import Image, ImageDraw
-from compose_deck import GALLERY, ROOT, SKILL, asset, bundle, init, read, registry, validate_registry
+if __package__:
+    from .compose_deck import GALLERY, ROOT, SKILL, asset, bundle, init, read, registry, validate_registry
+else:
+    from compose_deck import GALLERY, ROOT, SKILL, asset, bundle, init, read, registry, validate_registry
 
 VALIDATOR = SKILL / "scripts/validate_deck.cjs"
 
-# Fictional studies. Each chart shows three successive observations of one rate.
-STUDIES = {
-    "swiss-ikb": ("CITY / TRANSIT", "换乘之间", "早高峰的八分钟", "站台分流后，换乘更快",
-                  "将等候区移到扶梯两侧，给下车乘客留出一条直行通道。", "八分钟内换乘率", (52, 68, 86),
-                  "沿着乘客的脚步改造站台", "计时|记录换乘用时", "分流|分开进出人流", "复测|对比高峰时段"),
-    "swiss-red-ink": ("WORKS / 04", "精度之内", "装配线上的质量控制", "在装配前发现偏差",
-                      "首件测量改到工位旁，操作员可以在整批开工前调整夹具。", "一次装配合格率", (74, 85, 96),
-                      "把检测移到工位旁", "取样|保留首件样本", "校准|调整夹具间距", "复核|抽检后续批次"),
-    "editorial-warm": ("THE BOOK REVIEW", "书店入夜", "街角书房的夜间实验", "打烊前的第二场相遇",
-                       "晚八点，店员把长桌留给附近的读者。有人带来刚读完的书，也有人只来听。", "夜读座位使用率", (38, 56, 82),
-                       "一场夜读的三个时刻", "入席|各自挑一本书", "共读|读出喜欢的一段", "散场|给下位读者留信"),
-    "monocle-journal": ("THE COAST ISSUE", "沿岸慢行", "港口城市的周末指南", "渡船接上了步道",
-                        "从码头到旧市集，沿岸新开的三处入口让旅客可以步行完成最后一公里。", "旅客步行到达率", (42, 55, 73),
-                        "从早市走到灯塔", "清晨|在鱼市吃早餐", "正午|乘渡船到对岸", "日落|沿堤岸去灯塔"),
-    "meridian-light": ("MERIDIAN / PAY", "每笔有据", "小团队的自动对账工具", "流水自动匹配票据",
-                       "系统按金额和商户匹配记录，财务只需复核存疑的条目。", "票据自动匹配率", (46, 71, 93),
-                       "一笔支出如何入账", "采集|导入银行流水", "匹配|关联原始票据", "确认|复核异常金额"),
-    "apple-stage": ("SOUND / STUDIO", "听见细节", "口袋里的录音室", "让说话声更清楚",
-                    "在咖啡馆里录一段采访。打开人声增强，杯碟碰撞的声音就退到了背景里。", "盲听辨词正确率", (58, 76, 94),
-                    "从灵感到成片", "轻触|立即开始录音", "降噪|保留人声细节", "分享|导出剪辑片段"),
-    "linear-obsidian": ("BUILD / PIPELINE", "合并之前", "持续集成流水线复盘", "复用未变更的构建",
-                         "按依赖关系生成缓存键。只修改界面时，后端无需重新编译。", "构建缓存命中率", (35, 63, 91),
-                         "让改动范围决定构建范围", "识别|找出变更文件", "追踪|解析依赖关系", "执行|按需构建模块"),
-    "pulse-radar": ("EDGE / TELEMETRY", "边缘脉搏", "跨区网络的延迟观测", "请求就近抵达节点",
-                    "路由器根据最近一分钟的实测延迟选择入口，拥塞时自动切换线路。", "低于 50 ms 的请求占比", (57, 74, 95),
-                    "从探测到切换", "采样|记录往返延迟", "评估|比较可用线路", "切换|验证新路由"),
-    "acid-code": ("OPEN SOURCE / JAM", "开源现场", "第一次提交挑战赛", "第一条评论来得更早",
-                  "维护者轮流值班，帮新贡献者在活动结束前完成第一次修改。", "当天收到反馈的比例", (32, 59, 89),
-                  "带上电脑，加入协作", "选题|认领一个问题", "提交|附上验证步骤", "合并|回应评审意见"),
-    "tempo-vermilion": ("TEMPO / RUN CLUB", "跑进晨光", "城市十公里训练营", "跟着自己的配速跑",
-                        "按日常配速重新分组，每组安排一名领跑员，减少后半程掉队。", "全程跟组完成率", (54, 72, 88),
-                        "下一次晨跑，从这里出发", "热身|慢走活动关节", "起跑|跟随分组节奏", "收尾|记录分段用时"),
-    "retro-os-window": ("DESKTOP / LAB", "桌面工坊", "给旧电脑换张脸", "拖一拖，图标就归位",
-                        "让图标吸附到最近的网格点，第一次动手的同学也能排出整齐的桌面。", "独立完成作品的比例", (44, 67, 92),
-                        "拼一套自己的桌面", "描边|勾出图标轮廓", "上色|挑选四色调色板", "打包|导出主题文件"),
-    "overprint-dot": ("ARCADE / PLAYTEST", "像素闯关", "街机试玩日记", "让跳跃时机看得见",
-                      "起跳前一拍，地砖会亮起。玩家可以跟着节奏跳过第一道沟。", "首轮通关率", (25, 48, 78),
-                      "把第一关拆成三拍", "观察|辨认发光地砖", "准备|走到平台边缘", "起跳|落在下一格"),
-}
+STUDIES = json.loads(read(ROOT / "tools/gallery_studies.json"))
+
+
+def cover_mark(key, palette):
+    """Draw a 600-unit cover illustration with the theme's own inks."""
+    a, b, c, g, s = (palette[k] for k in ("accent", "ink", "accentAlt", "ground", "surface"))
+    parts = []
+
+    def draw(tag, attrs, fill, stroke=None, width=1, angle=0, opacity=1):
+        rotation = f' transform="rotate({angle} 300 300)"' if angle else ""
+        line = f' stroke="{stroke}" stroke-width="{width}"' if stroke else ""
+        parts.append(f'<{tag} {attrs} fill="{fill}"{line}{rotation} opacity="{opacity}"/>')
+
+    def box(x, y, w, h, color, radius=0, **kw):
+        draw("rect", f'x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}"', color, **kw)
+
+    def dot(x, y, r, color, **kw):
+        draw("circle", f'cx="{x}" cy="{y}" r="{r}"', color, **kw)
+
+    def path(d, color="none", **kw):
+        draw("path", f'd="{d}"', color, **kw)
+
+    def line(d, color, width, **kw):
+        path(d, stroke=color, width=width, **kw)
+
+    if key == "grid-waves":
+        box(30, 30, 540, 312, a)
+        line("M100 186H490M374 72L488 186 374 300", g, 44)
+        for y in range(395, 570, 45):
+            line(f"M30 {y}q45 -36 90 0t90 0t90 0t90 0t90 0t90 0", b, 14)
+    elif key == "blueprint-arch":
+        for i in range(30, 580, 45):
+            line(f"M30 {i}H570M{i} 30V570", a, 1, opacity=.32)
+        for r in range(55, 230, 42):
+            line(f"M{300-r} 525V280a{r} {r} 0 0 1 {2*r} 0V525", a, 8)
+        line("M30 525H570M300 30V570M30 280H570", b, 3)
+        for x in (77, 523):
+            dot(x, 280, 10, g, stroke=b, width=3)
+    elif key == "bars-stair":
+        for i in range(6):
+            box(40+i*89, 464-i*72, 74, 86+i*72, a if i < 5 else c)
+            box(40+i*89, 422-i*72, 74, 12, b)
+        line("M40 60H210M40 87H124", b, 10)
+    elif key == "tufte-scatter":
+        line("M60 44V540H560", b, 3)
+        for i in range(10):
+            line(f"M{80+i*50} 540v13M47 {70+i*50}h13", b, 3)
+        for i in range(68):
+            x = 85 + i*7
+            dot(x, 481-i*5.4+90*sin(i*8)*cos(i*1.3), 7+i%4, c, opacity=.74)
+        line("M80 489L560 106", a, 5)
+        dot(424, 108, 23, g, stroke=a, width=6)
+    elif key == "braun-dial":
+        box(16, 16, 568, 568, s, 58)
+        for i in range(60):
+            line("M300 50V86" if i%5 == 0 else "M300 50V66", b, 7 if i%5 == 0 else 3, angle=i*6)
+        dot(300, 300, 192, b)
+        dot(300, 300, 159, c)
+        line("M300 110V285", a, 24, angle=48)
+        dot(300, 300, 28, a)
+    elif key == "poster-blocks":
+        box(30, 30, 540, 540, a)
+        for i in range(3):
+            path(f"M60 {60+i*165}h480l-155 142H60Z", g)
+        dot(469, 459, 75, b)
+    elif key == "botanical-arch":
+        path("M78 560V260a222 222 0 0 1 444 0V560Z", s, stroke=c, width=5)
+        line("M278 560Q337 314 288 136", c, 6)
+        for i in range(4):
+            y = 512-i*85
+            path(f"M300 {y}q-140 -6 -165 -112q126 12 165 112", a)
+            path(f"M307 {y-26}q130 -8 155 -120q-123 18 -155 120", a, opacity=.73)
+        path("M295 183Q239 138 290 66Q348 126 295 183", c)
+    elif key == "zen-circle":
+        for i in range(15):
+            line(f"M{425+i*2} 115C{100-i*3} -50 -32 510 310 {490+i*3}Q530 520 518 {225-i*5}", c, 5)
+        box(411, 409, 108, 108, a)
+        line("M435 431h60v64h-60zM465 432v62M435 462h60", g, 5)
+    elif key == "book-spine":
+        for i, h in enumerate((415, 493, 466, 390, 515, 440)):
+            x = 43+i*87
+            box(x, 556-h, 80, h, (b, c, a)[i%3], 6)
+            line(f"M{x+9} 503h62m-62 13h62M{x+9} {598-h}h62", g, 4)
+            dot(x+40, 644-h, 13, g)
+    elif key == "gallery-frame":
+        box(52, 35, 496, 530, s, stroke=b, width=10)
+        box(122, 98, 356, 404, c)
+        dot(300, 300, 142, a)
+        path("M300 158A142 142 0 0 0 300 442Z", g)
+        path("M300 158L442 300 300 442Z", b)
+    elif key == "court-lines":
+        box(105, 30, 390, 540, "none", stroke=b, width=6)
+        line("M156 30V570M444 30V570M156 146H444M156 454H444M300 146V454M68 300H532", b, 5)
+        dot(382, 222, 68, a)
+        line("M348 165Q400 220 348 279M416 165Q364 220 416 279", g, 5)
+    elif key == "warm-orbit":
+        for i in range(24):
+            box(284, 28, 32, 52, c, 4, angle=i*15)
+        dot(300, 300, 231, g, stroke=c, width=24)
+        for i in range(6):
+            line("M300 300V80", c, 22, angle=i*60)
+        dot(300, 300, 71, a)
+        dot(300, 300, 29, g)
+        line("M300 300L455 441", b, 32)
+        dot(455, 441, 38, a)
+    elif key == "broadsheet-cols":
+        line("M34 45H566M34 137H566M34 553H566", b, 8)
+        for x in range(44, 550, 43):
+            box(x, 65, 32, 52, b)
+        box(36, 163, 342, 189, a)
+        path("M36 352L165 202 220 266 284 235 378 352Z", s)
+        for i in range(3):
+            for j in range(0 if i == 2 else 11, 21):
+                box(36+i*182, 165+j*18, 110 if j%5 == 0 else 162, 6, b)
+    elif key == "sky-layers":
+        for i, color in enumerate((c, a, s)):
+            path(f"M22 {365-i*88}l556 -128 -218 215 -112 -70Z", color, stroke=c, width=3)
+        path("M248 206L578 61 303 237 269 326Z", c)
+    elif key == "mist-petals":
+        for i in range(12):
+            draw("ellipse", 'cx="300" cy="181" rx="76" ry="151"', a if i%2 else c,
+                 angle=i*30, opacity=.34, stroke=s, width=3)
+        dot(300, 300, 63, s)
+        dot(300, 300, 22, c)
+    elif key == "glow-orb":
+        for r in range(276, 125, -5):
+            dot(300, 300, r, a, opacity=.045)
+        dot(300, 300, 128, c)
+        path("M300 181Q309 291 419 300Q309 309 300 419Q291 309 181 300Q291 291 300 181", s)
+    elif key == "ice-cube":
+        path("M300 30L540 164V432L300 570 60 432V164Z", s, stroke=c, width=7)
+        path("M60 164L300 299 540 164V432L300 570 60 432Z", a, opacity=.23)
+        for i in range(4):
+            line(f"M60 {164+i*89}l240 135 240 -135", a, 5)
+            line(f"M{60+i*80} {164+i*45}l240 -134M{540-i*80} {164+i*45}l-240 -134", c, 4)
+        line("M300 299V570", c, 7)
+    elif key == "violet-grid":
+        for i in range(9):
+            x, y = 118+i%3*182, 118+i//3*182
+            box(x-80, y-80, 160, 160, a if i in (0, 4, 5, 7) else s, 44)
+            if i in (0, 4, 5, 7):
+                line(f"M{x-45} {y}l32 32 58 -65", g, 17)
+            else:
+                dot(x, y, 19, c)
+    elif key == "notebook-cards":
+        for angle, color in [(-14, c), (12, a), (0, s)]:
+            box(114, 68, 372, 464, color, 18, angle=angle, stroke=b, width=5)
+        for y in range(144, 484, 68):
+            line(f"M94 {y}h48M224 {y}H440", b, 7)
+            box(165, y-16, 32, 32, a if y<340 else g, stroke=b, width=3)
+    elif key == "prism-ribbon":
+        for i in range(15):
+            path(f"M{30+i*11} 515L300 {46+i*8} 570 515Z", g, stroke=a if i<8 else c, width=5)
+        path("M300 158L570 515H410Z", b)
+    elif key == "command-keys":
+        for angle, color in [(-15, a), (12, c), (0, s)]:
+            box(90, 90, 420, 420, color, 88, angle=angle, stroke=b, width=4)
+        line("M250 250H195a55 55 0 1 1 55 -55V405a55 55 0 1 1 -55 -55H405"
+             "a55 55 0 1 1 -55 55V195a55 55 0 1 1 55 55Z", a, 25)
+    elif key == "teal-nodes":
+        for i in range(6):
+            line("M300 300L300 66 502 183 300 300", a, 5, angle=i*60)
+            dot(300, 66, 40, s, stroke=c, width=8, angle=i*60)
+            dot(300, 66, 13, c, angle=i*60)
+        dot(300, 300, 78, a)
+        dot(300, 300, 41, g)
+    elif key == "forest-halo":
+        for r in range(112, 271, 9):
+            dot(300, 290, r, "none", stroke=c, width=5, opacity=(280-r)/180)
+        for x, y, h in [(128, 285, 230), (449, 222, 303), (300, 117, 440)]:
+            path(f"M{x} {y}l{h*.34} {h}h{-h*.68}Z", g, stroke=a, width=6)
+    elif key == "sensor-bars":
+        for i in range(12):
+            for j in range((4, 7, 11, 16, 13, 8, 6, 10, 13, 9, 5, 3)[i]):
+                box(33+i*45, 530-j*32, 37, 24, c if j>11 else a, 3, opacity=.45+j*.035)
+        line("M33 124H566", b, 4)
+    elif key == "velo-wave":
+        for i in range(13):
+            line(f"M12 {360+i*14}h95l48 -95 66 132 95 -309 75 272h66l42 -97 50 97h40",
+                 a if i else c, 6, opacity=1-i*.063)
+    elif key == "star-chart":
+        for r in (80, 165, 256):
+            dot(300, 300, r, "none", stroke=a, width=2)
+        for i in range(12):
+            line("M300 24V65", c, 4, angle=30*i)
+        for i in range(110):
+            dot(300, 300-(i*97)%250, 1+i%4, b, angle=i*137)
+        line("M104 309L214 188 321 284 405 120 472 349 330 440", a, 5)
+        for x, y in [(104,309), (214,188), (321,284), (405,120), (472,349), (330,440)]:
+            dot(x, y, 14, c)
+    elif key == "sound-bars":
+        for i in range(24):
+            h = int(48+205*sin(i*.36)**2)
+            box(11+24*i, 300-h, 18, 2*h, a if i%3 else b)
+        box(0, 287, 600, 26, g)
+    elif key == "brute-slash":
+        for x in (22, 141, 260):
+            path(f"M{x} 550l210 -500h104l-210 500Z", a)
+        path("M22 365L578 162V230L22 433Z", b)
+    elif key == "candy-blocks":
+        for i, color in enumerate((a, c, b)):
+            box(48+174*i, 65+i*69, 156, 338, color, 78)
+            box(105+174*i, 403+i*69, 42, 49, b, 14)
+            line(f"M84 {204+i*69}v-56q0 -46 46 -46", s, 13)
+    elif key == "route-map":
+        for i in range(5):
+            line(f"M20 {90+i*105}H580M{90+i*105} 20V580", b, 2, opacity=.28)
+        route = "M90 510V300H300V90H510V405"
+        line(route, g, 56)
+        line(route, c, 32)
+        for x, y in [(90,510), (90,300), (300,300), (300,90), (510,90), (510,405)]:
+            dot(x, y, 28, g, stroke=b, width=10)
+        dot(510, 405, 15, c)
+    elif key == "spectra-prism":
+        for i in range(18):
+            path("M300 300L570 214V286Z", a if i%2 else b, angle=20*i)
+        dot(300, 300, 91, g)
+        dot(300, 300, 53, b)
+    elif key == "festival-stripes":
+        for i in range(4):
+            for j in range(4):
+                x, y = 32+i*134, 32+j*134
+                box(x, y, 134, 134, a if (i+j)%2 else c)
+                for k in range(4):
+                    d = f"M{x+16+34*k} {y}v134" if (i+j)%2 else f"M{x} {y+16+34*k}h134"
+                    line(d, b if k == 0 else g, 12)
+    elif key == "mosaic-tiles":
+        for i in range(8):
+            for j in range(8):
+                x, y = 32+i*68, 32+j*68
+                box(x, y, 63, 63, (a, b, c, s)[(i//2+j//2)%4])
+                if (i+j)%2:
+                    path(f"M{x} {y}h63v63Z", g)
+    elif key == "halftone-ring":
+        dot(300, 300, 275, a)
+        for i in range(-12, 13):
+            for j in range(-12, 13):
+                radius = 13-2.7*abs(8-(i*i+j*j)**.5)
+                if radius > 0:
+                    dot(300+i*23, 300+j*23, radius, b)
+    elif key == "arcade-rocket":
+        rows = ("....c....", "...ccc...", "...aaa...", "..aaaaa..", "..abbba..", "..abgba..",
+                "..abbba..", ".caaaaac.", "ccaaaaacc", "cc.aaa.cc", "c..ccc..c", "...cbc...", "....c....")
+        for j, row in enumerate(rows):
+            for i, bit in enumerate(row):
+                if bit != ".":
+                    box(111+i*42, 27+j*42, 42, 42, dict(a=a, b=b, c=c, g=g)[bit], angle=35)
+        for x, y in [(90, 130), (480, 450), (278, 65), (330, 530)]:
+            line(f"M{x-24} {y}h48m-24 -24v48", b, 12)
+    elif key == "matrix-signal":
+        for x in range(16):
+            for y in range(16):
+                hit = (x+2*y)%7 == 0 or (y%4 == 0 and x%4 == 0)
+                dot(45+x*34, 45+y*34, 13, a if hit else c if x == 9 else s)
+    else:
+        raise ValueError(f"Unknown art style: {key}")
+    return "".join(parts)
 
 
 def artwork(theme):
     """Original vector marks in a square viewBox, ordered by registry ID."""
-    key = theme["id"]
+    key = STUDIES[theme["id"]]["artStyle"]
     a, b, c = (theme["palette"][k] for k in ("accent", "ink", "accentAlt"))
     if key == "swiss-ikb":
         shapes = ''.join(f'<path d="M{x} 0v210q0 90 90 90h110q90 0 90 90v210" '
@@ -91,11 +312,13 @@ def artwork(theme):
     elif key in ("acid-code", "tempo-vermilion"):
         shapes = ''.join(f'<path d="M{x} 60l155 240-155 240" stroke="{a if key=="acid-code" else b}" '
                          'fill="none" stroke-width="60"/>' for x in (38, 204, 370))
-    else:
+    elif key in ("retro-os-window", "overprint-dot"):
         rows = ("0011111100", "0111111110", "1100110011", "1111111111", "0011111100", "0110000110", "1100000011")
         colors = [a, c, "#00E5FF", "#39FF14"] if key == "overprint-dot" else [b, c, a]
         shapes = ''.join(f'<rect x="{26+x*55}" y="{100+y*55}" width="50" height="50" fill="{colors[y%len(colors)]}"/>'
                          for y, row in enumerate(rows) for x, bit in enumerate(row) if bit == "1")
+    else:
+        shapes = cover_mark(key, theme["palette"])
     return f'<svg viewBox="0 0 600 600" aria-hidden="true">{shapes}</svg>'
 
 
@@ -134,21 +357,10 @@ def chart(theme, metric, values):
     <g fill="currentColor" font-size="36" text-anchor="middle">{''.join(bars)}</g></svg>"""
 
 
-COMPARISONS = {
-    "swiss-red-ink": ("整批送检", "生产结束后集中抽检，发现偏差时需要返查整批零件。",
-                      "首件放行", "先检查第一件的尺寸，校准夹具后再启动批量生产。"),
-    "apple-stage": ("原始录音", "保留咖啡馆的环境声，适合记录现场氛围。",
-                    "人声增强", "降低持续的背景声，方便回听采访中的每一句话。"),
-    "linear-obsidian": ("完整构建", "从头编译所有模块，用于正式发布前的全量验证。",
-                        "增量构建", "只编译受影响的模块，缩短日常提交的反馈时间。"),
-    "retro-os-window": ("自由摆放", "保留拖动结束时的位置，方便快速试排图案。",
-                        "吸附网格", "松手后对齐到最近的交点，批量整理桌面图标。"),
-}
-
-
 def showcase(t):
-    series, title, sub, finding, copy, metric, values, action, *steps = STUDIES[t["id"]]
-    alt = " is-dark" if t["mode"] == "mixed" and t["id"] != "tempo-vermilion" else ""
+    study = STUDIES[t["id"]]
+    series, title, sub, finding, copy, metric, values, action, *steps = study["study"]
+    alt = " is-dark" if t["mode"] == "mixed" else ""
     items = "".join(f'<div class="step-item"><h3>{verb}</h3><p>{detail}</p></div>'
                     for verb, detail in (s.split("|") for s in steps))
     bars = "".join(f'<div class="bar-row"><span>第 {i} 轮</span><i style="--value:{v}%"></i>'
@@ -157,8 +369,8 @@ def showcase(t):
                    for v, label in [(f"{values[-1]}%", "本轮结果"), (f"{values[0]}%", "首轮基准"),
                                     (f"+{values[-1]-values[0]}", "提升百分点")])
     layout, guide = "L09", f'<div class="step-track">{items}</div>'
-    if t["id"] in COMPARISONS:
-        left, before, right, after = COMPARISONS[t["id"]]
+    if study.get("comparison"):
+        left, before, right, after = study["comparison"]
         layout, action = "L08", f"{left}与{right}"
         guide = f"""<div class="compare-grid">
           <div class="compare-col"><p class="eyebrow">A / 01</p><h3>{left}</h3><p>{before}</p></div>
@@ -210,6 +422,8 @@ def gallery(data):
 
 
 def montage(folder, target):
+    from PIL import Image, ImageDraw
+
     canvas = Image.new("RGB", (1920, 1080))
     for i in range(4):
         with Image.open(folder / f"{i}-0.png") as frame:
@@ -237,7 +451,7 @@ const { pathToFileURL } = require("node:url");
       const dir = join(root,id);
       const report = await validate(browser, join(dir,"index.html"), dir);
       console.log(id, JSON.stringify(report));
-      if (report.errors.length || report.states !== 4) process.exitCode = 1;
+      if (report.errors.length || report.warnings.length || report.slides !== 4 || report.states !== 4) process.exitCode = 1;
     }
     if (!ids.length) {
       const page = await browser.newPage({viewport:{width:1440,height:900}});
@@ -251,6 +465,14 @@ const { pathToFileURL } = require("node:url");
 """
 
 
+def write_deck(folder, css, slides):
+    init(folder, css)
+    path = folder / "index.html"
+    html = read(path)
+    start = html.index(">", html.index("<deck-stage")) + 1
+    path.write_text(html[:start] + slides + html[html.index("</deck-stage>"):], encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--screenshot", type=Path, default=ROOT / "output/v04-views/gallery-home.png")
@@ -261,12 +483,7 @@ def main():
     args.screenshot.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         for theme in data["themes"]:
-            folder = Path(tmp) / theme["id"]
-            init(folder, bundle(data, theme))
-            path = folder / "index.html"
-            html = read(path)
-            start = html.index(">", html.index("<deck-stage")) + 1
-            path.write_text(html[:start] + showcase(theme) + html[html.index("</deck-stage>"):], encoding="utf-8")
+            write_deck(Path(tmp) / theme["id"], bundle(data, theme), showcase(theme))
         command = ["node", "-e", RENDER, VALIDATOR, tmp, index, args.screenshot]
         subprocess.run([*command, *(t["id"] for t in data["themes"])], check=True)
         for theme in data["themes"]:

@@ -398,6 +398,834 @@
       },
       "css": "themes/overprint-dot.css",
       "preview": "previews/overprint-dot.jpg"
+    },
+    {
+      "id": "swiss-signal-amber",
+      "code": "13",
+      "name": "瑞士安全橙",
+      "nameEn": "Signal Amber",
+      "chassis": "swiss-grid",
+      "mode": "light",
+      "tags": [
+        "导视",
+        "Wayfinding"
+      ],
+      "bestFor": "适合交通枢纽导视测试与客流观察。",
+      "palette": {
+        "ground": "#FAF9F5",
+        "surface": "#F0EFEA",
+        "ink": "#111214",
+        "muted": "#545454",
+        "accent": "#D95B00",
+        "accentAlt": "#111214"
+      },
+      "css": "themes/swiss-signal-amber.css",
+      "preview": "previews/swiss-signal-amber.jpg"
+    },
+    {
+      "id": "blueprint-ink",
+      "code": "14",
+      "name": "建筑蓝图线稿",
+      "nameEn": "Blueprint Ink",
+      "chassis": "swiss-grid",
+      "mode": "light",
+      "tags": [
+        "建筑",
+        "Architecture"
+      ],
+      "bestFor": "适合既有建筑改造与空间测绘。",
+      "palette": {
+        "ground": "#EFF4FA",
+        "surface": "#E1EAF6",
+        "ink": "#121C2B",
+        "muted": "#46566A",
+        "accent": "#1B4FD8",
+        "accentAlt": "#121C2B"
+      },
+      "css": "themes/blueprint-ink.css",
+      "preview": "previews/blueprint-ink.jpg"
+    },
+    {
+      "id": "civic-azure-data",
+      "code": "15",
+      "name": "清爽商务数据",
+      "nameEn": "Civic Azure",
+      "chassis": "swiss-grid",
+      "mode": "light",
+      "tags": [
+        "政务",
+        "Services"
+      ],
+      "bestFor": "适合公共服务月报与窗口效率分析。",
+      "palette": {
+        "ground": "#FFFFFF",
+        "surface": "#F3F6FA",
+        "ink": "#11253E",
+        "muted": "#475B70",
+        "accent": "#1D5AE0",
+        "accentAlt": "#0F8A5F"
+      },
+      "css": "themes/civic-azure-data.css",
+      "preview": "previews/civic-azure-data.jpg"
+    },
+    {
+      "id": "tufte-paper",
+      "code": "16",
+      "name": "学术数据纸",
+      "nameEn": "Tufte Paper",
+      "chassis": "swiss-grid",
+      "mode": "light",
+      "tags": [
+        "生态",
+        "Ecology"
+      ],
+      "bestFor": "适合野外调查、样本记录与研究汇报。",
+      "palette": {
+        "ground": "#FFFFF8",
+        "surface": "#F6F5EC",
+        "ink": "#1F1F1D",
+        "muted": "#56564F",
+        "accent": "#9C3522",
+        "accentAlt": "#45483D"
+      },
+      "css": "themes/tufte-paper.css",
+      "preview": "previews/tufte-paper.jpg"
+    },
+    {
+      "id": "braun-industrial",
+      "code": "17",
+      "name": "博朗工业灰",
+      "nameEn": "Braun Industrial",
+      "chassis": "swiss-grid",
+      "mode": "light",
+      "tags": [
+        "硬件",
+        "Hardware"
+      ],
+      "bestFor": "适合工业设计评审与实体交互测试。",
+      "palette": {
+        "ground": "#EBECE9",
+        "surface": "#F7F7F5",
+        "ink": "#1B1C1E",
+        "muted": "#505254",
+        "accent": "#D94E14",
+        "accentAlt": "#393B3E"
+      },
+      "css": "themes/braun-industrial.css",
+      "preview": "previews/braun-industrial.jpg"
+    },
+    {
+      "id": "klein-poster-type",
+      "code": "18",
+      "name": "国际蓝白大字",
+      "nameEn": "Klein Poster",
+      "chassis": "swiss-grid",
+      "mode": "mixed",
+      "tags": [
+        "海报",
+        "Posters"
+      ],
+      "bestFor": "适合公共海报提案与远距识读测试。",
+      "palette": {
+        "ground": "#F3F5F8",
+        "surface": "#E3E8F8",
+        "ink": "#101A46",
+        "muted": "#404E72",
+        "accent": "#1432B8",
+        "accentAlt": "#101A46"
+      },
+      "css": "themes/klein-poster-type.css",
+      "preview": "previews/klein-poster-type.jpg"
+    },
+    {
+      "id": "aesop-botanical",
+      "code": "19",
+      "name": "鼠尾草药房",
+      "nameEn": "Botanical Sage",
+      "chassis": "editorial-magazine",
+      "mode": "light",
+      "tags": [
+        "植物",
+        "Botany"
+      ],
+      "bestFor": "适合植物档案与香气采集手记。",
+      "palette": {
+        "ground": "#F6F2E9",
+        "surface": "#EAE8DB",
+        "ink": "#25221E",
+        "muted": "#5F594E",
+        "accent": "#4D6654",
+        "accentAlt": "#795B3C"
+      },
+      "css": "themes/aesop-botanical.css",
+      "preview": "previews/aesop-botanical.jpg"
+    },
+    {
+      "id": "muji-kinari",
+      "code": "20",
+      "name": "原白极简",
+      "nameEn": "Kinari Quiet",
+      "chassis": "editorial-magazine",
+      "mode": "light",
+      "tags": [
+        "织物",
+        "Textiles"
+      ],
+      "bestFor": "适合面料选样与日用产品说明。",
+      "palette": {
+        "ground": "#F4F1EA",
+        "surface": "#EAE5DB",
+        "ink": "#23211E",
+        "muted": "#615B53",
+        "accent": "#7F1D1D",
+        "accentAlt": "#564D42"
+      },
+      "css": "themes/muji-kinari.css",
+      "preview": "previews/muji-kinari.jpg"
+    },
+    {
+      "id": "stripe-press",
+      "code": "21",
+      "name": "精装暖纸出版",
+      "nameEn": "Press Edition",
+      "chassis": "editorial-magazine",
+      "mode": "light",
+      "tags": [
+        "出版",
+        "Publishing"
+      ],
+      "bestFor": "适合装帧提案与书籍打样记录。",
+      "palette": {
+        "ground": "#FBF9F4",
+        "surface": "#F0EDE2",
+        "ink": "#14233C",
+        "muted": "#505B69",
+        "accent": "#0E746B",
+        "accentAlt": "#B47B1E"
+      },
+      "css": "themes/stripe-press.css",
+      "preview": "previews/stripe-press.jpg"
+    },
+    {
+      "id": "helion-gallery",
+      "code": "22",
+      "name": "古典米灰画廊",
+      "nameEn": "Helion Gallery",
+      "chassis": "editorial-magazine",
+      "mode": "mixed",
+      "tags": [
+        "策展",
+        "Exhibitions"
+      ],
+      "bestFor": "适合展陈动线与美术馆照明研究。",
+      "palette": {
+        "ground": "#E8E5DF",
+        "surface": "#F4F1EB",
+        "ink": "#161618",
+        "muted": "#53504B",
+        "accent": "#8C6843",
+        "accentAlt": "#373532"
+      },
+      "css": "themes/helion-gallery.css",
+      "preview": "previews/helion-gallery.jpg"
+    },
+    {
+      "id": "baseline-club",
+      "code": "23",
+      "name": "深墨绿画报",
+      "nameEn": "Baseline Club",
+      "chassis": "editorial-magazine",
+      "mode": "dark",
+      "tags": [
+        "网球",
+        "Tennis"
+      ],
+      "bestFor": "适合网球训练复盘与俱乐部季刊。",
+      "palette": {
+        "ground": "#0F2A22",
+        "surface": "#16382E",
+        "ink": "#F5F2EA",
+        "muted": "#B6CBBF",
+        "accent": "#D6A954",
+        "accentAlt": "#F5F2EA"
+      },
+      "css": "themes/baseline-club.css",
+      "preview": "previews/baseline-club.jpg"
+    },
+    {
+      "id": "machine-sepia",
+      "code": "24",
+      "name": "暖棕工程杂志",
+      "nameEn": "Machine Sepia",
+      "chassis": "editorial-magazine",
+      "mode": "mixed",
+      "tags": [
+        "机械",
+        "Mechanics"
+      ],
+      "bestFor": "适合机械修复纪实与工程试验记录。",
+      "palette": {
+        "ground": "#F5F0E6",
+        "surface": "#EAE0D1",
+        "ink": "#211711",
+        "muted": "#645246",
+        "accent": "#914321",
+        "accentAlt": "#624A38"
+      },
+      "css": "themes/machine-sepia.css",
+      "preview": "previews/machine-sepia.jpg"
+    },
+    {
+      "id": "broadsheet-nyt",
+      "code": "25",
+      "name": "严肃报刊社论",
+      "nameEn": "Broadsheet News",
+      "chassis": "editorial-magazine",
+      "mode": "light",
+      "tags": [
+        "新闻",
+        "Journalism"
+      ],
+      "bestFor": "适合地方新闻调查与数据核查专栏。",
+      "palette": {
+        "ground": "#FAF9F6",
+        "surface": "#F0EFEB",
+        "ink": "#121212",
+        "muted": "#52555A",
+        "accent": "#26538D",
+        "accentAlt": "#52555A"
+      },
+      "css": "themes/broadsheet-nyt.css",
+      "preview": "previews/broadsheet-nyt.jpg"
+    },
+    {
+      "id": "breeze-sky",
+      "code": "26",
+      "name": "晴空微风渐变",
+      "nameEn": "Breeze Sky",
+      "chassis": "modern-product",
+      "mode": "light",
+      "tags": [
+        "出行",
+        "Travel"
+      ],
+      "bestFor": "适合展示出行助手与行程规划产品。",
+      "palette": {
+        "ground": "#E6F2FF",
+        "surface": "#FFFFFF",
+        "ink": "#102038",
+        "muted": "#415974",
+        "accent": "#1C6CE5",
+        "accentAlt": "#124D98"
+      },
+      "css": "themes/breeze-sky.css",
+      "preview": "previews/breeze-sky.jpg"
+    },
+    {
+      "id": "halcyon-mist",
+      "code": "27",
+      "name": "粉紫莫兰迪雾面",
+      "nameEn": "Halcyon Mist",
+      "chassis": "modern-product",
+      "mode": "light",
+      "tags": [
+        "香氛",
+        "Fragrance"
+      ],
+      "bestFor": "适合介绍香氛订阅与个性化选品服务。",
+      "palette": {
+        "ground": "#F3EEF8",
+        "surface": "#FFFFFF",
+        "ink": "#302339",
+        "muted": "#604F6B",
+        "accent": "#6B4E8A",
+        "accentAlt": "#914964"
+      },
+      "css": "themes/halcyon-mist.css",
+      "preview": "previews/halcyon-mist.jpg"
+    },
+    {
+      "id": "lavender-glow",
+      "code": "28",
+      "name": "冷白薰衣草光点",
+      "nameEn": "Lavender Glow",
+      "chassis": "modern-product",
+      "mode": "light",
+      "tags": [
+        "影像",
+        "Imaging"
+      ],
+      "bestFor": "适合演示照片整理与智能检索功能。",
+      "palette": {
+        "ground": "#FAFBFD",
+        "surface": "#FFFFFF",
+        "ink": "#151624",
+        "muted": "#504D68",
+        "accent": "#5B46E8",
+        "accentAlt": "#4333A9"
+      },
+      "css": "themes/lavender-glow.css",
+      "preview": "previews/lavender-glow.jpg"
+    },
+    {
+      "id": "ice-architect",
+      "code": "29",
+      "name": "冰蓝建筑空间",
+      "nameEn": "Ice Architect",
+      "chassis": "modern-product",
+      "mode": "light",
+      "tags": [
+        "建筑",
+        "Architecture"
+      ],
+      "bestFor": "适合展示建筑模型与空间协调方案。",
+      "palette": {
+        "ground": "#E9F0F7",
+        "surface": "#FFFFFF",
+        "ink": "#111B29",
+        "muted": "#41566A",
+        "accent": "#0F62B5",
+        "accentAlt": "#214568"
+      },
+      "css": "themes/ice-architect.css",
+      "preview": "previews/ice-architect.jpg"
+    },
+    {
+      "id": "violet-badge",
+      "code": "30",
+      "name": "极简亮紫微标",
+      "nameEn": "Violet Badge",
+      "chassis": "modern-product",
+      "mode": "light",
+      "tags": [
+        "协作",
+        "Workflow"
+      ],
+      "bestFor": "适合讲解团队审批与轻量协作功能。",
+      "palette": {
+        "ground": "#FFFFFF",
+        "surface": "#F5F5FA",
+        "ink": "#16161D",
+        "muted": "#514C62",
+        "accent": "#6D28D9",
+        "accentAlt": "#452B80"
+      },
+      "css": "themes/violet-badge.css",
+      "preview": "previews/violet-badge.jpg"
+    },
+    {
+      "id": "notion-notebook",
+      "code": "31",
+      "name": "暖白友好文档",
+      "nameEn": "Warm Notebook",
+      "chassis": "modern-product",
+      "mode": "light",
+      "tags": [
+        "知识库",
+        "Knowledge"
+      ],
+      "bestFor": "适合介绍团队手册与知识整理方法。",
+      "palette": {
+        "ground": "#FCFBFA",
+        "surface": "#F3F1EC",
+        "ink": "#1D1B1A",
+        "muted": "#5D534A",
+        "accent": "#C2410C",
+        "accentAlt": "#754027"
+      },
+      "css": "themes/notion-notebook.css",
+      "preview": "previews/notion-notebook.jpg"
+    },
+    {
+      "id": "vercel-prism",
+      "code": "32",
+      "name": "黑白极光渐变",
+      "nameEn": "Prism Mesh",
+      "chassis": "dark-instrument",
+      "mode": "dark",
+      "tags": [
+        "部署",
+        "Deployment"
+      ],
+      "bestFor": "适合展示前端部署与预览环境。",
+      "palette": {
+        "ground": "#050507",
+        "surface": "#111115",
+        "ink": "#FFFFFF",
+        "muted": "#B8BBCB",
+        "accent": "#38BDF8",
+        "accentAlt": "#A78BFA"
+      },
+      "css": "themes/vercel-prism.css",
+      "preview": "previews/vercel-prism.jpg"
+    },
+    {
+      "id": "raycast-glass",
+      "code": "33",
+      "name": "深灰命令面板",
+      "nameEn": "Command Glass",
+      "chassis": "dark-instrument",
+      "mode": "dark",
+      "tags": [
+        "效率",
+        "Productivity"
+      ],
+      "bestFor": "适合演示桌面快捷操作与命令搜索。",
+      "palette": {
+        "ground": "#111216",
+        "surface": "#1B1D24",
+        "ink": "#F5F6FA",
+        "muted": "#C0C2CF",
+        "accent": "#FF6363",
+        "accentAlt": "#FFB89D"
+      },
+      "css": "themes/raycast-glass.css",
+      "preview": "previews/raycast-glass.jpg"
+    },
+    {
+      "id": "aether-deep-teal",
+      "code": "34",
+      "name": "深海墨青开发",
+      "nameEn": "Aether Deep Teal",
+      "chassis": "dark-instrument",
+      "mode": "dark",
+      "tags": [
+        "开发",
+        "Tracing"
+      ],
+      "bestFor": "适合讲解分布式服务与链路追踪。",
+      "palette": {
+        "ground": "#07161B",
+        "surface": "#0D242C",
+        "ink": "#ECFAFD",
+        "muted": "#A6C6CE",
+        "accent": "#2DD4BF",
+        "accentAlt": "#7DD3FC"
+      },
+      "css": "themes/aether-deep-teal.css",
+      "preview": "previews/aether-deep-teal.jpg"
+    },
+    {
+      "id": "vista-forest-glow",
+      "code": "35",
+      "name": "暗森绿柔光",
+      "nameEn": "Vista Forest",
+      "chassis": "dark-instrument",
+      "mode": "dark",
+      "tags": [
+        "生态",
+        "Ecology"
+      ],
+      "bestFor": "适合汇报森林样地监测与野外调查。",
+      "palette": {
+        "ground": "#07120D",
+        "surface": "#0F2118",
+        "ink": "#ECFDF3",
+        "muted": "#B2CEBE",
+        "accent": "#34D399",
+        "accentAlt": "#A3E635"
+      },
+      "css": "themes/vista-forest-glow.css",
+      "preview": "previews/vista-forest-glow.jpg"
+    },
+    {
+      "id": "aura-cyan-bar",
+      "code": "36",
+      "name": "极黑荧光青绿",
+      "nameEn": "Aura Cyan",
+      "chassis": "dark-instrument",
+      "mode": "dark",
+      "tags": [
+        "传感",
+        "Sensors"
+      ],
+      "bestFor": "适合呈现传感器阵列与设备监测数据。",
+      "palette": {
+        "ground": "#06090B",
+        "surface": "#0E1519",
+        "ink": "#F0FDFA",
+        "muted": "#ADC4CA",
+        "accent": "#22D3EE",
+        "accentAlt": "#5EEAD4"
+      },
+      "css": "themes/aura-cyan-bar.css",
+      "preview": "previews/aura-cyan-bar.jpg"
+    },
+    {
+      "id": "velo-telemetry",
+      "code": "37",
+      "name": "极黑运动数据绿",
+      "nameEn": "Velo Telemetry",
+      "chassis": "dark-instrument",
+      "mode": "dark",
+      "tags": [
+        "骑行",
+        "Cycling"
+      ],
+      "bestFor": "适合复盘骑行训练与运动遥测数据。",
+      "palette": {
+        "ground": "#080A08",
+        "surface": "#121712",
+        "ink": "#F4F7F4",
+        "muted": "#B6C7B9",
+        "accent": "#4ADE80",
+        "accentAlt": "#BEF264"
+      },
+      "css": "themes/velo-telemetry.css",
+      "preview": "previews/velo-telemetry.jpg"
+    },
+    {
+      "id": "starlight-amber",
+      "code": "38",
+      "name": "暗金终端星图",
+      "nameEn": "Starlight Amber",
+      "chassis": "dark-instrument",
+      "mode": "dark",
+      "tags": [
+        "天文",
+        "Astronomy"
+      ],
+      "bestFor": "适合介绍巡天观测与天文台排程。",
+      "palette": {
+        "ground": "#09090B",
+        "surface": "#141418",
+        "ink": "#FAF6EE",
+        "muted": "#D0C4AE",
+        "accent": "#F59E0B",
+        "accentAlt": "#FCD78A"
+      },
+      "css": "themes/starlight-amber.css",
+      "preview": "previews/starlight-amber.jpg"
+    },
+    {
+      "id": "magenta-noise",
+      "code": "39",
+      "name": "桃红纯白宣言",
+      "nameEn": "Magenta Noise",
+      "chassis": "bold-poster",
+      "mode": "mixed",
+      "tags": [
+        "音乐",
+        "Music"
+      ],
+      "bestFor": "适合现场演出预告与独立厂牌企划。",
+      "palette": {
+        "ground": "#FFFFFF",
+        "surface": "#FFFFFF",
+        "ink": "#181218",
+        "muted": "#604754",
+        "accent": "#C2185B",
+        "accentAlt": "#181218"
+      },
+      "css": "themes/magenta-noise.css",
+      "preview": "previews/magenta-noise.jpg"
+    },
+    {
+      "id": "brute-crimson",
+      "code": "40",
+      "name": "红黑白粗野呐喊",
+      "nameEn": "Brute Crimson",
+      "chassis": "bold-poster",
+      "mode": "dark",
+      "tags": [
+        "运动",
+        "Sports"
+      ],
+      "bestFor": "适合街头运动赛事与场馆招募。",
+      "palette": {
+        "ground": "#0A0A0A",
+        "surface": "#161616",
+        "ink": "#FFFFFF",
+        "muted": "#C8C8C8",
+        "accent": "#D61F2C",
+        "accentAlt": "#FFFFFF"
+      },
+      "css": "themes/brute-crimson.css",
+      "preview": "previews/brute-crimson.jpg"
+    },
+    {
+      "id": "candy-infographic",
+      "code": "41",
+      "name": "奶油橙蓝信息图",
+      "nameEn": "Candy Infographic",
+      "chassis": "bold-poster",
+      "mode": "light",
+      "tags": [
+        "餐饮",
+        "Food"
+      ],
+      "bestFor": "适合菜单设计与零售数据简报。",
+      "palette": {
+        "ground": "#FAF5EC",
+        "surface": "#FFFFFF",
+        "ink": "#141418",
+        "muted": "#544E48",
+        "accent": "#1F4EE8",
+        "accentAlt": "#D94E14"
+      },
+      "css": "themes/candy-infographic.css",
+      "preview": "previews/candy-infographic.jpg"
+    },
+    {
+      "id": "route-sunshine",
+      "code": "42",
+      "name": "明黄天蓝路线",
+      "nameEn": "Route Sunshine",
+      "chassis": "bold-poster",
+      "mode": "mixed",
+      "tags": [
+        "出行",
+        "Travel"
+      ],
+      "bestFor": "适合步行导览与城市线路发布。",
+      "palette": {
+        "ground": "#FFFFFF",
+        "surface": "#FFFFFF",
+        "ink": "#111111",
+        "muted": "#464646",
+        "accent": "#FACC15",
+        "accentAlt": "#1D64D8"
+      },
+      "css": "themes/route-sunshine.css",
+      "preview": "previews/route-sunshine.jpg"
+    },
+    {
+      "id": "spectra-pink",
+      "code": "43",
+      "name": "浅灰荧光粉排印",
+      "nameEn": "Spectra Pink",
+      "chassis": "bold-poster",
+      "mode": "light",
+      "tags": [
+        "排印",
+        "Typography"
+      ],
+      "bestFor": "适合字体样张与展览视觉提案。",
+      "palette": {
+        "ground": "#ECEDEF",
+        "surface": "#FFFFFF",
+        "ink": "#111214",
+        "muted": "#494950",
+        "accent": "#C91868",
+        "accentAlt": "#111214"
+      },
+      "css": "themes/spectra-pink.css",
+      "preview": "previews/spectra-pink.jpg"
+    },
+    {
+      "id": "mint-festival",
+      "code": "44",
+      "name": "薄荷粉现代拼贴",
+      "nameEn": "Mint Festival",
+      "chassis": "bold-poster",
+      "mode": "light",
+      "tags": [
+        "市集",
+        "Festival"
+      ],
+      "bestFor": "适合手作市集与社区艺术节。",
+      "palette": {
+        "ground": "#F8F5EE",
+        "surface": "#FFFFFF",
+        "ink": "#121417",
+        "muted": "#484A47",
+        "accent": "#9AE6C2",
+        "accentAlt": "#F9B4C4"
+      },
+      "css": "themes/mint-festival.css",
+      "preview": "previews/mint-festival.jpg"
+    },
+    {
+      "id": "pixel-mosaic-light",
+      "code": "45",
+      "name": "彩色像素马赛克",
+      "nameEn": "Pixel Mosaic",
+      "chassis": "retro-pixel",
+      "mode": "light",
+      "tags": [
+        "美育",
+        "Art"
+      ],
+      "bestFor": "适合像素画教学与公共艺术展。",
+      "palette": {
+        "ground": "#FFFFFF",
+        "surface": "#FFFFFF",
+        "ink": "#111111",
+        "muted": "#484848",
+        "accent": "#1D4ED8",
+        "accentAlt": "#E11D48"
+      },
+      "css": "themes/pixel-mosaic-light.css",
+      "preview": "previews/pixel-mosaic-light.jpg"
+    },
+    {
+      "id": "halo-halftone",
+      "code": "46",
+      "name": "荧光黄绿半调点",
+      "nameEn": "Halo Halftone",
+      "chassis": "retro-pixel",
+      "mode": "light",
+      "tags": [
+        "印刷",
+        "Print"
+      ],
+      "bestFor": "适合丝网印刷课程与版画实验记录。",
+      "palette": {
+        "ground": "#F1F2F0",
+        "surface": "#FFFFFF",
+        "ink": "#111312",
+        "muted": "#414541",
+        "accent": "#B8F227",
+        "accentAlt": "#111312"
+      },
+      "css": "themes/halo-halftone.css",
+      "preview": "previews/halo-halftone.jpg"
+    },
+    {
+      "id": "arcade-nebula",
+      "code": "47",
+      "name": "深紫星空街机",
+      "nameEn": "Arcade Nebula",
+      "chassis": "retro-pixel",
+      "mode": "dark",
+      "tags": [
+        "游戏",
+        "Games"
+      ],
+      "bestFor": "适合街机试玩报告与游戏发布会。",
+      "palette": {
+        "ground": "#110B26",
+        "surface": "#1C133D",
+        "ink": "#F5F3FF",
+        "muted": "#CCC4ED",
+        "accent": "#22D3EE",
+        "accentAlt": "#F472B6"
+      },
+      "css": "themes/arcade-nebula.css",
+      "preview": "previews/arcade-nebula.jpg"
+    },
+    {
+      "id": "dot-matrix-mono",
+      "code": "48",
+      "name": "暗黑点阵极简",
+      "nameEn": "Dot Matrix Mono",
+      "chassis": "retro-pixel",
+      "mode": "dark",
+      "tags": [
+        "硬件",
+        "Hardware"
+      ],
+      "bestFor": "适合电子乐器演示与设备界面评测。",
+      "palette": {
+        "ground": "#09090B",
+        "surface": "#141418",
+        "ink": "#FFFFFF",
+        "muted": "#A1A1AA",
+        "accent": "#FFFFFF",
+        "accentAlt": "#A1A1AA"
+      },
+      "css": "themes/dot-matrix-mono.css",
+      "preview": "previews/dot-matrix-mono.jpg"
     }
   ]
 }

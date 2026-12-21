@@ -45,6 +45,9 @@
   color: #121417;
   transform: rotate(2deg);
 }
+.slide :is(.step-item,.kpi-item):nth-child(2) {
+  margin-block: 12px;
+}
 .slide .cover-kicker {
   border: 2.5px solid #121417;
 }

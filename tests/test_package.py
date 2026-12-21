@@ -22,7 +22,10 @@ class PackageTest(unittest.TestCase):
             self.assertEqual(check_install(installed), [])
             templates = installed / "templates"
             data = json.loads((templates / "registry.json").read_text(encoding="utf-8"))
-            self.assertEqual((len(data["chassis"]), len(data["themes"])), (6, 12))
+            self.assertEqual((len(data["chassis"]), len(data["themes"])), (6, 48))
+            self.assertEqual(data, json.loads((ROOT / "templates/registry.json").read_text(encoding="utf-8")))
+            self.assertEqual({p.name for p in (templates / "themes").glob("*.css")},
+                             {f"{t['id']}.css" for t in data["themes"]})
             for entry in data["chassis"] + data["themes"]:
                 self.assertEqual((templates / entry["css"]).read_bytes(),
                                  (ROOT / "templates" / entry["css"]).read_bytes())
