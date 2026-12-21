@@ -1,0 +1,60 @@
+/* MIT · Helion Gallery */
+:root {
+  --bg: #E8E5DF;
+  --surface: #F4F1EB;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #161618;
+  --ink-muted: #53504B;
+  --accent: #8C6843;
+  --accent-alt: #373532;
+  --accent-ink: #FFFFFF;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 24%);
+  --font-body: var(--sans);
+  --font-display: var(--serif);
+  --signal: #725033;
+}
+
+.slide.is-dark {
+  --bg: #161618;
+  --ink: #E8E5DF;
+  --ink-muted: color-mix(in srgb, var(--ink), var(--bg) 18%);
+  --surface: color-mix(in srgb, var(--bg), var(--ink) 6%);
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 13%);
+  --accent: #E2BD92;
+  --accent-ink: var(--bg);
+  --signal: var(--accent);
+}
+
+.slide.is-accent {
+  --bg: #8C6843;
+  --ink: #FFFFFF;
+  --surface: var(--bg);
+  --accent: var(--ink);
+  --accent-ink: var(--bg);
+  --signal: var(--ink);
+}
+
+.slide .is-browser::before {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.slide .cover-meta {
+  font-family: var(--serif);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: .06em;
+  line-height: 1.44;
+}
+
+.slide .bar-row, .slide .kpi-val {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .cover-title, .slide .split-copy h2 { font-weight: 400; }
+.slide .cover-kicker { letter-spacing: .22em; }
+.slide .shot-frame { outline: 1px solid var(--signal); outline-offset: 9px; }
+.slide .shot-caption { padding-top: 12px; }
+.slide .kpi-val { font-weight: 400; }

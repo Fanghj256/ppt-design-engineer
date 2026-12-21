@@ -1,0 +1,65 @@
+/* MIT · Braun Industrial */
+:root {
+  --bg: #EBECE9;
+  --surface: #F7F7F5;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #1B1C1E;
+  --ink-muted: #505254;
+  --accent: #D94E14;
+  --accent-alt: #393B3E;
+  --accent-ink: #101010;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 24%);
+  --font-body: var(--sans);
+  --font-display: var(--sans);
+  --signal: #A4380B;
+}
+
+.slide.is-dark {
+  --bg: #1B1C1E;
+  --ink: #EBECE9;
+  --ink-muted: color-mix(in srgb, var(--ink), var(--bg) 18%);
+  --surface: color-mix(in srgb, var(--bg), var(--ink) 6%);
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 13%);
+  --accent: #FF9866;
+  --accent-ink: var(--bg);
+  --signal: var(--accent);
+}
+
+.slide.is-accent {
+  --bg: #D94E14;
+  --ink: #101010;
+  --surface: var(--bg);
+  --accent: var(--ink);
+  --accent-ink: var(--bg);
+  --signal: var(--ink);
+}
+
+.slide .is-browser::before {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: -.04em;
+  line-height: 1.44;
+}
+
+.slide .bar-row, .slide .kpi-val {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .cover-kicker::before {
+  content: "";
+  display: inline-block;
+  width: .65em;
+  height: .65em;
+  margin-right: .65em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.slide[data-layout="L07"] .kpi-item { background: var(--surface); padding-inline: 20px; border: none; }

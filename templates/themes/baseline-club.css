@@ -1,0 +1,59 @@
+/* MIT · Baseline Club */
+:root {
+  --bg: #0F2A22;
+  --surface: #16382E;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #F5F2EA;
+  --ink-muted: #B6CBBF;
+  --accent: #D6A954;
+  --accent-alt: #F5F2EA;
+  --accent-ink: #0F2A22;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 24%);
+  --font-body: var(--sans);
+  --font-display: var(--serif);
+  --signal: var(--accent);
+}
+
+.slide.is-dark {
+  --bg: #0B211B;
+  --ink: #F5F2EA;
+  --ink-muted: color-mix(in srgb, var(--ink), var(--bg) 18%);
+  --surface: color-mix(in srgb, var(--bg), var(--ink) 6%);
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 13%);
+  --accent: #D6A954;
+  --accent-ink: var(--bg);
+  --signal: var(--accent);
+}
+
+.slide.is-accent {
+  --bg: #D6A954;
+  --ink: #0F2A22;
+  --accent: var(--ink);
+  --accent-ink: var(--bg);
+  --signal: var(--ink);
+}
+
+.slide .is-browser::before {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.slide .cover-meta {
+  font-family: var(--serif);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: -.02em;
+  line-height: 1.44;
+}
+
+.slide .bar-row, .slide .kpi-val {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .cover-title { font-style: italic; }
+.slide .cover-kicker { letter-spacing: .14em; border-bottom: 5px double; }
+.slide .kpi-val { color: var(--signal); }
+.slide .shot-frame { border: 2px solid var(--border); }
+.slide[data-layout="L07"] .kpi-item { border-color: var(--signal); }

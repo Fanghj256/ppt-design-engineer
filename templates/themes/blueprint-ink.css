@@ -1,0 +1,61 @@
+/* MIT · Blueprint Ink */
+:root {
+  --bg: #EFF4FA;
+  --surface: #E1EAF6;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #121C2B;
+  --ink-muted: #46566A;
+  --accent: #1B4FD8;
+  --accent-alt: #121C2B;
+  --accent-ink: #FFFFFF;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 24%);
+  --font-body: var(--sans);
+  --font-display: var(--sans);
+  --signal: var(--accent);
+}
+
+.slide.is-dark {
+  --bg: #121C2B;
+  --ink: #EFF4FA;
+  --ink-muted: color-mix(in srgb, var(--ink), var(--bg) 18%);
+  --surface: color-mix(in srgb, var(--bg), var(--ink) 6%);
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 13%);
+  --accent: #98BDFF;
+  --accent-ink: var(--bg);
+  --signal: var(--accent);
+}
+
+.slide.is-accent {
+  --bg: #1B4FD8;
+  --ink: #FFFFFF;
+  --accent: var(--ink);
+  --accent-ink: var(--bg);
+  --signal: var(--ink);
+}
+
+.slide .is-browser::before {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: -.02em;
+  line-height: 1.44;
+}
+
+.slide .bar-row, .slide .kpi-val {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide:not(.is-dark):not(.is-accent):not(.is-light) {
+  background-image: linear-gradient(to right, rgb(27 79 216 / 5%) 1px, transparent 1px),
+                    linear-gradient(rgb(27 79 216 / 5%) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.slide .shot-frame { border: 3px solid var(--ink); }
+.slide .cover-kicker { font-family: var(--font-mono); }

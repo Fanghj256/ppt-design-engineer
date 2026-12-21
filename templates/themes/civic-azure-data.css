@@ -1,0 +1,60 @@
+/* MIT · Civic Azure */
+:root {
+  --bg: #FFFFFF;
+  --surface: #F3F6FA;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #11253E;
+  --ink-muted: #475B70;
+  --accent: #1D5AE0;
+  --accent-alt: #0F8A5F;
+  --accent-ink: #FFFFFF;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 24%);
+  --font-body: var(--sans);
+  --font-display: var(--sans);
+  --signal: var(--accent);
+}
+
+.slide.is-dark {
+  --bg: #102540;
+  --ink: #FFFFFF;
+  --ink-muted: color-mix(in srgb, var(--ink), var(--bg) 18%);
+  --surface: color-mix(in srgb, var(--bg), var(--ink) 6%);
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 13%);
+  --accent: #91BCFF;
+  --accent-ink: var(--bg);
+  --signal: var(--accent);
+}
+
+.slide.is-accent {
+  --bg: #1D5AE0;
+  --ink: #FFFFFF;
+  --accent: var(--ink);
+  --accent-ink: var(--bg);
+  --signal: var(--ink);
+}
+
+.slide .is-browser::before {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: -.035em;
+  line-height: 1.44;
+}
+
+.slide .bar-row, .slide .kpi-val {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .cover-title, .slide .bar-row b { color: var(--signal); }
+.slide .bar-row > i { height: 36px; }
+.slide:not(.is-dark,.is-accent,.is-light) .bar-row:last-child > i {
+  background: linear-gradient(90deg, var(--accent-alt) var(--value), var(--surface-2) var(--value));
+}
+.slide[data-layout="L07"] .kpi-item { background: var(--surface); padding-inline: 24px; }

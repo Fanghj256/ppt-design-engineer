@@ -1,0 +1,565 @@
+[
+  {
+    "id": "swiss-signal-amber",
+    "code": "13",
+    "name": "瑞士安全橙",
+    "nameEn": "Signal Amber",
+    "chassis": "swiss-grid",
+    "mode": "light",
+    "tags": [
+      "导视",
+      "Wayfinding"
+    ],
+    "bestFor": "适合交通枢纽导视测试与客流观察。",
+    "palette": {
+      "ground": "#FAF9F5",
+      "surface": "#F0EFEA",
+      "ink": "#111214",
+      "muted": "#545454",
+      "accent": "#D95B00",
+      "accentAlt": "#111214"
+    },
+    "css": "themes/swiss-signal-amber.css",
+    "preview": "previews/swiss-signal-amber.jpg",
+    "study": [
+      "WAYFINDING / PIER",
+      "码头转角",
+      "雨棚下的登船指引",
+      "转弯之前，先看见船号",
+      "旧牌藏在转角后。把船号提前印在雨棚横梁上，旅客走到岔口就能选对队列。",
+      "首次排队正确率",
+      [
+        61,
+        74,
+        92
+      ],
+      "沿登船路线布置船号",
+      "跟走|记录回头位置",
+      "试挂|调整标牌朝向",
+      "复查|统计错排人数"
+    ],
+    "comparison": [
+      "闸口挂牌",
+      "旅客走到队尾才看清船号，换队时要穿过人群。",
+      "横梁预告",
+      "在两列队伍分开前亮出船号，闸口保留小牌核对。"
+    ],
+    "artStyle": "grid-waves"
+  },
+  {
+    "id": "blueprint-ink",
+    "code": "14",
+    "name": "建筑蓝图线稿",
+    "nameEn": "Blueprint Ink",
+    "chassis": "swiss-grid",
+    "mode": "light",
+    "tags": [
+      "建筑",
+      "Architecture"
+    ],
+    "bestFor": "适合既有建筑改造与空间测绘。",
+    "palette": {
+      "ground": "#EFF4FA",
+      "surface": "#E1EAF6",
+      "ink": "#121C2B",
+      "muted": "#46566A",
+      "accent": "#1B4FD8",
+      "accentAlt": "#121C2B"
+    },
+    "css": "themes/blueprint-ink.css",
+    "preview": "previews/blueprint-ink.jpg",
+    "study": [
+      "SURVEY / NORTH HALL",
+      "北厅借光",
+      "旧厂房的高窗改造",
+      "窗台抬高，光落到后排",
+      "在高窗下沿装一块浅色反光板，把午前的光送上顶棚，再散到阅览桌上。",
+      "后排照度达标率",
+      [
+        32,
+        54,
+        73
+      ],
+      "记录光线穿过北厅的路径",
+      "布点|标出桌面测点",
+      "试装|调整反光板角度",
+      "复测|比对同一时段"
+    ],
+    "artStyle": "blueprint-arch"
+  },
+  {
+    "id": "civic-azure-data",
+    "code": "15",
+    "name": "清爽商务数据",
+    "nameEn": "Civic Azure",
+    "chassis": "swiss-grid",
+    "mode": "light",
+    "tags": [
+      "政务",
+      "Services"
+    ],
+    "bestFor": "适合公共服务月报与窗口效率分析。",
+    "palette": {
+      "ground": "#FFFFFF",
+      "surface": "#F3F6FA",
+      "ink": "#11253E",
+      "muted": "#475B70",
+      "accent": "#1D5AE0",
+      "accentAlt": "#0F8A5F"
+    },
+    "css": "themes/civic-azure-data.css",
+    "preview": "previews/civic-azure-data.jpg",
+    "study": [
+      "CIVIC / PERMITS",
+      "少跑一趟",
+      "街区许可窗口月报",
+      "预约时，先核对材料",
+      "申请人选好经营类别后，预约单只列出该类别要交的附件，窗口退件随之减少。",
+      "首访办结率",
+      [
+        57,
+        69,
+        83
+      ],
+      "把材料核对放在预约时",
+      "归类|整理退件原因",
+      "分单|按业态列附件",
+      "追踪|记录二次到访"
+    ],
+    "comparison": [
+      "通用清单",
+      "所有申请人收到同一页说明，需自行判断附表是否适用。",
+      "分类清单",
+      "选定经营类别后，只显示本次申请要带的表格。"
+    ],
+    "artStyle": "bars-stair"
+  },
+  {
+    "id": "tufte-paper",
+    "code": "16",
+    "name": "学术数据纸",
+    "nameEn": "Tufte Paper",
+    "chassis": "swiss-grid",
+    "mode": "light",
+    "tags": [
+      "生态",
+      "Ecology"
+    ],
+    "bestFor": "适合野外调查、样本记录与研究汇报。",
+    "palette": {
+      "ground": "#FFFFF8",
+      "surface": "#F6F5EC",
+      "ink": "#1F1F1D",
+      "muted": "#56564F",
+      "accent": "#9C3522",
+      "accentAlt": "#45483D"
+    },
+    "css": "themes/tufte-paper.css",
+    "preview": "previews/tufte-paper.jpg",
+    "study": [
+      "FIELD NOTES / 07",
+      "潮间带",
+      "退潮后的样方复查",
+      "石缝里，还有一批幼螺",
+      "首轮只拍俯视图。补拍岩面侧影后，复核员能从壳缘辨出藏在石缝里的幼螺。",
+      "幼螺影像检出率",
+      [
+        46,
+        62,
+        79
+      ],
+      "用现场清点校验照片",
+      "划界|固定样方四角",
+      "补拍|沿岩缝侧向取景",
+      "核数|对照现场底表"
+    ],
+    "artStyle": "tufte-scatter"
+  },
+  {
+    "id": "braun-industrial",
+    "code": "17",
+    "name": "博朗工业灰",
+    "nameEn": "Braun Industrial",
+    "chassis": "swiss-grid",
+    "mode": "light",
+    "tags": [
+      "硬件",
+      "Hardware"
+    ],
+    "bestFor": "适合工业设计评审与实体交互测试。",
+    "palette": {
+      "ground": "#EBECE9",
+      "surface": "#F7F7F5",
+      "ink": "#1B1C1E",
+      "muted": "#505254",
+      "accent": "#D94E14",
+      "accentAlt": "#393B3E"
+    },
+    "css": "themes/braun-industrial.css",
+    "preview": "previews/braun-industrial.jpg",
+    "study": [
+      "OBJECT / TIMER",
+      "一格回响",
+      "厨房计时器盲操作测试",
+      "零位多一格，手指有了参照",
+      "给归零位置加一道深槽。测试者戴着隔热手套，也能摸到刻度的起点。",
+      "盲调准确率",
+      [
+        48,
+        71,
+        88
+      ],
+      "用指尖辨认归零位置",
+      "遮挡|盖住刻度盘",
+      "试拨|戴手套调时",
+      "核验|读取实际刻度"
+    ],
+    "comparison": [
+      "等距浅槽",
+      "每一格阻力相同，使用者要看指针才能确定起点。",
+      "零位深槽",
+      "回到零位时阻力发生变化，手指能找到计数起点。"
+    ],
+    "artStyle": "braun-dial"
+  },
+  {
+    "id": "klein-poster-type",
+    "code": "18",
+    "name": "国际蓝白大字",
+    "nameEn": "Klein Poster",
+    "chassis": "swiss-grid",
+    "mode": "mixed",
+    "tags": [
+      "海报",
+      "Posters"
+    ],
+    "bestFor": "适合公共海报提案与远距识读测试。",
+    "palette": {
+      "ground": "#F3F5F8",
+      "surface": "#E3E8F8",
+      "ink": "#101A46",
+      "muted": "#404E72",
+      "accent": "#1432B8",
+      "accentAlt": "#101A46"
+    },
+    "css": "themes/klein-poster-type.css",
+    "preview": "previews/klein-poster-type.jpg",
+    "study": [
+      "TYPE / OPEN AIR",
+      "隔街读字",
+      "露天剧场的开演海报",
+      "隔着马路，仍能读出场次",
+      "把开演日期从底部小字移到剧名旁，行人在对街等灯时就能读完两行信息。",
+      "场次辨认率",
+      [
+        41,
+        65,
+        84
+      ],
+      "站到街对面检验字号",
+      "定位|选取候灯点",
+      "张贴|并列三种字号",
+      "询问|请路人复述日期"
+    ],
+    "artStyle": "poster-blocks"
+  },
+  {
+    "id": "aesop-botanical",
+    "code": "19",
+    "name": "鼠尾草药房",
+    "nameEn": "Botanical Sage",
+    "chassis": "editorial-magazine",
+    "mode": "light",
+    "tags": [
+      "植物",
+      "Botany"
+    ],
+    "bestFor": "适合植物档案与香气采集手记。",
+    "palette": {
+      "ground": "#F6F2E9",
+      "surface": "#EAE8DB",
+      "ink": "#25221E",
+      "muted": "#5F594E",
+      "accent": "#4D6654",
+      "accentAlt": "#795B3C"
+    },
+    "css": "themes/aesop-botanical.css",
+    "preview": "previews/aesop-botanical.jpg",
+    "study": [
+      "HERBARIUM / SAGE",
+      "叶背留香",
+      "鼠尾草标本采集手记",
+      "翻过叶片，细毛排成了行",
+      "压制前留一片叶背朝上。馆员查阅旧标本时，可以直接比较主脉两侧的绒毛。",
+      "叶背特征可读率",
+      [
+        29,
+        58,
+        86
+      ],
+      "给每份标本留一片反面",
+      "选叶|挑出完整叶片",
+      "翻面|露出背面主脉",
+      "压存|附上采集编号"
+    ],
+    "artStyle": "botanical-arch"
+  },
+  {
+    "id": "muji-kinari",
+    "code": "20",
+    "name": "原白极简",
+    "nameEn": "Kinari Quiet",
+    "chassis": "editorial-magazine",
+    "mode": "light",
+    "tags": [
+      "织物",
+      "Textiles"
+    ],
+    "bestFor": "适合面料选样与日用产品说明。",
+    "palette": {
+      "ground": "#F4F1EA",
+      "surface": "#EAE5DB",
+      "ink": "#23211E",
+      "muted": "#615B53",
+      "accent": "#7F1D1D",
+      "accentAlt": "#564D42"
+    },
+    "css": "themes/muji-kinari.css",
+    "preview": "previews/muji-kinari.jpg",
+    "study": [
+      "CLOTH / NATURAL",
+      "原色布样",
+      "洗过三次的棉麻",
+      "洗后再选，手感更接近日常",
+      "把新布和洗过三次的布样挂在一起。顾客摸过两片后，再选床单的织法。",
+      "到货手感符合率",
+      [
+        53,
+        72,
+        87
+      ],
+      "为布样留出洗涤记录",
+      "裁样|同卷裁下两片",
+      "水洗|平铺晾干三次",
+      "回访|核对使用感受"
+    ],
+    "artStyle": "zen-circle"
+  },
+  {
+    "id": "stripe-press",
+    "code": "21",
+    "name": "精装暖纸出版",
+    "nameEn": "Press Edition",
+    "chassis": "editorial-magazine",
+    "mode": "light",
+    "tags": [
+      "出版",
+      "Publishing"
+    ],
+    "bestFor": "适合装帧提案与书籍打样记录。",
+    "palette": {
+      "ground": "#FBF9F4",
+      "surface": "#F0EDE2",
+      "ink": "#14233C",
+      "muted": "#505B69",
+      "accent": "#0E746B",
+      "accentAlt": "#B47B1E"
+    },
+    "css": "themes/stripe-press.css",
+    "preview": "previews/stripe-press.jpg",
+    "study": [
+      "BINDERY / ATLAS",
+      "书脊以内",
+      "一本河道图册的装订",
+      "摊开书页，河道接上了",
+      "地图横跨两页，河名常陷进书沟。装订师换了背衬，逐页检查中缝的地名。",
+      "跨页地名可读率",
+      [
+        64,
+        78,
+        95
+      ],
+      "从中缝检查装订样书",
+      "选图|圈出跨页地名",
+      "试订|更换书背衬材",
+      "展读|逐字检查中缝"
+    ],
+    "comparison": [
+      "硬背样书",
+      "翻到中段时书页向内卷，靠近中缝的河名需要按住才能读。",
+      "柔背样书",
+      "书背随翻页弯曲，摊在桌上也能看到完整的河名。"
+    ],
+    "artStyle": "book-spine"
+  },
+  {
+    "id": "helion-gallery",
+    "code": "22",
+    "name": "古典米灰画廊",
+    "nameEn": "Helion Gallery",
+    "chassis": "editorial-magazine",
+    "mode": "mixed",
+    "tags": [
+      "策展",
+      "Exhibitions"
+    ],
+    "bestFor": "适合展陈动线与美术馆照明研究。",
+    "palette": {
+      "ground": "#E8E5DF",
+      "surface": "#F4F1EB",
+      "ink": "#161618",
+      "muted": "#53504B",
+      "accent": "#8C6843",
+      "accentAlt": "#373532"
+    },
+    "css": "themes/helion-gallery.css",
+    "preview": "previews/helion-gallery.jpg",
+    "study": [
+      "ROOM / BRONZE",
+      "斜光入厅",
+      "小型浮雕的布光笔记",
+      "灯向侧移，刻痕才显影",
+      "正面的光填平了衣褶。把灯向左移半米，浅刻线旁出现一条细窄的阴影。",
+      "衣褶辨识率",
+      [
+        37,
+        59,
+        76
+      ],
+      "沿展墙寻找合适的光位",
+      "定点|标记观看位置",
+      "移灯|逐次改变入射角",
+      "访谈|记录可见细节"
+    ],
+    "artStyle": "gallery-frame"
+  },
+  {
+    "id": "baseline-club",
+    "code": "23",
+    "name": "深墨绿画报",
+    "nameEn": "Baseline Club",
+    "chassis": "editorial-magazine",
+    "mode": "dark",
+    "tags": [
+      "网球",
+      "Tennis"
+    ],
+    "bestFor": "适合网球训练复盘与俱乐部季刊。",
+    "palette": {
+      "ground": "#0F2A22",
+      "surface": "#16382E",
+      "ink": "#F5F2EA",
+      "muted": "#B6CBBF",
+      "accent": "#D6A954",
+      "accentAlt": "#F5F2EA"
+    },
+    "css": "themes/baseline-club.css",
+    "preview": "previews/baseline-club.jpg",
+    "study": [
+      "CLUB / DOUBLES",
+      "底线之外",
+      "周六双打训练札记",
+      "发球之前，搭档先看手势",
+      "网前球员在背后用手势约定抢网方向。发球落地后，两个人很少再挤到同一侧。",
+      "换位配合成功率",
+      [
+        44,
+        63,
+        81
+      ],
+      "把换位约定放在发球前",
+      "约定|统一抢网手势",
+      "演练|轮换发球方向",
+      "回放|标注空当位置"
+    ],
+    "artStyle": "court-lines"
+  },
+  {
+    "id": "machine-sepia",
+    "code": "24",
+    "name": "暖棕工程杂志",
+    "nameEn": "Machine Sepia",
+    "chassis": "editorial-magazine",
+    "mode": "mixed",
+    "tags": [
+      "机械",
+      "Mechanics"
+    ],
+    "bestFor": "适合机械修复纪实与工程试验记录。",
+    "palette": {
+      "ground": "#F5F0E6",
+      "surface": "#EAE0D1",
+      "ink": "#211711",
+      "muted": "#645246",
+      "accent": "#914321",
+      "accentAlt": "#624A38"
+    },
+    "css": "themes/machine-sepia.css",
+    "preview": "previews/machine-sepia.jpg",
+    "study": [
+      "WORKSHOP / DRIVE",
+      "皮带轮下",
+      "老印机的传动修复",
+      "慢放一圈，看清皮带偏移",
+      "在轮缘点上白漆，逐帧对齐同一转角。修复师从画面中找到了偏斜的轴座。",
+      "走带居中率",
+      [
+        51,
+        73,
+        91
+      ],
+      "沿轮缘追踪一次偏移",
+      "标记|点出转角基准",
+      "回看|叠合相邻两圈",
+      "调平|复核轴座高度"
+    ],
+    "artStyle": "warm-orbit"
+  },
+  {
+    "id": "broadsheet-nyt",
+    "code": "25",
+    "name": "严肃报刊社论",
+    "nameEn": "Broadsheet News",
+    "chassis": "editorial-magazine",
+    "mode": "light",
+    "tags": [
+      "新闻",
+      "Journalism"
+    ],
+    "bestFor": "适合地方新闻调查与数据核查专栏。",
+    "palette": {
+      "ground": "#FAF9F6",
+      "surface": "#F0EFEB",
+      "ink": "#121212",
+      "muted": "#52555A",
+      "accent": "#26538D",
+      "accentAlt": "#52555A"
+    },
+    "css": "themes/broadsheet-nyt.css",
+    "preview": "previews/broadsheet-nyt.jpg",
+    "study": [
+      "LOCAL / RECORDS",
+      "门牌之变",
+      "旧城商铺名录核查",
+      "同一家店，留下两个地址",
+      "街道重新编号后，旧门牌仍出现在商铺公告中。记者用沿街照片逐户核对新旧号码。",
+      "商铺地址核实率",
+      [
+        58,
+        77,
+        94
+      ],
+      "按街段复核门牌变更",
+      "查档|调取旧街道图",
+      "走访|拍下门头号码",
+      "校对|合并重复记录"
+    ],
+    "comparison": [
+      "按号查找",
+      "新旧公告沿用不同门牌，同一商铺在表里出现了两次。",
+      "逐户核对",
+      "把门头照片与换号表并排查看，保留同一商铺的地址沿革。"
+    ],
+    "artStyle": "broadsheet-cols"
+  }
+]

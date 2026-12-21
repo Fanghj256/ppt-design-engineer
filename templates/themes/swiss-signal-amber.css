@@ -1,0 +1,59 @@
+/* MIT · Signal Amber */
+:root {
+  --bg: #FAF9F5;
+  --surface: #F0EFEA;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #111214;
+  --ink-muted: #545454;
+  --accent: #D95B00;
+  --accent-alt: #111214;
+  --accent-ink: #111214;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 24%);
+  --font-body: var(--sans);
+  --font-display: "Arial", var(--sans);
+  --signal: #A54100;
+}
+
+.slide.is-dark {
+  --bg: #17181B;
+  --ink: #FAF9F5;
+  --ink-muted: color-mix(in srgb, var(--ink), var(--bg) 18%);
+  --surface: color-mix(in srgb, var(--bg), var(--ink) 6%);
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 13%);
+  --accent: #FFA451;
+  --accent-ink: var(--bg);
+  --signal: var(--accent);
+}
+
+.slide.is-accent {
+  --bg: #D95B00;
+  --ink: #111214;
+  --surface: var(--bg);
+  --accent: var(--ink);
+  --accent-ink: var(--bg);
+  --signal: var(--ink);
+}
+
+.slide .is-browser::before {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: -.045em;
+  line-height: 1.44;
+}
+
+.slide .bar-row, .slide .kpi-val {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide[data-layout="L01"] { border-top-color: var(--accent); }
+.slide .cover-kicker { font-weight: 800; letter-spacing: .1em; }
+.slide .slide-head { border-top: 8px solid var(--accent); padding-top: 18px; }
+.slide .kpi-item { border-color: var(--accent); }

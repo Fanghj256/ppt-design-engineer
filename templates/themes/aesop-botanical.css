@@ -1,0 +1,59 @@
+/* MIT · Botanical Sage */
+:root {
+  --bg: #F6F2E9;
+  --surface: #EAE8DB;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #25221E;
+  --ink-muted: #5F594E;
+  --accent: #4D6654;
+  --accent-alt: #795B3C;
+  --accent-ink: #FFFFFF;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 24%);
+  --font-body: var(--sans);
+  --font-display: var(--serif);
+  --signal: var(--accent);
+}
+
+.slide.is-dark {
+  --bg: #202D23;
+  --ink: #F6F2E9;
+  --ink-muted: color-mix(in srgb, var(--ink), var(--bg) 18%);
+  --surface: color-mix(in srgb, var(--bg), var(--ink) 6%);
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 13%);
+  --accent: #BCD3AC;
+  --accent-ink: var(--bg);
+  --signal: var(--accent);
+}
+
+.slide.is-accent {
+  --bg: #4D6654;
+  --ink: #FFFFFF;
+  --accent: var(--ink);
+  --accent-ink: var(--bg);
+  --signal: var(--ink);
+}
+
+.slide .is-browser::before {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.slide .cover-meta {
+  font-family: var(--serif);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: .04em;
+  line-height: 1.44;
+}
+
+.slide .bar-row, .slide .kpi-val {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .cover-title { font-weight: 500; }
+.slide .cover-kicker { letter-spacing: .16em; }
+.slide .quote-text { font-style: italic; }
+.slide[data-layout="L06"] .quote-text { border-color: var(--signal); }
+.slide .shot-caption { letter-spacing: .04em; }

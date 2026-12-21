@@ -1,0 +1,59 @@
+/* MIT · Tufte Paper */
+:root {
+  --bg: #FFFFF8;
+  --surface: #F6F5EC;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #1F1F1D;
+  --ink-muted: #56564F;
+  --accent: #9C3522;
+  --accent-alt: #45483D;
+  --accent-ink: #FFFFFF;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 15%);
+  --font-body: var(--sans);
+  --font-display: var(--serif);
+  --signal: var(--accent);
+}
+
+.slide.is-dark {
+  --bg: #21211D;
+  --ink: #FFFFF8;
+  --ink-muted: color-mix(in srgb, var(--ink), var(--bg) 18%);
+  --surface: color-mix(in srgb, var(--bg), var(--ink) 6%);
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 13%);
+  --accent: #F5AC92;
+  --accent-ink: var(--bg);
+  --signal: var(--accent);
+}
+
+.slide.is-accent {
+  --bg: #9C3522;
+  --ink: #FFFFFF;
+  --accent: var(--ink);
+  --accent-ink: var(--bg);
+  --signal: var(--ink);
+}
+
+.slide .is-browser::before {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: 0;
+  line-height: 1.44;
+}
+
+.slide .bar-row, .slide .kpi-val {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .bar-row > i { height: 6px; }
+.slide .shot-frame { border: none; background: var(--bg); }
+.slide .kpi-label, .slide .bar-row b { font-family: var(--font-mono); }
+.slide[data-layout="L07"] .kpi-item { border-top: 1px solid var(--border); }
+.slide .cover-title { font-weight: 500; }

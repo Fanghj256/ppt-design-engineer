@@ -1,0 +1,60 @@
+/* MIT · Machine Sepia */
+:root {
+  --bg: #F5F0E6;
+  --surface: #EAE0D1;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #211711;
+  --ink-muted: #645246;
+  --accent: #914321;
+  --accent-alt: #624A38;
+  --accent-ink: #FFFFFF;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 24%);
+  --font-body: var(--sans);
+  --font-display: var(--serif);
+  --signal: var(--accent);
+}
+
+.slide.is-dark {
+  --bg: #211711;
+  --ink: #F5F0E6;
+  --ink-muted: color-mix(in srgb, var(--ink), var(--bg) 18%);
+  --surface: color-mix(in srgb, var(--bg), var(--ink) 6%);
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 13%);
+  --accent: #F8B77C;
+  --accent-ink: var(--bg);
+  --signal: var(--accent);
+}
+
+.slide.is-accent {
+  --bg: #914321;
+  --ink: #FFFFFF;
+  --accent: var(--ink);
+  --accent-ink: var(--bg);
+  --signal: var(--ink);
+}
+
+.slide .is-browser::before {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: .025em;
+  line-height: 1.44;
+}
+
+.slide .bar-row, .slide .kpi-val {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide.is-dark {
+  background-image: radial-gradient(ellipse at 75% 45%, rgb(218 123 52 / 12%), transparent 65%);
+}
+.slide .cover-title, .slide .quote-text { font-style: italic; }
+.slide .cover-kicker, .slide .kpi-label { font-family: var(--sans); font-weight: 600; }
+.slide .bar-row > i { height: 14px; }
