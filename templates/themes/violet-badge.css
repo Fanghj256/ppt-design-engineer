@@ -1,0 +1,55 @@
+/* MIT · Violet Badge */
+:root {
+  --bg: #FFFFFF;
+  --surface: #F5F5FA;
+  --surface-2: #E8E5F1;
+  --ink: #16161D;
+  --ink-muted: #514C62;
+  --accent: #6D28D9;
+  --accent-alt: #452B80;
+  --accent-ink: #FFFFFF;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 16%);
+  --font-body: var(--sans);
+  --font-display: var(--sans);
+  --signal: #6122BB;
+  --radius: 14px;
+}
+
+.slide:not(.is-dark, .is-light, .is-accent) {
+  background: var(--bg);
+}
+
+.slide .cover-title {
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: -.04em;
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .035em;
+}
+
+.slide .kpi-label {
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide :is(.kpi-item, .step-item, .compare-col:not(.is-highlight)) {
+  box-shadow: none;
+  border: 1px solid #E3DDF2;
+}
+
+.slide .cover-kicker {
+  background: var(--accent);
+  color: var(--accent-ink);
+}

@@ -1,0 +1,54 @@
+/* MIT · Ice Architect */
+:root {
+  --bg: #E9F0F7;
+  --surface: #FFFFFF;
+  --surface-2: #DAE5F0;
+  --ink: #111B29;
+  --ink-muted: #41566A;
+  --accent: #0F62B5;
+  --accent-alt: #214568;
+  --accent-ink: #FFFFFF;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 16%);
+  --font-body: var(--sans);
+  --font-display: var(--sans);
+  --signal: #124D85;
+  --radius: 2px;
+}
+
+.slide:not(.is-dark, .is-light, .is-accent) {
+  background: linear-gradient(120deg, transparent 68%, #DDE8F3 68% 79%, transparent 79%) var(--bg);
+}
+
+.slide .cover-title {
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: -.04em;
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .035em;
+}
+
+.slide .kpi-label {
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide :is(.kpi-item, .step-item, .compare-col:not(.is-highlight)) {
+  box-shadow: 8px 10px 0 #CAD9E7;
+  border-top: 3px solid var(--accent);
+}
+
+.slide[data-layout="L01"] .cover-media {
+  border-radius: 2px;
+}

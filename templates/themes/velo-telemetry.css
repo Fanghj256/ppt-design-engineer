@@ -1,0 +1,54 @@
+/* MIT · Velo Telemetry */
+:root {
+  --bg: #080A08;
+  --surface: #121712;
+  --surface-2: #223224;
+  --ink: #F4F7F4;
+  --ink-muted: #B6C7B9;
+  --accent: #4ADE80;
+  --accent-alt: #BEF264;
+  --accent-ink: #070B0E;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 22%);
+  --font-body: var(--sans);
+  --font-display: var(--sans);
+  --signal: var(--accent);
+  --radius: 10px;
+}
+
+.slide:not(.is-dark, .is-light, .is-accent) {
+  background: repeating-linear-gradient(115deg, transparent 0 15px, #4ADE801A 15px 20px) right top / 26% 68px no-repeat var(--bg);
+}
+
+.slide .cover-title {
+  font-weight: 850;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .08em;
+}
+
+.slide .kpi-label {
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide :is(.kpi-item, .step-item, .compare-col:not(.is-highlight)) {
+  border-bottom: 4px solid var(--accent);
+}
+
+.slide .kpi-val {
+  font-style: italic;
+  letter-spacing: -.05em;
+}

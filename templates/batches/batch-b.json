@@ -1,0 +1,565 @@
+[
+  {
+    "id": "breeze-sky",
+    "code": "26",
+    "name": "晴空微风渐变",
+    "nameEn": "Breeze Sky",
+    "chassis": "modern-product",
+    "mode": "light",
+    "tags": [
+      "出行",
+      "Travel"
+    ],
+    "bestFor": "适合展示出行助手与行程规划产品。",
+    "palette": {
+      "ground": "#E6F2FF",
+      "surface": "#FFFFFF",
+      "ink": "#102038",
+      "muted": "#415974",
+      "accent": "#1C6CE5",
+      "accentAlt": "#124D98"
+    },
+    "css": "themes/breeze-sky.css",
+    "preview": "previews/breeze-sky.jpg",
+    "study": [
+      "CIRRUS / TRIP",
+      "赶上这班车",
+      "机场快线的换乘提醒",
+      "提醒跟着航班走",
+      "航班晚点后，应用按落地时间重排车次，留出取行李和步行的时间。",
+      "首选车次赶上率",
+      [
+        57,
+        72,
+        86
+      ],
+      "从落地到站台",
+      "同步|读取落地时间",
+      "估算|预留取件时间",
+      "推荐|标出可乘车次"
+    ],
+    "artStyle": "sky-layers",
+    "comparison": [
+      "固定提醒",
+      "按原定时间推送，航班延误后仍显示旧车次。",
+      "动态提醒",
+      "落地后重算步行时间，推荐下一班能赶上的车。"
+    ]
+  },
+  {
+    "id": "halcyon-mist",
+    "code": "27",
+    "name": "粉紫莫兰迪雾面",
+    "nameEn": "Halcyon Mist",
+    "chassis": "modern-product",
+    "mode": "light",
+    "tags": [
+      "香氛",
+      "Fragrance"
+    ],
+    "bestFor": "适合介绍香氛订阅与个性化选品服务。",
+    "palette": {
+      "ground": "#F3EEF8",
+      "surface": "#FFFFFF",
+      "ink": "#302339",
+      "muted": "#604F6B",
+      "accent": "#6B4E8A",
+      "accentAlt": "#914964"
+    },
+    "css": "themes/halcyon-mist.css",
+    "preview": "previews/halcyon-mist.jpg",
+    "study": [
+      "IRIS / SCENT",
+      "留香日记",
+      "一盒试香卡的回访设计",
+      "隔天再问一次",
+      "试闻当天记下第一印象，次日再选想继续佩戴的气味。两次选择都保留在卡背。",
+      "试香回访完成率",
+      [
+        38,
+        56,
+        69
+      ],
+      "记录一支香的变化",
+      "初闻|写下第一印象",
+      "留香|次日重闻卡片",
+      "收藏|选出常用香型"
+    ],
+    "artStyle": "mist-petals"
+  },
+  {
+    "id": "lavender-glow",
+    "code": "28",
+    "name": "冷白薰衣草光点",
+    "nameEn": "Lavender Glow",
+    "chassis": "modern-product",
+    "mode": "light",
+    "tags": [
+      "影像",
+      "Imaging"
+    ],
+    "bestFor": "适合演示照片整理与智能检索功能。",
+    "palette": {
+      "ground": "#FAFBFD",
+      "surface": "#FFFFFF",
+      "ink": "#151624",
+      "muted": "#504D68",
+      "accent": "#5B46E8",
+      "accentAlt": "#4333A9"
+    },
+    "css": "themes/lavender-glow.css",
+    "preview": "previews/lavender-glow.jpg",
+    "study": [
+      "LUMA / ALBUM",
+      "找回那束光",
+      "相册里的自然语言搜索",
+      "用光线筛照片",
+      "输入“傍晚的逆光人像”，相册同时筛选拍摄时段、光线方向和人物。",
+      "首屏检索命中率",
+      [
+        41,
+        62,
+        81
+      ],
+      "一句话找回照片",
+      "描述|输入记忆片段",
+      "筛选|圈定拍摄时段",
+      "确认|打开原始照片"
+    ],
+    "artStyle": "glow-orb"
+  },
+  {
+    "id": "ice-architect",
+    "code": "29",
+    "name": "冰蓝建筑空间",
+    "nameEn": "Ice Architect",
+    "chassis": "modern-product",
+    "mode": "light",
+    "tags": [
+      "建筑",
+      "Architecture"
+    ],
+    "bestFor": "适合展示建筑模型与空间协调方案。",
+    "palette": {
+      "ground": "#E9F0F7",
+      "surface": "#FFFFFF",
+      "ink": "#111B29",
+      "muted": "#41566A",
+      "accent": "#0F62B5",
+      "accentAlt": "#214568"
+    },
+    "css": "themes/ice-architect.css",
+    "preview": "previews/ice-architect.jpg",
+    "study": [
+      "AXIS / BIM",
+      "净高留多少",
+      "展厅吊顶的管线复核",
+      "先看最低点",
+      "把风管底标高叠到吊顶剖面上，低于设计净高的区段会在平面图中同步标出。",
+      "净高复核通过率",
+      [
+        64,
+        79,
+        92
+      ],
+      "展厅净高复核",
+      "叠图|对齐楼层标高",
+      "定位|圈出冲突区段",
+      "复测|核对调整结果"
+    ],
+    "artStyle": "ice-cube",
+    "comparison": [
+      "单张剖面",
+      "逐张量取风管与吊顶的间距，转弯处需另开剖面。",
+      "联动视图",
+      "选中最低点，平面与剖面同时定位到对应管段。"
+    ]
+  },
+  {
+    "id": "violet-badge",
+    "code": "30",
+    "name": "极简亮紫微标",
+    "nameEn": "Violet Badge",
+    "chassis": "modern-product",
+    "mode": "light",
+    "tags": [
+      "协作",
+      "Workflow"
+    ],
+    "bestFor": "适合讲解团队审批与轻量协作功能。",
+    "palette": {
+      "ground": "#FFFFFF",
+      "surface": "#F5F5FA",
+      "ink": "#16161D",
+      "muted": "#514C62",
+      "accent": "#6D28D9",
+      "accentAlt": "#452B80"
+    },
+    "css": "themes/violet-badge.css",
+    "preview": "previews/violet-badge.jpg",
+    "study": [
+      "STAMP / REVIEW",
+      "谁来签字",
+      "设计稿的审批状态标记",
+      "把责任人挂在稿旁",
+      "封面角标显示当前审核人。点开角标就能看到待确认的修改项和截止时间。",
+      "按时签核率",
+      [
+        53,
+        68,
+        84
+      ],
+      "一张稿的签核过程",
+      "送审|指定本轮审核人",
+      "核对|逐项处理意见",
+      "签发|锁定通过版本"
+    ],
+    "artStyle": "violet-grid"
+  },
+  {
+    "id": "notion-notebook",
+    "code": "31",
+    "name": "暖白友好文档",
+    "nameEn": "Warm Notebook",
+    "chassis": "modern-product",
+    "mode": "light",
+    "tags": [
+      "知识库",
+      "Knowledge"
+    ],
+    "bestFor": "适合介绍团队手册与知识整理方法。",
+    "palette": {
+      "ground": "#FCFBFA",
+      "surface": "#F3F1EC",
+      "ink": "#1D1B1A",
+      "muted": "#5D534A",
+      "accent": "#C2410C",
+      "accentAlt": "#754027"
+    },
+    "css": "themes/notion-notebook.css",
+    "preview": "previews/notion-notebook.jpg",
+    "study": [
+      "FOLIO / NOTES",
+      "交班手记",
+      "社区书店的值班手册",
+      "未完事项自动接续",
+      "晚班登记的缺书和预订会出现在次日首页。早班补上处理结果，原记录也随之更新。",
+      "交班事项办结率",
+      [
+        61,
+        73,
+        89
+      ],
+      "从留言到办结",
+      "记录|写下顾客需求",
+      "接手|认领待办事项",
+      "归档|补记处理结果"
+    ],
+    "artStyle": "notebook-cards",
+    "comparison": [
+      "每日新页",
+      "接班人翻阅昨天的记录，再把未完成的事项抄到新页。",
+      "待办视图",
+      "首页汇集所有未完成事项，保留原始留言和登记日期。"
+    ]
+  },
+  {
+    "id": "vercel-prism",
+    "code": "32",
+    "name": "黑白极光渐变",
+    "nameEn": "Prism Mesh",
+    "chassis": "dark-instrument",
+    "mode": "dark",
+    "tags": [
+      "部署",
+      "Deployment"
+    ],
+    "bestFor": "适合展示前端部署与预览环境。",
+    "palette": {
+      "ground": "#050507",
+      "surface": "#111115",
+      "ink": "#FFFFFF",
+      "muted": "#B8BBCB",
+      "accent": "#38BDF8",
+      "accentAlt": "#A78BFA"
+    },
+    "css": "themes/vercel-prism.css",
+    "preview": "previews/vercel-prism.jpg",
+    "study": [
+      "SPECTRA / WEB",
+      "上线前一眼",
+      "分支预览环境的交付实践",
+      "每次改动都有预览",
+      "提交后生成独立预览地址。设计师在手机上打开页面，直接给当前版本标注问题。",
+      "合并前验收率",
+      [
+        44,
+        66,
+        88
+      ],
+      "把预览送到评审现场",
+      "构建|生成分支站点",
+      "分发|附上预览地址",
+      "验收|核对移动布局"
+    ],
+    "artStyle": "prism-ribbon"
+  },
+  {
+    "id": "raycast-glass",
+    "code": "33",
+    "name": "深灰命令面板",
+    "nameEn": "Command Glass",
+    "chassis": "dark-instrument",
+    "mode": "dark",
+    "tags": [
+      "效率",
+      "Productivity"
+    ],
+    "bestFor": "适合演示桌面快捷操作与命令搜索。",
+    "palette": {
+      "ground": "#111216",
+      "surface": "#1B1D24",
+      "ink": "#F5F6FA",
+      "muted": "#C0C2CF",
+      "accent": "#FF6363",
+      "accentAlt": "#FFB89D"
+    },
+    "css": "themes/raycast-glass.css",
+    "preview": "previews/raycast-glass.jpg",
+    "study": [
+      "KEYLINE / DESK",
+      "两键到场",
+      "桌面命令栏的入会体验",
+      "下一场会议排在首位",
+      "开会前五分钟，命令栏会把日历里的会议链接置顶。按回车即可打开会议室。",
+      "首次搜索入会率",
+      [
+        52,
+        71,
+        87
+      ],
+      "从桌面进入会议",
+      "唤起|打开命令面板",
+      "核对|查看会议名称",
+      "进入|回车打开链接"
+    ],
+    "artStyle": "command-keys",
+    "comparison": [
+      "按名称搜",
+      "输入会议名称，再从同名的周期会议中选择日期。",
+      "按时间排",
+      "优先显示即将开始的场次，并附上组织者姓名。"
+    ]
+  },
+  {
+    "id": "aether-deep-teal",
+    "code": "34",
+    "name": "深海墨青开发",
+    "nameEn": "Aether Deep Teal",
+    "chassis": "dark-instrument",
+    "mode": "dark",
+    "tags": [
+      "开发",
+      "Tracing"
+    ],
+    "bestFor": "适合讲解分布式服务与链路追踪。",
+    "palette": {
+      "ground": "#07161B",
+      "surface": "#0D242C",
+      "ink": "#ECFAFD",
+      "muted": "#A6C6CE",
+      "accent": "#2DD4BF",
+      "accentAlt": "#7DD3FC"
+    },
+    "css": "themes/aether-deep-teal.css",
+    "preview": "previews/aether-deep-teal.jpg",
+    "study": [
+      "PELAGIC / TRACE",
+      "慢在哪一跳",
+      "订单服务的跨队列追踪",
+      "异步任务接上了",
+      "订单号随消息进入队列。按订单回放时，等待消费和实际处理各占一段时间。",
+      "完整链路覆盖率",
+      [
+        47,
+        75,
+        94
+      ],
+      "还原一笔订单",
+      "标记|写入追踪编号",
+      "关联|串起队列事件",
+      "回放|拆分等待耗时"
+    ],
+    "artStyle": "teal-nodes"
+  },
+  {
+    "id": "vista-forest-glow",
+    "code": "35",
+    "name": "暗森绿柔光",
+    "nameEn": "Vista Forest",
+    "chassis": "dark-instrument",
+    "mode": "dark",
+    "tags": [
+      "生态",
+      "Ecology"
+    ],
+    "bestFor": "适合汇报森林样地监测与野外调查。",
+    "palette": {
+      "ground": "#07120D",
+      "surface": "#0F2118",
+      "ink": "#ECFDF3",
+      "muted": "#B2CEBE",
+      "accent": "#34D399",
+      "accentAlt": "#A3E635"
+    },
+    "css": "themes/vista-forest-glow.css",
+    "preview": "previews/vista-forest-glow.jpg",
+    "study": [
+      "GROVE / AUDIO",
+      "林间晨声",
+      "山谷样地的鸟鸣采集",
+      "避开溪水声",
+      "沿坡向上移动录音点，保留相同的清晨采样时段。复听时，更多片段能分辨出鸟鸣。",
+      "鸟鸣片段可辨率",
+      [
+        46,
+        59,
+        77
+      ],
+      "布设林间录音点",
+      "踏勘|记录溪流位置",
+      "采样|日出定时录音",
+      "复听|标注可辨片段"
+    ],
+    "artStyle": "forest-halo"
+  },
+  {
+    "id": "aura-cyan-bar",
+    "code": "36",
+    "name": "极黑荧光青绿",
+    "nameEn": "Aura Cyan",
+    "chassis": "dark-instrument",
+    "mode": "dark",
+    "tags": [
+      "传感",
+      "Sensors"
+    ],
+    "bestFor": "适合呈现传感器阵列与设备监测数据。",
+    "palette": {
+      "ground": "#06090B",
+      "surface": "#0E1519",
+      "ink": "#F0FDFA",
+      "muted": "#ADC4CA",
+      "accent": "#22D3EE",
+      "accentAlt": "#5EEAD4"
+    },
+    "css": "themes/aura-cyan-bar.css",
+    "preview": "previews/aura-cyan-bar.jpg",
+    "study": [
+      "ARRAY / LAB",
+      "同一时刻",
+      "振动采集板的时钟校准",
+      "先对齐采样起点",
+      "向八路传感器同时发送参考脉冲，用各通道的到达时间差修正采样偏移。",
+      "同步采样达标率",
+      [
+        63,
+        82,
+        96
+      ],
+      "一次多通道校准",
+      "触发|发出参考脉冲",
+      "测量|读取通道偏移",
+      "校正|补偿时间差"
+    ],
+    "artStyle": "sensor-bars",
+    "comparison": [
+      "独立计时",
+      "各板卡按本地时钟记录，长时间采样后波峰逐渐错开。",
+      "共用时基",
+      "定期插入参考脉冲，让各通道的波形保持对齐。"
+    ]
+  },
+  {
+    "id": "velo-telemetry",
+    "code": "37",
+    "name": "极黑运动数据绿",
+    "nameEn": "Velo Telemetry",
+    "chassis": "dark-instrument",
+    "mode": "dark",
+    "tags": [
+      "骑行",
+      "Cycling"
+    ],
+    "bestFor": "适合复盘骑行训练与运动遥测数据。",
+    "palette": {
+      "ground": "#080A08",
+      "surface": "#121712",
+      "ink": "#F4F7F4",
+      "muted": "#B6C7B9",
+      "accent": "#4ADE80",
+      "accentAlt": "#BEF264"
+    },
+    "css": "themes/velo-telemetry.css",
+    "preview": "previews/velo-telemetry.jpg",
+    "study": [
+      "CADENCE / RIDE",
+      "稳住踏频",
+      "坡道骑行的换挡训练",
+      "入坡前先降一挡",
+      "对照三轮同路线记录，骑手在坡脚提前换挡后，踏频落出目标区间的时间缩短了。",
+      "踏频达标时长占比",
+      [
+        49,
+        64,
+        78
+      ],
+      "复盘一次爬坡",
+      "截取|选中上坡路段",
+      "叠加|对齐踏频曲线",
+      "标记|找出换挡时机"
+    ],
+    "artStyle": "velo-wave"
+  },
+  {
+    "id": "starlight-amber",
+    "code": "38",
+    "name": "暗金终端星图",
+    "nameEn": "Starlight Amber",
+    "chassis": "dark-instrument",
+    "mode": "dark",
+    "tags": [
+      "天文",
+      "Astronomy"
+    ],
+    "bestFor": "适合介绍巡天观测与天文台排程。",
+    "palette": {
+      "ground": "#09090B",
+      "surface": "#141418",
+      "ink": "#FAF6EE",
+      "muted": "#D0C4AE",
+      "accent": "#F59E0B",
+      "accentAlt": "#FCD78A"
+    },
+    "css": "themes/starlight-amber.css",
+    "preview": "previews/starlight-amber.jpg",
+    "study": [
+      "ZENITH / SKY",
+      "今夜看哪里",
+      "小型天文台的巡天排程",
+      "先拍即将西沉的星场",
+      "按星场降到观测高度下限的时间排序，先拍窗口最短的目标，再转向整夜可见的区域。",
+      "计划星场完成率",
+      [
+        58,
+        74,
+        85
+      ],
+      "编排一夜观测",
+      "筛选|剔除遮挡区域",
+      "排序|计算可见窗口",
+      "执行|依次转向星场"
+    ],
+    "artStyle": "star-chart"
+  }
+]

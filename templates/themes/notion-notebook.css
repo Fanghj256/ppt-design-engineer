@@ -1,0 +1,53 @@
+/* MIT · Warm Notebook */
+:root {
+  --bg: #FCFBFA;
+  --surface: #F3F1EC;
+  --surface-2: #E8E3DA;
+  --ink: #1D1B1A;
+  --ink-muted: #5D534A;
+  --accent: #C2410C;
+  --accent-alt: #754027;
+  --accent-ink: #FFFFFF;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 16%);
+  --font-body: var(--sans);
+  --font-display: Georgia, "Noto Serif SC", "Songti SC", var(--sans);
+  --signal: #92300B;
+  --radius: 12px;
+}
+
+.slide:not(.is-dark, .is-light, .is-accent) {
+  background: linear-gradient(90deg, transparent 3%, #C2410C33 3% calc(3% + 2px), transparent 0) var(--bg);
+}
+
+.slide .cover-title {
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.015em;
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .035em;
+}
+
+.slide .kpi-label {
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide :is(.kpi-item, .step-item, .compare-col:not(.is-highlight)) {
+  box-shadow: 0 5px 0 #E3DED5;
+}
+
+.slide .quote-text {
+  font-family: var(--font-display);
+}

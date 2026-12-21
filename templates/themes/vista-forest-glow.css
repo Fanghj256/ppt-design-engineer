@@ -1,0 +1,54 @@
+/* MIT · Vista Forest */
+:root {
+  --bg: #07120D;
+  --surface: #0F2118;
+  --surface-2: #193526;
+  --ink: #ECFDF3;
+  --ink-muted: #B2CEBE;
+  --accent: #34D399;
+  --accent-alt: #A3E635;
+  --accent-ink: #070B0E;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 22%);
+  --font-body: var(--sans);
+  --font-display: var(--sans);
+  --signal: var(--accent);
+  --radius: 24px;
+}
+
+.slide:not(.is-dark, .is-light, .is-accent) {
+  background: radial-gradient(ellipse at 75% 24%, #123E2B, transparent 53%) var(--bg);
+}
+
+.slide .cover-title {
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: -.04em;
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .08em;
+}
+
+.slide .kpi-label {
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide :is(.kpi-item, .step-item, .compare-col:not(.is-highlight)) {
+  border-color: #28513C;
+  box-shadow: 0 12px 60px #34D3990D;
+}
+
+.slide .kpi-val {
+  text-shadow: 0 0 32px #34D39942;
+}

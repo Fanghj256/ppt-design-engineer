@@ -1,0 +1,54 @@
+/* MIT · Aura Cyan */
+:root {
+  --bg: #06090B;
+  --surface: #0E1519;
+  --surface-2: #193139;
+  --ink: #F0FDFA;
+  --ink-muted: #ADC4CA;
+  --accent: #22D3EE;
+  --accent-alt: #5EEAD4;
+  --accent-ink: #070B0E;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 22%);
+  --font-body: var(--sans);
+  --font-display: var(--sans);
+  --signal: var(--accent);
+  --radius: 4px;
+}
+
+.slide:not(.is-dark, .is-light, .is-accent) {
+  background: repeating-linear-gradient(90deg, #22D3EE 0 8px, transparent 8px 14px) 100% 0 / 32% 14px no-repeat var(--bg);
+}
+
+.slide .cover-title {
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: -.04em;
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .08em;
+}
+
+.slide .kpi-label {
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide :is(.kpi-item, .step-item, .compare-col:not(.is-highlight)) {
+  border-left: 5px solid var(--accent);
+}
+
+.slide .bar-row > i {
+  height: 22px;
+  mask-image: repeating-linear-gradient(90deg, black 0 12px, transparent 12px 16px);
+}
