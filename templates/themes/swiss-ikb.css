@@ -1,0 +1,47 @@
+/* MIT · Swiss IKB */
+:root {
+  --bg: #FFFFFF;
+  --surface: #F2F4F8;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #111318;
+  --ink-muted: #535965;
+  --accent: #002FA7;
+  --accent-alt: #111318;
+  --accent-ink: #FFFFFF;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 24%);
+  --font-body: var(--sans);
+  --font-display: "Arial", var(--sans);
+  --signal: var(--accent);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: -.045em;
+  line-height: 1.44;
+}
+
+.slide .kpi-label {
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide .kpi-val, .slide .cover-title {
+  color: var(--signal,var(--accent));
+}
+.slide .slide-head {
+  border-top: 6px solid var(--accent);
+  padding-top: 24px;
+}

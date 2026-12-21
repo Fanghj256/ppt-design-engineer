@@ -1,0 +1,46 @@
+/* MIT · Linear Obsidian */
+:root {
+  --bg: #0D0E11;
+  --surface: #15171D;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #F3F4F6;
+  --ink-muted: #B0B3C1;
+  --accent: #818CF8;
+  --accent-alt: #C4B5FD;
+  --accent-ink: #0D0E11;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 24%);
+  --font-body: var(--sans);
+  --font-display: var(--sans);
+  --signal: var(--accent);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: -.045em;
+  line-height: 1.44;
+}
+
+.slide .kpi-label {
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide {
+  background-image: radial-gradient(ellipse at top right,#818cf819,transparent 65%);
+}
+.slide .kpi-item {
+  background-image: linear-gradient(160deg,#ffffff08,transparent);
+}

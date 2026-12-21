@@ -1,0 +1,50 @@
+/* MIT · Red Ink */
+:root {
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #121212;
+  --ink-muted: #535353;
+  --accent: #D92B2B;
+  --accent-alt: #111111;
+  --accent-ink: #FFFFFF;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 24%);
+  --font-body: var(--sans);
+  --font-display: "Arial Black", var(--sans);
+  --signal: var(--accent);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: -.045em;
+  line-height: 1.44;
+}
+
+.slide .kpi-label {
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide.is-dark {
+  --accent: #FF6058;
+  --signal: var(--accent);
+}
+.slide .kpi-item:first-child {
+  border-color: var(--accent);
+}
+.slide .kpi-item:first-child .kpi-val {
+  color: var(--accent);
+}

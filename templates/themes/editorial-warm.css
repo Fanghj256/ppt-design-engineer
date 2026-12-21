@@ -1,0 +1,49 @@
+/* MIT · Warm Editorial */
+:root {
+  --bg: #F5F1E8;
+  --surface: #FFFCF5;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #171614;
+  --ink-muted: #65594F;
+  --accent: #B84A27;
+  --accent-alt: #171614;
+  --accent-ink: #FFFFFF;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 24%);
+  --font-body: var(--sans);
+  --font-display: var(--serif);
+  --signal: var(--accent);
+}
+
+.slide .cover-meta {
+  font-family: var(--serif);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: 0;
+  line-height: 1.44;
+}
+
+.slide .kpi-label {
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide.is-dark {
+  --bg: #171614;
+  --ink: #F5F1E8;
+  --signal: #FF966E;
+}
+.slide .kpi-val {
+  font-style: italic;
+  color: var(--signal,var(--accent));
+}

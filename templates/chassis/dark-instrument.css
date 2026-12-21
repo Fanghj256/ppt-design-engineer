@@ -1,0 +1,15 @@
+:root { --radius: 16px; --grid-gap: 28px; }
+.slide[data-layout="L01"] .cover-title { letter-spacing: -.065em; }
+.slide[data-layout="L02"] .sec-num { font: 160px/1.3 var(--font-mono); }
+.slide[data-layout="L03"] .split-media { padding-block: 32px; }
+.slide[data-layout="L04"] .slide-head { padding-left: 34px; border-left: 5px solid var(--accent); }
+.slide[data-layout="L05"] .media-card { padding: 18px; border: 1px solid var(--border); }
+.slide[data-layout="L06"] .quote-kicker { letter-spacing: .25em; }
+.slide[data-layout="L07"] .kpi-val { font-family: var(--font-mono); color: var(--signal,var(--accent)); }
+.slide[data-layout="L08"] .compare-col { border: 1px solid var(--border); }
+.slide[data-layout="L09"] .step-item { border: 1px solid var(--border); justify-content: space-between; padding-block: 80px; }
+.slide[data-layout="L10"] .closing-points { font-family: var(--font-mono); }
+.slide .kpi-item { border: 1px solid var(--border); }
+.slide .bar-row > i { height: 12px; box-shadow: 0 0 20px color-mix(in srgb,var(--accent),transparent 78%); }
+.slide .step-item::before { color: var(--accent); }
+.slide .eyebrow::before { content: "●  "; }

@@ -1,0 +1,50 @@
+/* MIT · Retro OS Window */
+:root {
+  --bg: #E6F0FA;
+  --surface: #FFFFFF;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 22%);
+  --ink: #111111;
+  --ink-muted: #394656;
+  --accent: #FFD23F;
+  --accent-alt: #F04438;
+  --accent-ink: #111111;
+  --border: #111111;
+  --font-body: var(--sans);
+  --font-display: var(--font-mono), var(--sans);
+  --signal: #111111;
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: 0;
+  line-height: 1.44;
+}
+
+.slide .kpi-label {
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide {
+  background-image: linear-gradient(#1935570c 1px,transparent 1px),linear-gradient(90deg,#1935570c 1px,transparent 1px);
+  background-size: 48px 48px;
+}
+.slide .is-browser::before {
+  background: #FFD23F;
+}
+.slide .step-item:nth-child(2)::before {
+  background: #F04438;
+}

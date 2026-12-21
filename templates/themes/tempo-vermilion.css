@@ -1,0 +1,49 @@
+/* MIT · Tempo Vermilion */
+:root {
+  --bg: #F6F4EF;
+  --surface: #FFFFFF;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #141414;
+  --ink-muted: #545454;
+  --accent: #E54325;
+  --accent-alt: #141414;
+  --accent-ink: #FFFFFF;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 24%);
+  --font-body: var(--sans);
+  --font-display: Impact, var(--sans);
+  --signal: var(--accent);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: -.045em;
+  line-height: 1.44;
+}
+
+.slide .kpi-label {
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide[data-layout="L01"], .slide.is-accent {
+  --bg: #E54325;
+  --ink: #FFFFFF;
+  --ink-muted: #FFFFFF;
+  --signal: #FFFFFF;
+}
+.slide .cover-title {
+  font-style: italic;
+}

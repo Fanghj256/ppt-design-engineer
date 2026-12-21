@@ -1,0 +1,403 @@
+{
+  "schemaVersion": "1.0",
+  "chassis": [
+    {
+      "id": "swiss-grid",
+      "name": "瑞士网格",
+      "nameEn": "Swiss Grid",
+      "summary": "不对称分栏与直角细线，突出数字。",
+      "bestFor": "研究与工程",
+      "css": "chassis/swiss-grid.css",
+      "layouts": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L10"
+      ]
+    },
+    {
+      "id": "editorial-magazine",
+      "name": "编辑杂志",
+      "nameEn": "Editorial Magazine",
+      "summary": "衬线标题与通栏图像交替。",
+      "bestFor": "文化与专题报道",
+      "css": "chassis/editorial-magazine.css",
+      "layouts": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L10"
+      ]
+    },
+    {
+      "id": "modern-product",
+      "name": "现代产品",
+      "nameEn": "Modern Product",
+      "summary": "悬浮圆角面板与宽松的留白。",
+      "bestFor": "产品与服务",
+      "css": "chassis/modern-product.css",
+      "layouts": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L10"
+      ]
+    },
+    {
+      "id": "dark-instrument",
+      "name": "暗色仪表",
+      "nameEn": "Dark Instrument",
+      "summary": "精密刻度、等宽数字与微光线条。",
+      "bestFor": "系统与监控",
+      "css": "chassis/dark-instrument.css",
+      "layouts": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L10"
+      ]
+    },
+    {
+      "id": "bold-poster",
+      "name": "强力海报",
+      "nameEn": "Bold Poster",
+      "summary": "粗线分区，大字与色块并置。",
+      "bestFor": "发布与倡议",
+      "css": "chassis/bold-poster.css",
+      "layouts": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L10"
+      ]
+    },
+    {
+      "id": "retro-pixel",
+      "name": "复古像素",
+      "nameEn": "Retro Pixel",
+      "summary": "硬阴影、像素纹理和桌面窗口。",
+      "bestFor": "创意与游戏",
+      "css": "chassis/retro-pixel.css",
+      "layouts": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L10"
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "id": "swiss-ikb",
+      "code": "01",
+      "name": "瑞士克莱因蓝",
+      "nameEn": "Swiss IKB",
+      "chassis": "swiss-grid",
+      "mode": "light",
+      "tags": [
+        "交通",
+        "Transit"
+      ],
+      "bestFor": "适合展示城市交通研究与量化结果。",
+      "palette": {
+        "ground": "#FFFFFF",
+        "surface": "#F2F4F8",
+        "ink": "#111318",
+        "muted": "#535965",
+        "accent": "#002FA7",
+        "accentAlt": "#111318"
+      },
+      "css": "themes/swiss-ikb.css",
+      "preview": "previews/swiss-ikb.jpg"
+    },
+    {
+      "id": "swiss-red-ink",
+      "code": "02",
+      "name": "红黑白工业网格",
+      "nameEn": "Red Ink",
+      "chassis": "swiss-grid",
+      "mode": "mixed",
+      "tags": [
+        "工业",
+        "Industry"
+      ],
+      "bestFor": "适合汇报制造产能与质量改进。",
+      "palette": {
+        "ground": "#F7F5F0",
+        "surface": "#FFFFFF",
+        "ink": "#121212",
+        "muted": "#535353",
+        "accent": "#D92B2B",
+        "accentAlt": "#111111"
+      },
+      "css": "themes/swiss-red-ink.css",
+      "preview": "previews/swiss-red-ink.jpg"
+    },
+    {
+      "id": "editorial-warm",
+      "code": "03",
+      "name": "暖纸深炭",
+      "nameEn": "Warm Editorial",
+      "chassis": "editorial-magazine",
+      "mode": "mixed",
+      "tags": [
+        "阅读",
+        "Reading"
+      ],
+      "bestFor": "适合长篇专题、书店观察与文化研究。",
+      "palette": {
+        "ground": "#F5F1E8",
+        "surface": "#FFFCF5",
+        "ink": "#171614",
+        "muted": "#65594F",
+        "accent": "#B84A27",
+        "accentAlt": "#171614"
+      },
+      "css": "themes/editorial-warm.css",
+      "preview": "previews/editorial-warm.jpg"
+    },
+    {
+      "id": "monocle-journal",
+      "code": "04",
+      "name": "国际期刊",
+      "nameEn": "Monocle Journal",
+      "chassis": "editorial-magazine",
+      "mode": "light",
+      "tags": [
+        "旅行",
+        "Travel"
+      ],
+      "bestFor": "适合城市漫游与生活方式特刊。",
+      "palette": {
+        "ground": "#FAF8F3",
+        "surface": "#FFFFFF",
+        "ink": "#16243A",
+        "muted": "#515966",
+        "accent": "#B58938",
+        "accentAlt": "#16243A"
+      },
+      "css": "themes/monocle-journal.css",
+      "preview": "previews/monocle-journal.jpg"
+    },
+    {
+      "id": "meridian-light",
+      "code": "05",
+      "name": "浅灰立体票据",
+      "nameEn": "Meridian Light",
+      "chassis": "modern-product",
+      "mode": "light",
+      "tags": [
+        "财务",
+        "Finance"
+      ],
+      "bestFor": "适合账单服务演示与经营分析。",
+      "palette": {
+        "ground": "#EAECEF",
+        "surface": "#FFFFFF",
+        "ink": "#111318",
+        "muted": "#505866",
+        "accent": "#3B82F6",
+        "accentAlt": "#090A0B"
+      },
+      "css": "themes/meridian-light.css",
+      "preview": "previews/meridian-light.jpg"
+    },
+    {
+      "id": "apple-stage",
+      "code": "06",
+      "name": "极简纯白舞台",
+      "nameEn": "Apple Stage",
+      "chassis": "modern-product",
+      "mode": "light",
+      "tags": [
+        "产品",
+        "Product"
+      ],
+      "bestFor": "适合发布消费产品与体验升级。",
+      "palette": {
+        "ground": "#FFFFFF",
+        "surface": "#F5F5F7",
+        "ink": "#1D1D1F",
+        "muted": "#56565B",
+        "accent": "#0071E3",
+        "accentAlt": "#11264F"
+      },
+      "css": "themes/apple-stage.css",
+      "preview": "previews/apple-stage.jpg"
+    },
+    {
+      "id": "linear-obsidian",
+      "code": "07",
+      "name": "暖黑发丝线",
+      "nameEn": "Linear Obsidian",
+      "chassis": "dark-instrument",
+      "mode": "dark",
+      "tags": [
+        "研发",
+        "Engineering"
+      ],
+      "bestFor": "适合工程迭代与开发者工具演示。",
+      "palette": {
+        "ground": "#0D0E11",
+        "surface": "#15171D",
+        "ink": "#F3F4F6",
+        "muted": "#B0B3C1",
+        "accent": "#818CF8",
+        "accentAlt": "#C4B5FD"
+      },
+      "css": "themes/linear-obsidian.css",
+      "preview": "previews/linear-obsidian.jpg"
+    },
+    {
+      "id": "pulse-radar",
+      "code": "08",
+      "name": "极黑发光雷达",
+      "nameEn": "Pulse Radar",
+      "chassis": "dark-instrument",
+      "mode": "dark",
+      "tags": [
+        "监控",
+        "Monitoring"
+      ],
+      "bestFor": "适合实时监控与网络质量分析。",
+      "palette": {
+        "ground": "#07090D",
+        "surface": "#0F141E",
+        "ink": "#F1F5F9",
+        "muted": "#A5B6C9",
+        "accent": "#38BDF8",
+        "accentAlt": "#5EEAD4"
+      },
+      "css": "themes/pulse-radar.css",
+      "preview": "previews/pulse-radar.jpg"
+    },
+    {
+      "id": "acid-code",
+      "code": "09",
+      "name": "荧光绿代码海报",
+      "nameEn": "Acid Code",
+      "chassis": "bold-poster",
+      "mode": "dark",
+      "tags": [
+        "开源",
+        "Open Source"
+      ],
+      "bestFor": "适合开源社区与技术活动招募。",
+      "palette": {
+        "ground": "#0A0B0A",
+        "surface": "#141714",
+        "ink": "#F4F7F4",
+        "muted": "#B8BFB8",
+        "accent": "#16FF6E",
+        "accentAlt": "#EDFF46"
+      },
+      "css": "themes/acid-code.css",
+      "preview": "previews/acid-code.jpg"
+    },
+    {
+      "id": "tempo-vermilion",
+      "code": "10",
+      "name": "朱红运动宣言",
+      "nameEn": "Tempo Vermilion",
+      "chassis": "bold-poster",
+      "mode": "mixed",
+      "tags": [
+        "运动",
+        "Sport"
+      ],
+      "bestFor": "适合赛事发布与训练计划。",
+      "palette": {
+        "ground": "#F6F4EF",
+        "surface": "#FFFFFF",
+        "ink": "#141414",
+        "muted": "#545454",
+        "accent": "#E54325",
+        "accentAlt": "#141414"
+      },
+      "css": "themes/tempo-vermilion.css",
+      "preview": "previews/tempo-vermilion.jpg"
+    },
+    {
+      "id": "retro-os-window",
+      "code": "11",
+      "name": "复古桌面窗口",
+      "nameEn": "Retro OS Window",
+      "chassis": "retro-pixel",
+      "mode": "light",
+      "tags": [
+        "创意",
+        "Creative"
+      ],
+      "bestFor": "适合创意工具与社群工作坊。",
+      "palette": {
+        "ground": "#E6F0FA",
+        "surface": "#FFFFFF",
+        "ink": "#111111",
+        "muted": "#394656",
+        "accent": "#FFD23F",
+        "accentAlt": "#F04438"
+      },
+      "css": "themes/retro-os-window.css",
+      "preview": "previews/retro-os-window.jpg"
+    },
+    {
+      "id": "overprint-dot",
+      "code": "12",
+      "name": "彩色像素波点",
+      "nameEn": "Overprint Dot",
+      "chassis": "retro-pixel",
+      "mode": "dark",
+      "tags": [
+        "游戏",
+        "Games"
+      ],
+      "bestFor": "适合独立游戏与像素艺术展。",
+      "palette": {
+        "ground": "#0B0B0D",
+        "surface": "#19191D",
+        "ink": "#FFFFFF",
+        "muted": "#CACAD1",
+        "accent": "#FF3B9A",
+        "accentAlt": "#FFE600"
+      },
+      "css": "themes/overprint-dot.css",
+      "preview": "previews/overprint-dot.jpg"
+    }
+  ]
+}

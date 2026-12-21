@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>演示模板库 · PPT Design Engineer</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0 auto; padding:0 5vw 80px; max-width:1760px; background:#f7f7f4; color:#191b20; font:15px/1.5 "Segoe UI", "PingFang SC","Microsoft YaHei",sans-serif }
+header,nav,.title,.colors,.actions,.modes { display:flex; align-items:center; gap:12px }
+header { justify-content:space-between; border-bottom:1px solid #cfd1cf; height:76px; font-weight:650 }
+header b { display:flex; align-items:center; gap:12px }
+header b:before { content:""; width:28px; height:22px; background:#2039df; box-shadow:-4px 4px #aab5ff; transform:skew(-12deg) }
+small,header span,strong { font:14px Consolas,monospace; color:#585d66 }
+h1 { font-size:clamp(36px,4vw,68px); letter-spacing:-.055em; margin:42px 0 6px }
+h1 em { color:#253ade; font:500 .42em Consolas,monospace; vertical-align:top; letter-spacing:0 }
+p { margin:0; color:#545862 }
+nav { flex-wrap:wrap; margin:32px 0 28px }
+button,input,select { color:inherit; background:white; border:1px solid #d9dbdd; border-radius:9px; font:inherit; padding:10px 16px; max-width:100% }
+button,select { cursor:pointer }
+input { width:228px }
+.modes { margin-right:auto; gap:4px; flex-wrap:wrap }
+.modes button { background:transparent; border:0 }
+button[aria-pressed=true],#copy { color:white; background:#1c1e23 }
+button:hover { color:#233eea }
+#copy:hover { background:#233eea }
+main { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px 24px }
+.card { text-align:left; padding:0; overflow:hidden; border-radius:14px; transition:box-shadow .18s,border-color .18s }
+.card:hover { box-shadow:0 10px 28px #13213c14; border-color:#939ee9 }
+img { display:block; width:100%; aspect-ratio:16/9 }
+.info { display:block; padding:18px 20px 20px; border-top:1px solid #e8e9eb }
+.title { font-weight:700; font-size:19px; gap:9px; flex-wrap:wrap }
+.colors { gap:3px; margin-left:auto }
+i { width:15px; height:15px; border-radius:50%; border:1px solid #0002 }
+strong,.note { display:block; margin-top:5px }
+.note { font-size:14px; color:#565960; margin-top:12px }
+dialog { padding:16px; width:min(94vw,138vh); max-height:96vh; border:none; border-radius:16px }
+dialog::backdrop { background:#0b0d13cf }
+.actions { margin-top:14px; flex-wrap:wrap }
+#label { margin-right:auto }
+#prompt { width:100%; margin-top:10px }
+@media(max-width:1050px) { main { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:680px) {
+  main { grid-template-columns:1fr }
+  nav>* { width:100% }
+  .modes button { padding:8px 10px }
+  header span { font-size:12px }
+  .info { padding:14px }
+}
+</style>
+<header><b>PPT Design Engineer</b><span>v0.4　/　MIT</span></header>
+<h1>演示模板库 <em id="count" aria-live="polite">12</em></h1>
+<p>选择主题，放大查看四页示例。复制提示词后，和你的材料一起发给助手。</p>
+<nav aria-label="筛选">
+  <div class="modes">
+    <button data-mode="" aria-pressed="true">全部</button>
+    <button data-mode="light" aria-pressed="false">浅色</button>
+    <button data-mode="dark" aria-pressed="false">深色</button>
+    <button data-mode="mixed" aria-pressed="false">明暗交替</button>
+  </div>
+  <select aria-label="布局系列"><option value="">全部布局系列</option><option value="swiss-grid">瑞士网格 · Swiss Grid</option><option value="editorial-magazine">编辑杂志 · Editorial Magazine</option><option value="modern-product">现代产品 · Modern Product</option><option value="dark-instrument">暗色仪表 · Dark Instrument</option><option value="bold-poster">强力海报 · Bold Poster</option><option value="retro-pixel">复古像素 · Retro Pixel</option></select>
+  <input type="search" placeholder="搜索主题、编号或用途" aria-label="搜索主题">
+</nav>
+<main>
+<button class="card" data-mode="light" data-family="swiss-grid"
+ data-tags="交通 Transit" data-id="swiss-ikb" data-name="瑞士克莱因蓝">
+ <img src="previews/swiss-ikb.jpg" alt="Swiss IKB 四页预览">
+ <span class="info"><span class="title"><small>01</small>瑞士克莱因蓝
+ <span class="colors"><i style="background:#FFFFFF"></i><i style="background:#F2F4F8"></i><i style="background:#111318"></i><i style="background:#002FA7"></i><i style="background:#111318"></i></span></span>
+ <strong>Swiss IKB</strong><span class="note">适合展示城市交通研究与量化结果。</span></span>
+</button>
+<button class="card" data-mode="mixed" data-family="swiss-grid"
+ data-tags="工业 Industry" data-id="swiss-red-ink" data-name="红黑白工业网格">
+ <img src="previews/swiss-red-ink.jpg" alt="Red Ink 四页预览">
+ <span class="info"><span class="title"><small>02</small>红黑白工业网格
+ <span class="colors"><i style="background:#F7F5F0"></i><i style="background:#FFFFFF"></i><i style="background:#121212"></i><i style="background:#D92B2B"></i><i style="background:#111111"></i></span></span>
+ <strong>Red Ink</strong><span class="note">适合汇报制造产能与质量改进。</span></span>
+</button>
+<button class="card" data-mode="mixed" data-family="editorial-magazine"
+ data-tags="阅读 Reading" data-id="editorial-warm" data-name="暖纸深炭">
+ <img src="previews/editorial-warm.jpg" alt="Warm Editorial 四页预览">
+ <span class="info"><span class="title"><small>03</small>暖纸深炭
+ <span class="colors"><i style="background:#F5F1E8"></i><i style="background:#FFFCF5"></i><i style="background:#171614"></i><i style="background:#B84A27"></i><i style="background:#171614"></i></span></span>
+ <strong>Warm Editorial</strong><span class="note">适合长篇专题、书店观察与文化研究。</span></span>
+</button>
+<button class="card" data-mode="light" data-family="editorial-magazine"
+ data-tags="旅行 Travel" data-id="monocle-journal" data-name="国际期刊">
+ <img src="previews/monocle-journal.jpg" alt="Monocle Journal 四页预览">
+ <span class="info"><span class="title"><small>04</small>国际期刊
+ <span class="colors"><i style="background:#FAF8F3"></i><i style="background:#FFFFFF"></i><i style="background:#16243A"></i><i style="background:#B58938"></i><i style="background:#16243A"></i></span></span>
+ <strong>Monocle Journal</strong><span class="note">适合城市漫游与生活方式特刊。</span></span>
+</button>
+<button class="card" data-mode="light" data-family="modern-product"
+ data-tags="财务 Finance" data-id="meridian-light" data-name="浅灰立体票据">
+ <img src="previews/meridian-light.jpg" alt="Meridian Light 四页预览">
+ <span class="info"><span class="title"><small>05</small>浅灰立体票据
+ <span class="colors"><i style="background:#EAECEF"></i><i style="background:#FFFFFF"></i><i style="background:#111318"></i><i style="background:#3B82F6"></i><i style="background:#090A0B"></i></span></span>
+ <strong>Meridian Light</strong><span class="note">适合账单服务演示与经营分析。</span></span>
+</button>
+<button class="card" data-mode="light" data-family="modern-product"
+ data-tags="产品 Product" data-id="apple-stage" data-name="极简纯白舞台">
+ <img src="previews/apple-stage.jpg" alt="Apple Stage 四页预览">
+ <span class="info"><span class="title"><small>06</small>极简纯白舞台
+ <span class="colors"><i style="background:#FFFFFF"></i><i style="background:#F5F5F7"></i><i style="background:#1D1D1F"></i><i style="background:#0071E3"></i><i style="background:#11264F"></i></span></span>
+ <strong>Apple Stage</strong><span class="note">适合发布消费产品与体验升级。</span></span>
+</button>
+<button class="card" data-mode="dark" data-family="dark-instrument"
+ data-tags="研发 Engineering" data-id="linear-obsidian" data-name="暖黑发丝线">
+ <img src="previews/linear-obsidian.jpg" alt="Linear Obsidian 四页预览">
+ <span class="info"><span class="title"><small>07</small>暖黑发丝线
+ <span class="colors"><i style="background:#0D0E11"></i><i style="background:#15171D"></i><i style="background:#F3F4F6"></i><i style="background:#818CF8"></i><i style="background:#C4B5FD"></i></span></span>
+ <strong>Linear Obsidian</strong><span class="note">适合工程迭代与开发者工具演示。</span></span>
+</button>
+<button class="card" data-mode="dark" data-family="dark-instrument"
+ data-tags="监控 Monitoring" data-id="pulse-radar" data-name="极黑发光雷达">
+ <img src="previews/pulse-radar.jpg" alt="Pulse Radar 四页预览">
+ <span class="info"><span class="title"><small>08</small>极黑发光雷达
+ <span class="colors"><i style="background:#07090D"></i><i style="background:#0F141E"></i><i style="background:#F1F5F9"></i><i style="background:#38BDF8"></i><i style="background:#5EEAD4"></i></span></span>
+ <strong>Pulse Radar</strong><span class="note">适合实时监控与网络质量分析。</span></span>
+</button>
+<button class="card" data-mode="dark" data-family="bold-poster"
+ data-tags="开源 Open Source" data-id="acid-code" data-name="荧光绿代码海报">
+ <img src="previews/acid-code.jpg" alt="Acid Code 四页预览">
+ <span class="info"><span class="title"><small>09</small>荧光绿代码海报
+ <span class="colors"><i style="background:#0A0B0A"></i><i style="background:#141714"></i><i style="background:#F4F7F4"></i><i style="background:#16FF6E"></i><i style="background:#EDFF46"></i></span></span>
+ <strong>Acid Code</strong><span class="note">适合开源社区与技术活动招募。</span></span>
+</button>
+<button class="card" data-mode="mixed" data-family="bold-poster"
+ data-tags="运动 Sport" data-id="tempo-vermilion" data-name="朱红运动宣言">
+ <img src="previews/tempo-vermilion.jpg" alt="Tempo Vermilion 四页预览">
+ <span class="info"><span class="title"><small>10</small>朱红运动宣言
+ <span class="colors"><i style="background:#F6F4EF"></i><i style="background:#FFFFFF"></i><i style="background:#141414"></i><i style="background:#E54325"></i><i style="background:#141414"></i></span></span>
+ <strong>Tempo Vermilion</strong><span class="note">适合赛事发布与训练计划。</span></span>
+</button>
+<button class="card" data-mode="light" data-family="retro-pixel"
+ data-tags="创意 Creative" data-id="retro-os-window" data-name="复古桌面窗口">
+ <img src="previews/retro-os-window.jpg" alt="Retro OS Window 四页预览">
+ <span class="info"><span class="title"><small>11</small>复古桌面窗口
+ <span class="colors"><i style="background:#E6F0FA"></i><i style="background:#FFFFFF"></i><i style="background:#111111"></i><i style="background:#FFD23F"></i><i style="background:#F04438"></i></span></span>
+ <strong>Retro OS Window</strong><span class="note">适合创意工具与社群工作坊。</span></span>
+</button>
+<button class="card" data-mode="dark" data-family="retro-pixel"
+ data-tags="游戏 Games" data-id="overprint-dot" data-name="彩色像素波点">
+ <img src="previews/overprint-dot.jpg" alt="Overprint Dot 四页预览">
+ <span class="info"><span class="title"><small>12</small>彩色像素波点
+ <span class="colors"><i style="background:#0B0B0D"></i><i style="background:#19191D"></i><i style="background:#FFFFFF"></i><i style="background:#FF3B9A"></i><i style="background:#FFE600"></i></span></span>
+ <strong>Overprint Dot</strong><span class="note">适合独立游戏与像素艺术展。</span></span>
+</button>
+</main>
+<p id="empty" hidden>没有匹配的主题，请更换关键词或筛选条件。</p>
+<dialog aria-labelledby="label">
+  <img alt="四页放大预览">
+  <div class="actions"><b id="label"></b><button id="copy" aria-live="polite">复制提示词</button><button id="close">关闭</button></div>
+  <input readonly hidden id="prompt" aria-label="手动复制提示词">
+</dialog>
+<script>
+const $ = selector => document.querySelector(selector);
+const cards = [...document.querySelectorAll(".card")];
+const modal = $("dialog"), copy = $("#copy"), promptField = $("#prompt");
+function filter() {
+  const mode = $('[aria-pressed="true"]').dataset.mode;
+  const family = $("select").value;
+  const query = $("input[type=search]").value.toLowerCase().trim().replace(/^#/,"");
+  let total = 0;
+  for (const card of cards) {
+    const d = card.dataset;
+    const keywords = [card.textContent,d.id,d.tags,d.family].join(" ").toLowerCase();
+    card.hidden = Boolean((mode && mode !== d.mode) || (family && family !== d.family) || !keywords.includes(query));
+    if (!card.hidden) total++;
+  }
+  $("#count").textContent = String(total).padStart(2,"0");
+  $("#empty").hidden = total !== 0;
+}
+for (const button of document.querySelectorAll(".modes button")) {
+  button.onclick = () => {
+    $('[aria-pressed="true"]').setAttribute("aria-pressed","false");
+    button.setAttribute("aria-pressed","true");
+    filter();
+  };
+}
+$("select").onchange = $("input[type=search]").oninput = filter;
+for (const card of cards) {
+  card.onclick = () => {
+    const {id,name} = card.dataset;
+    $("dialog img").src = card.querySelector("img").src;
+    $("#label").textContent = name + "　#" + id;
+    promptField.value = "请使用模板 #" + id + "（" + name + "）为我制作 HTML 演示稿";
+    promptField.hidden = true;
+    copy.textContent = "复制提示词";
+    modal.showModal();
+  };
+}
+$("#close").onclick = () => modal.close();
+copy.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(promptField.value);
+  } catch {
+    promptField.hidden = false;
+    promptField.select();
+    if (!document.execCommand("copy")) {
+      copy.textContent = "请手动复制";
+      return;
+    }
+    promptField.hidden = true;
+  }
+  copy.textContent = "已复制";
+};
+</script>
+</html>

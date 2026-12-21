@@ -1,0 +1,51 @@
+/* MIT · Monocle Journal */
+:root {
+  --bg: #FAF8F3;
+  --surface: #FFFFFF;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #16243A;
+  --ink-muted: #515966;
+  --accent: #B58938;
+  --accent-alt: #16243A;
+  --accent-ink: #10151D;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 24%);
+  --font-body: var(--sans);
+  --font-display: "Palatino Linotype", var(--serif);
+  --signal: #79591E;
+}
+
+.slide .cover-meta {
+  font-family: var(--serif);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: 0;
+  line-height: 1.44;
+}
+
+.slide .kpi-label {
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide .cover-kicker {
+  border-block: 4px double var(--accent);
+  padding-block: 16px;
+}
+.slide .slide-head {
+  border-top: 5px double var(--accent);
+  padding-top: 26px;
+}
+.slide .step-item::before {
+  color: #806023;
+}

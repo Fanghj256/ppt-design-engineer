@@ -1,0 +1,48 @@
+/* MIT · Meridian Light */
+:root {
+  --bg: #EAECEF;
+  --surface: #FFFFFF;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #111318;
+  --ink-muted: #505866;
+  --accent: #3B82F6;
+  --accent-alt: #090A0B;
+  --accent-ink: #080B11;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 24%);
+  --font-body: var(--sans);
+  --font-display: var(--sans);
+  --signal: #1554B6;
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: -.045em;
+  line-height: 1.44;
+}
+
+.slide .kpi-label {
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide .kpi-item:first-child, .slide .step-item:first-child {
+  background: linear-gradient(145deg,#32343A,#08090A 75%);
+  color: #fff;
+  box-shadow: 0 26px 38px #15182030;
+}
+.slide .cover-title {
+  font-weight: 800;
+}

@@ -1,0 +1,56 @@
+/* MIT · Overprint Dot */
+:root {
+  --bg: #0B0B0D;
+  --surface: #19191D;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #FFFFFF;
+  --ink-muted: #CACAD1;
+  --accent: #FF3B9A;
+  --accent-alt: #FFE600;
+  --accent-ink: #0B0B0D;
+  --border: #FF3B9A;
+  --font-body: var(--sans);
+  --font-display: var(--font-mono), var(--sans);
+  --signal: var(--accent);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: 0;
+  line-height: 1.44;
+}
+
+.slide .kpi-label {
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide {
+  background-image: radial-gradient(#ffffff1a 1.5px,transparent 2px);
+  background-size: 24px 24px;
+}
+.slide .step-item:nth-child(2)::before {
+  background: #00E5FF;
+}
+.slide .step-item:nth-child(3)::before {
+  background: #39FF14;
+}
+.slide .kpi-item:nth-child(2) {
+  --border: #FFE600;
+}
+.slide .kpi-item:nth-child(3) {
+  --border: #00E5FF;
+}

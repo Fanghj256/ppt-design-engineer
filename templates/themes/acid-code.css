@@ -1,0 +1,46 @@
+/* MIT · Acid Code */
+:root {
+  --bg: #0A0B0A;
+  --surface: #141714;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #F4F7F4;
+  --ink-muted: #B8BFB8;
+  --accent: #16FF6E;
+  --accent-alt: #EDFF46;
+  --accent-ink: #0A0B0A;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 24%);
+  --font-body: var(--sans);
+  --font-display: Impact, var(--sans);
+  --signal: var(--accent);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: -.045em;
+  line-height: 1.44;
+}
+
+.slide .kpi-label {
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide .cover-title {
+  color: var(--signal,var(--accent));
+}
+.slide .step-item:first-child, .slide .kpi-item:first-child {
+  --accent-ink: #0A0B0A;
+}

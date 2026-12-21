@@ -1,0 +1,146 @@
+"""Offline template contract and optional real-browser checks."""
+import json
+import os
+import re
+import struct
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LIB = ROOT / "templates"
+GALLERY = ROOT / "gallery"
+COMPOSE = ROOT / "tools/compose_deck.py"
+VALIDATE = ROOT / ".agents/skills/ppt-design-engineer/scripts/validate_deck.cjs"
+DATA = json.loads((LIB / "registry.json").read_text(encoding="utf-8"))
+LAYOUTS = [f"L{i:02}" for i in range(1, 11)]
+
+
+def read(path):
+    return path.read_text(encoding="utf-8")
+
+
+def compose(*args):
+    return subprocess.check_output([sys.executable, "-X", "utf8", COMPOSE, *args]).decode()
+
+
+def jpeg_size(data):
+    # Walk JPEG segments until the baseline or progressive frame header.
+    if not data.startswith(b"\xff\xd8") or not data.endswith(b"\xff\xd9"):
+        raise ValueError("Incomplete JPEG")
+    pos = 2
+    while pos < len(data):
+        marker, size = struct.unpack_from(">HH", data, pos)
+        if marker in (0xffc0, 0xffc2):
+            height, width = struct.unpack_from(">HH", data, pos + 5)
+            return width, height
+        if marker == 0xffda or size < 2:
+            break
+        pos += 2 + size
+    raise ValueError("Missing JPEG frame header")
+
+
+class Templates(unittest.TestCase):
+    def test_registry(self):
+        self.assertEqual(DATA["schemaVersion"], "1.0")
+        families = {c["id"] for c in DATA["chassis"]}
+        self.assertEqual(len(DATA["chassis"]), 6)
+        self.assertEqual(len(families), 6)
+        for c in DATA["chassis"]:
+            self.assertTrue(all(c[k] for k in ("name", "nameEn", "summary", "bestFor")))
+            self.assertEqual(c["layouts"], LAYOUTS)
+            self.assertEqual(c["css"], f"chassis/{c['id']}.css")
+            self.assertEqual(sum(t["chassis"] == c["id"] for t in DATA["themes"]), 2)
+        self.assertEqual([t["code"] for t in DATA["themes"]], [f"{i:02}" for i in range(1, 13)])
+        self.assertEqual(len({t["id"] for t in DATA["themes"]}), 12)
+        for t in DATA["themes"]:
+            self.assertIn(t["chassis"], families)
+            self.assertIn(t["mode"], ("light", "dark", "mixed"))
+            self.assertTrue(all(t[k] for k in ("name", "nameEn", "bestFor")))
+            self.assertIsInstance(t["tags"], list)
+            self.assertRegex(" ".join(t["tags"]), "[一-鿿]")
+            self.assertRegex(" ".join(t["tags"]), "[a-zA-Z]")
+            self.assertEqual(t["css"], f"themes/{t['id']}.css")
+            self.assertEqual(t["preview"], f"previews/{t['id']}.jpg")
+            for key in ("ground", "surface", "ink", "muted", "accent", "accentAlt"):
+                self.assertRegex(t["palette"][key], r"^#[0-9a-fA-F]{6}$")
+
+    def test_css(self):
+        for entry in [*DATA["chassis"], *DATA["themes"], {"css": "chassis/_base.css"}]:
+            css = read(LIB / entry["css"])
+            self.assertNotRegex(css, r"@import|https?://")
+            css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+            rules = re.findall(r"([^{}]+)\{([^{}]+)\}", css)
+            self.assertTrue(rules)
+            self.assertEqual(re.sub(r"[^{}]+\{[^{}]+\}", "", css).strip(), "")
+            for selector, body in rules:
+                self.assertTrue(selector.strip())
+                for declaration in body.strip().rstrip(";").split(";"):
+                    self.assertRegex(declaration.strip(), r"^[\w-]+:\s*\S")
+                    self.assertEqual(declaration.count("("), declaration.count(")"))
+            if entry["css"].startswith("chassis/"):
+                for layout in LAYOUTS:
+                    self.assertIn(f'[data-layout="{layout}"]', css)
+
+    def test_gallery(self):
+        html = read(GALLERY / "index.html")
+        links = re.findall(r'(?:src|href)="([^"]+)"', html)
+        self.assertCountEqual(links, [t["preview"] for t in DATA["themes"]])
+        for link in links:
+            data = (GALLERY / link).read_bytes()
+            self.assertLessEqual(len(data), 320000)
+            self.assertEqual(jpeg_size(data), (1920, 1080))
+
+    def test_compose(self):
+        listing = compose("--list")
+        for theme in DATA["themes"]:
+            self.assertIn(theme["id"], listing)
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "deck 演示"
+            css = Path(tmp) / "single.css"
+            compose("--theme", "swiss-ikb", "--init", folder)
+            compose("--theme", "swiss-ikb", "--css-out", css)
+            expected = "\n".join(read(LIB / path) for path in
+                                 ("chassis/_base.css", "chassis/swiss-grid.css", "themes/swiss-ikb.css"))
+            self.assertEqual(read(css), expected)
+            self.assertEqual(read(folder / "deck.css"), expected)
+            html = read(folder / "index.html")
+            self.assertIn(expected, html)
+            for name in ("deck-stage.js", "deck-editor.js"):
+                self.assertIn(read(folder / name), html)
+
+    @unittest.skipUnless(os.getenv("PPTX_EXPORT_CHANNEL"), "Set PPTX_EXPORT_CHANNEL for Chrome/Edge")
+    def test_validator(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            compose("--theme", "swiss-ikb", "--init", tmp)
+            path = Path(tmp) / "index.html"
+
+            def check(code):
+                proc = subprocess.run(["node", VALIDATE, path, "--json"], capture_output=True)
+                self.assertEqual(proc.returncode, code, (proc.stdout, proc.stderr))
+                return json.loads(proc.stdout)
+
+            self.assertEqual(check(0)["errors"], [])
+            clean = read(path)
+            path.write_text(clean.replace('class="cover-title"', 'class="cover-title" style="width:3000px"'),
+                            encoding="utf-8")
+            self.assertIn("Overflow", "\n".join(check(1)["errors"]))
+            extra = """
+            <section class="slide" id="broken" data-steps="1">
+              <style>#broken[data-step="0"] div { display:none }</style>
+              <div style="width:3000px;font-size:12px">Too wide</div>
+              <div style="position:absolute;bottom:34px">Collision</div>
+              <footer class="slide-footer">Footer</footer>
+              <img src="missing.png" alt="missing">
+            </section>
+            """
+            path.write_text(clean.replace("</deck-stage>", extra + "</deck-stage>"), encoding="utf-8")
+            report = check(1)
+            self.assertEqual(report["states"], 3)
+            self.assertTrue(report["warnings"])
+            errors = "\n".join(report["errors"])
+            for issue in ("Overflow", "Outside stage", "Tiny text", "Footer collision", "Broken image"):
+                self.assertIn("Slide 2 step 1: " + issue, errors)
+            self.assertNotIn("Slide 2 step 0: Tiny text", errors)

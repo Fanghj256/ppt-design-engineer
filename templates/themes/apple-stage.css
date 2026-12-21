@@ -1,0 +1,51 @@
+/* MIT · Apple Stage */
+:root {
+  --bg: #FFFFFF;
+  --surface: #F5F5F7;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #1D1D1F;
+  --ink-muted: #56565B;
+  --accent: #0071E3;
+  --accent-alt: #11264F;
+  --accent-ink: #FFFFFF;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 24%);
+  --font-body: var(--sans);
+  --font-display: "SF Pro Display", var(--sans);
+  --signal: var(--accent);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: -.045em;
+  line-height: 1.44;
+}
+
+.slide .kpi-label {
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide .slide-head {
+  text-align: center;
+  align-items: center;
+}
+.slide .kpi-item {
+  box-shadow: none;
+  text-align: center;
+}
+.slide .kpi-val {
+  color: var(--signal,var(--accent));
+}

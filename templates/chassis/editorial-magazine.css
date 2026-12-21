@@ -1,0 +1,14 @@
+:root { --font-display: var(--serif); --pad-x: 124px; --grid-gap: 52px; }
+.slide[data-layout="L01"] .cover-media { inset: 0 0 0 54%; }
+.slide[data-layout="L02"] .sec-num { font-style: italic; }
+.slide[data-layout="L03"] .split-copy { gap: 54px; }
+.slide[data-layout="L04"] .stage-media { margin-inline: calc(-1 * var(--pad-x)); }
+.slide[data-layout="L05"] .shot-caption { font: italic 26px/1.4 var(--serif); }
+.slide[data-layout="L06"] .quote-text { padding-left: 100px; border-left: 2px solid; }
+.slide[data-layout="L07"] .kpi-item { background: none; border-block: 1px solid var(--border); text-align: center; }
+.slide[data-layout="L08"] .compare-col { padding: 72px; }
+.slide[data-layout="L09"] .step-item { background: none; border-top: 1px solid; padding: 14px; }
+.slide[data-layout="L10"] .closing-title { font-weight: 500; }
+.slide :is(.eyebrow,.cover-kicker,.quote-kicker) { padding-bottom: 18px; border-bottom: 1px solid; }
+.slide :is(.step-item::before,.kpi-val) { font-family: var(--serif); }
+.slide .step-item::before { font: italic 120px/1 var(--serif); }

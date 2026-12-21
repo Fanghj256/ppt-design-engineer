@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>演示模板库 · PPT Design Engineer</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0 auto; padding:0 5vw 80px; max-width:1760px; background:#f7f7f4; color:#191b20; font:15px/1.5 "Segoe UI", "PingFang SC","Microsoft YaHei",sans-serif }
+header,nav,.title,.colors,.actions,.modes { display:flex; align-items:center; gap:12px }
+header { justify-content:space-between; border-bottom:1px solid #cfd1cf; height:76px; font-weight:650 }
+header b { display:flex; align-items:center; gap:12px }
+header b:before { content:""; width:28px; height:22px; background:#2039df; box-shadow:-4px 4px #aab5ff; transform:skew(-12deg) }
+small,header span,strong { font:14px Consolas,monospace; color:#585d66 }
+h1 { font-size:clamp(36px,4vw,68px); letter-spacing:-.055em; margin:42px 0 6px }
+h1 em { color:#253ade; font:500 .42em Consolas,monospace; vertical-align:top; letter-spacing:0 }
+p { margin:0; color:#545862 }
+nav { flex-wrap:wrap; margin:32px 0 28px }
+button,input,select { color:inherit; background:white; border:1px solid #d9dbdd; border-radius:9px; font:inherit; padding:10px 16px; max-width:100% }
+button,select { cursor:pointer }
+input { width:228px }
+.modes { margin-right:auto; gap:4px; flex-wrap:wrap }
+.modes button { background:transparent; border:0 }
+button[aria-pressed=true],#copy { color:white; background:#1c1e23 }
+button:hover { color:#233eea }
+#copy:hover { background:#233eea }
+main { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px 24px }
+.card { text-align:left; padding:0; overflow:hidden; border-radius:14px; transition:box-shadow .18s,border-color .18s }
+.card:hover { box-shadow:0 10px 28px #13213c14; border-color:#939ee9 }
+img { display:block; width:100%; aspect-ratio:16/9 }
+.info { display:block; padding:18px 20px 20px; border-top:1px solid #e8e9eb }
+.title { font-weight:700; font-size:19px; gap:9px; flex-wrap:wrap }
+.colors { gap:3px; margin-left:auto }
+i { width:15px; height:15px; border-radius:50%; border:1px solid #0002 }
+strong,.note { display:block; margin-top:5px }
+.note { font-size:14px; color:#565960; margin-top:12px }
+dialog { padding:16px; width:min(94vw,138vh); max-height:96vh; border:none; border-radius:16px }
+dialog::backdrop { background:#0b0d13cf }
+.actions { margin-top:14px; flex-wrap:wrap }
+#label { margin-right:auto }
+#prompt { width:100%; margin-top:10px }
+@media(max-width:1050px) { main { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:680px) {
+  main { grid-template-columns:1fr }
+  nav>* { width:100% }
+  .modes button { padding:8px 10px }
+  header span { font-size:12px }
+  .info { padding:14px }
+}
+</style>
+<header><b>PPT Design Engineer</b><span>v0.4　/　MIT</span></header>
+<h1>演示模板库 <em id="count" aria-live="polite">12</em></h1>
+<p>选择主题，放大查看四页示例。复制提示词后，和你的材料一起发给助手。</p>
+<nav aria-label="筛选">
+  <div class="modes">
+    <button data-mode="" aria-pressed="true">全部</button>
+    <button data-mode="light" aria-pressed="false">浅色</button>
+    <button data-mode="dark" aria-pressed="false">深色</button>
+    <button data-mode="mixed" aria-pressed="false">明暗交替</button>
+  </div>
+  <select aria-label="布局系列"><option value="">全部布局系列</option><!-- families --></select>
+  <input type="search" placeholder="搜索主题、编号或用途" aria-label="搜索主题">
+</nav>
+<main>
+<!-- cards -->
+</main>
+<p id="empty" hidden>没有匹配的主题，请更换关键词或筛选条件。</p>
+<dialog aria-labelledby="label">
+  <img alt="四页放大预览">
+  <div class="actions"><b id="label"></b><button id="copy" aria-live="polite">复制提示词</button><button id="close">关闭</button></div>
+  <input readonly hidden id="prompt" aria-label="手动复制提示词">
+</dialog>
+<script>
+const $ = selector => document.querySelector(selector);
+const cards = [...document.querySelectorAll(".card")];
+const modal = $("dialog"), copy = $("#copy"), promptField = $("#prompt");
+function filter() {
+  const mode = $('[aria-pressed="true"]').dataset.mode;
+  const family = $("select").value;
+  const query = $("input[type=search]").value.toLowerCase().trim().replace(/^#/,"");
+  let total = 0;
+  for (const card of cards) {
+    const d = card.dataset;
+    const keywords = [card.textContent,d.id,d.tags,d.family].join(" ").toLowerCase();
+    card.hidden = Boolean((mode && mode !== d.mode) || (family && family !== d.family) || !keywords.includes(query));
+    if (!card.hidden) total++;
+  }
+  $("#count").textContent = String(total).padStart(2,"0");
+  $("#empty").hidden = total !== 0;
+}
+for (const button of document.querySelectorAll(".modes button")) {
+  button.onclick = () => {
+    $('[aria-pressed="true"]').setAttribute("aria-pressed","false");
+    button.setAttribute("aria-pressed","true");
+    filter();
+  };
+}
+$("select").onchange = $("input[type=search]").oninput = filter;
+for (const card of cards) {
+  card.onclick = () => {
+    const {id,name} = card.dataset;
+    $("dialog img").src = card.querySelector("img").src;
+    $("#label").textContent = name + "　#" + id;
+    promptField.value = "请使用模板 #" + id + "（" + name + "）为我制作 HTML 演示稿";
+    promptField.hidden = true;
+    copy.textContent = "复制提示词";
+    modal.showModal();
+  };
+}
+$("#close").onclick = () => modal.close();
+copy.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(promptField.value);
+  } catch {
+    promptField.hidden = false;
+    promptField.select();
+    if (!document.execCommand("copy")) {
+      copy.textContent = "请手动复制";
+      return;
+    }
+    promptField.hidden = true;
+  }
+  copy.textContent = "已复制";
+};
+</script>
+</html>

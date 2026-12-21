@@ -1,0 +1,50 @@
+/* MIT · Pulse Radar */
+:root {
+  --bg: #07090D;
+  --surface: #0F141E;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #F1F5F9;
+  --ink-muted: #A5B6C9;
+  --accent: #38BDF8;
+  --accent-alt: #5EEAD4;
+  --accent-ink: #07090D;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 24%);
+  --font-body: var(--sans);
+  --font-display: var(--sans);
+  --signal: var(--accent);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .cover-title {
+  letter-spacing: -.045em;
+  line-height: 1.44;
+}
+
+.slide .kpi-label {
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide {
+  background-image: linear-gradient(#38bdf80a 1px,transparent 1px),linear-gradient(90deg,#38bdf80a 1px,transparent 1px);
+  background-size: 64px 64px;
+}
+.slide .kpi-item {
+  border-top-color: var(--accent);
+}
+.slide .cover-media {
+  background: repeating-radial-gradient(circle,#38bdf82b 0 1px,transparent 2px 84px);
+}

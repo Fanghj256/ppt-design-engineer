@@ -1,0 +1,15 @@
+:root { --grid-gap: 24px; --pad-x: 78px; --font-display: Impact, "Arial Black", var(--sans); }
+.slide[data-layout="L01"] .cover-title { font-size: 172px; font-weight: 950; -webkit-text-stroke: 3px; }
+.slide[data-layout="L02"] .sec-num { font-size: 320px; }
+.slide[data-layout="L03"] .split-grid { gap: 38px; }
+.slide[data-layout="L04"] .slide-head { border-bottom: 3px solid; padding-bottom: 20px; }
+.slide[data-layout="L05"] .media-card { border: 3px solid; }
+.slide[data-layout="L06"] .quote-text { font-size: 145px; }
+.slide[data-layout="L07"] .kpi-item { border: 3px solid; }
+.slide[data-layout="L08"] .compare-col { border: 3px solid; }
+.slide[data-layout="L09"] .step-item { border: 3px solid; justify-content: flex-end; padding-bottom: 74px; }
+.slide[data-layout="L10"] .closing-title { font-size: 152px; }
+.slide :is(.cover-kicker,.eyebrow) { background: var(--ink); color: var(--bg); padding: 10px 22px; transform: rotate(-2deg); }
+.slide :is(.step-item:first-child,.kpi-item:first-child) { background: var(--accent); color: var(--accent-ink); }
+.slide .step-item::before { font: 900 172px/1 var(--font-display); }
+.slide .bar-row > i { height: 54px; }

@@ -1,0 +1,15 @@
+:root { --radius: 40px; --shadow: 0 24px 56px #18213816, inset 0 2px 1px #ffffff80; }
+.slide[data-layout="L01"] .cover-media { border-radius: 64px; overflow: hidden; }
+.slide[data-layout="L02"] .sec-num { letter-spacing: -.08em; }
+.slide[data-layout="L03"] .split-media { padding: 60px 0; }
+.slide[data-layout="L04"] .stage-media { padding: 16px; }
+.slide[data-layout="L05"] .media-card { padding: 20px; background: var(--surface); border-radius: var(--radius); }
+.slide[data-layout="L06"] .quote-text { align-self: center; text-align: center; }
+.slide[data-layout="L07"] .kpi-item { box-shadow: var(--shadow); padding: 56px; }
+.slide[data-layout="L08"] .compare-col { box-shadow: var(--shadow); padding: 64px; }
+.slide[data-layout="L09"] .step-item { box-shadow: var(--shadow); justify-content: space-evenly; }
+.slide[data-layout="L10"] .closing-cta { border-radius: 100px; }
+.slide :is(.eyebrow,.cover-kicker), .slide .step-item::before { border-radius: 90px; }
+.slide :is(.eyebrow,.cover-kicker) { padding: 12px 26px; background: var(--surface); }
+.slide .compare-col.is-highlight .eyebrow { color: var(--ink); }
+.slide .step-item::before { width: fit-content; padding: 16px 24px; font-size: 38px; background: var(--accent); color: var(--accent-ink); }
