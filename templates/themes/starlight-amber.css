@@ -1,0 +1,53 @@
+/* MIT · Starlight Amber */
+:root {
+  --bg: #09090B;
+  --surface: #141418;
+  --surface-2: #302923;
+  --ink: #FAF6EE;
+  --ink-muted: #D0C4AE;
+  --accent: #F59E0B;
+  --accent-alt: #FCD78A;
+  --accent-ink: #070B0E;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 22%);
+  --font-body: var(--sans);
+  --font-display: var(--sans);
+  --signal: var(--accent);
+  --radius: 2px;
+}
+
+.slide:not(.is-dark, .is-light, .is-accent) {
+  background: linear-gradient(#F59E0B0D 1px, transparent 1px) 0 0 / 72px 72px, linear-gradient(90deg, #F59E0B0D 1px, transparent 1px) 0 0 / 72px 72px var(--bg);
+}
+
+.slide .cover-title {
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: -.04em;
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .08em;
+}
+
+.slide .kpi-label {
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide :is(.kpi-item, .step-item, .compare-col:not(.is-highlight)) {
+  border-color: #584224;
+}
+
+.slide .shot-frame.is-browser::before {
+  border-bottom-color: var(--accent);
+}

@@ -1,0 +1,53 @@
+/* MIT · Aether Deep Teal */
+:root {
+  --bg: #07161B;
+  --surface: #0D242C;
+  --surface-2: #15353F;
+  --ink: #ECFAFD;
+  --ink-muted: #A6C6CE;
+  --accent: #2DD4BF;
+  --accent-alt: #7DD3FC;
+  --accent-ink: #070B0E;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 22%);
+  --font-body: var(--sans);
+  --font-display: var(--sans);
+  --signal: var(--accent);
+  --radius: 8px;
+}
+
+.slide:not(.is-dark, .is-light, .is-accent) {
+  background: linear-gradient(90deg, #2DD4BF0A 1px, transparent 1px) 0 0 / 96px 100% var(--bg);
+}
+
+.slide .cover-title {
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: -.04em;
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .08em;
+}
+
+.slide .kpi-label {
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide :is(.kpi-item, .step-item, .compare-col:not(.is-highlight)) {
+  border-top-color: var(--accent);
+}
+
+.slide .shot-frame {
+  border-left: 3px solid var(--accent);
+}

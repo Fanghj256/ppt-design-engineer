@@ -1,0 +1,53 @@
+/* MIT · Breeze Sky */
+:root {
+  --bg: #E6F2FF;
+  --surface: #FFFFFF;
+  --surface-2: #D9E9FA;
+  --ink: #102038;
+  --ink-muted: #415974;
+  --accent: #1C6CE5;
+  --accent-alt: #124D98;
+  --accent-ink: #FFFFFF;
+  --border: color-mix(in srgb, var(--bg), var(--ink) 16%);
+  --font-body: var(--sans);
+  --font-display: var(--sans);
+  --signal: #114C9F;
+  --radius: 28px;
+}
+
+.slide:not(.is-dark, .is-light, .is-accent) {
+  background: linear-gradient(#E6F2FF, #F7FBFF) var(--bg);
+}
+
+.slide .cover-title {
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: -.04em;
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .035em;
+}
+
+.slide .kpi-label {
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide :is(.kpi-item, .step-item, .compare-col:not(.is-highlight)) {
+  box-shadow: 0 22px 52px #18569D1A;
+}
+
+.slide .cover-kicker {
+  box-shadow: 0 6px 22px #24558812;
+}
