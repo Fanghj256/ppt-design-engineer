@@ -1,0 +1,53 @@
+/* MIT · Halo Halftone */
+:root {
+  --bg: #F1F2F0;
+  --surface: #FFFFFF;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #111312;
+  --ink-muted: #414541;
+  --accent: #B8F227;
+  --accent-alt: #111312;
+  --accent-ink: #111111;
+  --border: #111312;
+  --font-mono: "JetBrains Mono", Consolas, var(--sans);
+  --font-body: var(--sans);
+  --font-display: "JetBrains Mono", Consolas, var(--sans);
+  --signal: var(--ink);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .06em;
+}
+
+.slide .kpi-label {
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide {
+  background-image: radial-gradient(#11131218 1.2px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+.slide .is-browser::before {
+  background: #B8F227;
+  color: #111111;
+}
+.slide .cover-title {
+  letter-spacing: -.025em;
+}
+.slide .shot-frame {
+  --surface-2: #111312;
+}
+.slide .kpi-item:nth-child(2) {
+  box-shadow: 10px 10px #111312, 16px 16px #B8F227;
+}

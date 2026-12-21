@@ -1,0 +1,436 @@
+[
+  {
+    "id": "magenta-noise",
+    "code": "39",
+    "name": "桃红纯白宣言",
+    "nameEn": "Magenta Noise",
+    "chassis": "bold-poster",
+    "mode": "mixed",
+    "tags": [
+      "音乐",
+      "Music"
+    ],
+    "bestFor": "适合现场演出预告与独立厂牌企划。",
+    "palette": {
+      "ground": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "ink": "#181218",
+      "muted": "#604754",
+      "accent": "#C2185B",
+      "accentAlt": "#181218"
+    },
+    "css": "themes/magenta-noise.css",
+    "preview": "previews/magenta-noise.jpg",
+    "artStyle": "sound-bars",
+    "study": [
+      "ECHO / LIVE",
+      "街角开麦",
+      "巷口小剧场试演季",
+      "副歌留给观众",
+      "第二遍副歌前，主唱把话筒转向观众席，屏幕只留下一行歌词。",
+      "现场跟唱率",
+      [
+        34,
+        56,
+        81
+      ],
+      "把这一句唱给彼此",
+      "领唱|示范第一句",
+      "停拍|留出两拍空白",
+      "合唱|接上最后一句"
+    ]
+  },
+  {
+    "id": "brute-crimson",
+    "code": "40",
+    "name": "红黑白粗野呐喊",
+    "nameEn": "Brute Crimson",
+    "chassis": "bold-poster",
+    "mode": "dark",
+    "tags": [
+      "运动",
+      "Sports"
+    ],
+    "bestFor": "适合街头运动赛事与场馆招募。",
+    "palette": {
+      "ground": "#0A0A0A",
+      "surface": "#161616",
+      "ink": "#FFFFFF",
+      "muted": "#C8C8C8",
+      "accent": "#D61F2C",
+      "accentAlt": "#FFFFFF"
+    },
+    "css": "themes/brute-crimson.css",
+    "preview": "previews/brute-crimson.jpg",
+    "artStyle": "brute-slash",
+    "study": [
+      "CURB / JAM",
+      "滑出街区",
+      "桥下滑板赛场地测试",
+      "起跳线往前挪",
+      "试滑员在坡道前加了一道红线，提醒选手提前调整站姿。",
+      "首跳落板成功率",
+      [
+        43,
+        61,
+        76
+      ],
+      "沿红线试滑一轮",
+      "助滑|从白线出发",
+      "起跳|前轮越过红线",
+      "落板|双脚踩稳板面"
+    ]
+  },
+  {
+    "id": "candy-infographic",
+    "code": "41",
+    "name": "奶油橙蓝信息图",
+    "nameEn": "Candy Infographic",
+    "chassis": "bold-poster",
+    "mode": "light",
+    "tags": [
+      "餐饮",
+      "Food"
+    ],
+    "bestFor": "适合菜单设计与零售数据简报。",
+    "palette": {
+      "ground": "#FAF5EC",
+      "surface": "#FFFFFF",
+      "ink": "#141418",
+      "muted": "#544E48",
+      "accent": "#1F4EE8",
+      "accentAlt": "#D94E14"
+    },
+    "css": "themes/candy-infographic.css",
+    "preview": "previews/candy-infographic.jpg",
+    "artStyle": "candy-blocks",
+    "study": [
+      "SCOOP / MENU",
+      "一勺夏天",
+      "海岸冰店菜单试读",
+      "先选口味再选杯型",
+      "把十二种口味按果香和奶香分栏，杯型和价格放在同一行。",
+      "十秒内选定率",
+      [
+        36,
+        57,
+        83
+      ],
+      "排一张好读的菜单",
+      "分组|按香味归类",
+      "标价|对齐两种杯型",
+      "试读|记录挑选时间"
+    ],
+    "comparison": [
+      "逐项列价",
+      "每种口味下方重复列出大小杯价格。",
+      "分栏标价",
+      "两栏共用一张杯型价目表，先看口味再查价格。"
+    ]
+  },
+  {
+    "id": "route-sunshine",
+    "code": "42",
+    "name": "明黄天蓝路线",
+    "nameEn": "Route Sunshine",
+    "chassis": "bold-poster",
+    "mode": "mixed",
+    "tags": [
+      "出行",
+      "Travel"
+    ],
+    "bestFor": "适合步行导览与城市线路发布。",
+    "palette": {
+      "ground": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "ink": "#111111",
+      "muted": "#464646",
+      "accent": "#FACC15",
+      "accentAlt": "#1D64D8"
+    },
+    "css": "themes/route-sunshine.css",
+    "preview": "previews/route-sunshine.jpg",
+    "artStyle": "route-map",
+    "study": [
+      "BAY / WALKS",
+      "沿湾漫步",
+      "旧码头步道导览测试",
+      "在岔口前看见箭头",
+      "志愿者把转向标记移到岔口前十米，过桥后再补一枚蓝色路标。",
+      "首次独立抵达率",
+      [
+        48,
+        69,
+        91
+      ],
+      "从渡口走到灯塔",
+      "出发|认准黄色起点",
+      "过桥|沿蓝箭头右转",
+      "抵达|在灯塔下盖章"
+    ]
+  },
+  {
+    "id": "spectra-pink",
+    "code": "43",
+    "name": "浅灰荧光粉排印",
+    "nameEn": "Spectra Pink",
+    "chassis": "bold-poster",
+    "mode": "light",
+    "tags": [
+      "排印",
+      "Typography"
+    ],
+    "bestFor": "适合字体样张与展览视觉提案。",
+    "palette": {
+      "ground": "#ECEDEF",
+      "surface": "#FFFFFF",
+      "ink": "#111214",
+      "muted": "#494950",
+      "accent": "#C91868",
+      "accentAlt": "#111214"
+    },
+    "css": "themes/spectra-pink.css",
+    "preview": "previews/spectra-pink.jpg",
+    "artStyle": "spectra-prism",
+    "study": [
+      "TYPE / STUDIO",
+      "字有远近",
+      "展厅海报视距实验",
+      "拉开两行的距离",
+      "保持字号和灯光不变，逐轮增加行距，请观众站在五米外读出展名。",
+      "五米外读对率",
+      [
+        52,
+        73,
+        89
+      ],
+      "给展名留出行距",
+      "打样|印出三组行距",
+      "张贴|统一海报高度",
+      "盲读|逐字记录结果"
+    ],
+    "comparison": [
+      "紧排行",
+      "上下两行靠得很近，密集笔画容易连在一起。",
+      "宽排行",
+      "行间留出半个字高，远看也能分清两行。"
+    ]
+  },
+  {
+    "id": "mint-festival",
+    "code": "44",
+    "name": "薄荷粉现代拼贴",
+    "nameEn": "Mint Festival",
+    "chassis": "bold-poster",
+    "mode": "light",
+    "tags": [
+      "市集",
+      "Festival"
+    ],
+    "bestFor": "适合手作市集与社区艺术节。",
+    "palette": {
+      "ground": "#F8F5EE",
+      "surface": "#FFFFFF",
+      "ink": "#121417",
+      "muted": "#484A47",
+      "accent": "#9AE6C2",
+      "accentAlt": "#F9B4C4"
+    },
+    "css": "themes/mint-festival.css",
+    "preview": "previews/mint-festival.jpg",
+    "artStyle": "festival-stripes",
+    "study": [
+      "PATCH / FAIR",
+      "布片花园",
+      "邻里拼布节共创计划",
+      "先拼一小块",
+      "摊主把余布分装成三色小包，路过的街坊十分钟就能拼出一朵花。",
+      "现场完工率",
+      [
+        46,
+        65,
+        87
+      ],
+      "为街区缝一朵花",
+      "挑布|选三块碎花布",
+      "试拼|围着花心摆放",
+      "缝合|固定在长布上"
+    ]
+  },
+  {
+    "id": "pixel-mosaic-light",
+    "code": "45",
+    "name": "彩色像素马赛克",
+    "nameEn": "Pixel Mosaic",
+    "chassis": "retro-pixel",
+    "mode": "light",
+    "tags": [
+      "美育",
+      "Art"
+    ],
+    "bestFor": "适合像素画教学与公共艺术展。",
+    "palette": {
+      "ground": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "ink": "#111111",
+      "muted": "#484848",
+      "accent": "#1D4ED8",
+      "accentAlt": "#E11D48"
+    },
+    "css": "themes/pixel-mosaic-light.css",
+    "preview": "previews/pixel-mosaic-light.jpg",
+    "artStyle": "mosaic-tiles",
+    "study": [
+      "TILE / CLUB",
+      "方格小镇",
+      "少年宫墙绘工作坊",
+      "每种颜色一个符号",
+      "老师在拼贴底稿上用圆点和三角形标色，孩子可以边看图边取砖。",
+      "首遍拼对率",
+      [
+        51,
+        74,
+        93
+      ],
+      "一起拼出小镇屋顶",
+      "读图|核对符号表",
+      "取砖|按行分好颜色",
+      "拼贴|从左下角开始"
+    ]
+  },
+  {
+    "id": "halo-halftone",
+    "code": "46",
+    "name": "荧光黄绿半调点",
+    "nameEn": "Halo Halftone",
+    "chassis": "retro-pixel",
+    "mode": "light",
+    "tags": [
+      "印刷",
+      "Print"
+    ],
+    "bestFor": "适合丝网印刷课程与版画实验记录。",
+    "palette": {
+      "ground": "#F1F2F0",
+      "surface": "#FFFFFF",
+      "ink": "#111312",
+      "muted": "#414541",
+      "accent": "#B8F227",
+      "accentAlt": "#111312"
+    },
+    "css": "themes/halo-halftone.css",
+    "preview": "previews/halo-halftone.jpg",
+    "artStyle": "halftone-ring",
+    "study": [
+      "HALO / PRESS",
+      "网点成像",
+      "双套色海报试印",
+      "让纸角对上刻线",
+      "在印台两侧贴上定位条，每次换色都把纸推回同一个直角。",
+      "套印合格率",
+      [
+        45,
+        68,
+        94
+      ],
+      "试印一张双色海报",
+      "定位|贴好两条纸挡",
+      "上墨|刮印第一层",
+      "套色|晾干后印亮色"
+    ],
+    "comparison": [
+      "目测对齐",
+      "隔着网版观察纸边，每张都要重新找位置。",
+      "纸挡定位",
+      "让纸张紧贴两侧纸挡，换色后沿用原来的位置。"
+    ]
+  },
+  {
+    "id": "arcade-nebula",
+    "code": "47",
+    "name": "深紫星空街机",
+    "nameEn": "Arcade Nebula",
+    "chassis": "retro-pixel",
+    "mode": "dark",
+    "tags": [
+      "游戏",
+      "Games"
+    ],
+    "bestFor": "适合街机试玩报告与游戏发布会。",
+    "palette": {
+      "ground": "#110B26",
+      "surface": "#1C133D",
+      "ink": "#F5F3FF",
+      "muted": "#CCC4ED",
+      "accent": "#22D3EE",
+      "accentAlt": "#F472B6"
+    },
+    "css": "themes/arcade-nebula.css",
+    "preview": "previews/arcade-nebula.jpg",
+    "artStyle": "arcade-rocket",
+    "study": [
+      "ORBIT / ARCADE",
+      "星港快递",
+      "轨道货运街机试玩",
+      "提前亮起停靠灯",
+      "货船接近星港时，泊位依次亮起三盏灯，玩家跟着灯光收油减速。",
+      "首次靠港成功率",
+      [
+        29,
+        54,
+        82
+      ],
+      "把货船停进光圈",
+      "进场|对准青色航道",
+      "减速|逐格收回推力",
+      "停靠|等候舱门开启"
+    ]
+  },
+  {
+    "id": "dot-matrix-mono",
+    "code": "48",
+    "name": "暗黑点阵极简",
+    "nameEn": "Dot Matrix Mono",
+    "chassis": "retro-pixel",
+    "mode": "dark",
+    "tags": [
+      "硬件",
+      "Hardware"
+    ],
+    "bestFor": "适合电子乐器演示与设备界面评测。",
+    "palette": {
+      "ground": "#09090B",
+      "surface": "#141418",
+      "ink": "#FFFFFF",
+      "muted": "#A1A1AA",
+      "accent": "#FFFFFF",
+      "accentAlt": "#A1A1AA"
+    },
+    "css": "themes/dot-matrix-mono.css",
+    "preview": "previews/dot-matrix-mono.jpg",
+    "artStyle": "matrix-signal",
+    "study": [
+      "PULSE / SEQ",
+      "黑白节拍",
+      "桌面鼓机排练测试",
+      "强拍多亮一格",
+      "在十六步灯带上加一排白点标出每小节的起点，鼓手抬眼就能跟上循环。",
+      "首拍同步率",
+      [
+        42,
+        66,
+        88
+      ],
+      "编一段四拍循环",
+      "定速|设定每分钟百拍",
+      "写入|点亮底鼓音符",
+      "试听|跟随白点敲击"
+    ],
+    "comparison": [
+      "单排灯带",
+      "每一步都用同样大小的光点表示。",
+      "双排灯带",
+      "上排只标小节起点，下排显示当前步进位置。"
+    ]
+  }
+]

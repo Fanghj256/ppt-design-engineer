@@ -1,0 +1,55 @@
+/* MIT · Mint Festival */
+:root {
+  --bg: #F8F5EE;
+  --surface: #FFFFFF;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #121417;
+  --ink-muted: #484A47;
+  --accent: #9AE6C2;
+  --accent-alt: #F9B4C4;
+  --accent-ink: #111111;
+  --border: #121417;
+  --font-mono: "JetBrains Mono", Consolas, var(--sans);
+  --font-body: var(--sans);
+  --font-display: Impact, "Arial Black", var(--sans);
+  --signal: var(--ink);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .kpi-label {
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide[data-layout] :is(.step-item,.kpi-item,.compare-col,.media-card,.shot-frame) {
+  border: 2.5px solid #121417;
+}
+.slide[data-layout] .slide-head {
+  border-bottom: 2.5px solid #121417;
+}
+.slide :is(.step-item,.kpi-item):nth-child(2), .slide .cover-kicker {
+  background: #F9B4C4;
+  color: #121417;
+  transform: rotate(2deg);
+}
+.slide .cover-kicker {
+  border: 2.5px solid #121417;
+}
+.slide .is-browser::before {
+  background: #9AE6C2;
+  color: #111111;
+  border-bottom: 2.5px solid #121417;
+}

@@ -1,0 +1,59 @@
+/* MIT · Pixel Mosaic */
+:root {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #111111;
+  --ink-muted: #484848;
+  --accent: #1D4ED8;
+  --accent-alt: #E11D48;
+  --accent-ink: #FFFFFF;
+  --border: #111111;
+  --font-mono: "JetBrains Mono", Consolas, var(--sans);
+  --font-body: var(--sans);
+  --font-display: "JetBrains Mono", Consolas, var(--sans);
+  --signal: var(--accent);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .06em;
+}
+
+.slide .kpi-label {
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide .is-browser::before {
+  background: #1D4ED8;
+  color: #FFFFFF;
+}
+.slide .step-item:nth-child(2)::before {
+  background: #F59E0B;
+  color: #111111;
+}
+.slide .step-item:nth-child(3)::before {
+  background: #10B981;
+  color: #111111;
+}
+.slide .cover-media {
+  box-shadow: 8px 8px #E11D48, 16px 16px #F59E0B, 24px 24px #10B981;
+}
+.slide .kpi-item:nth-child(2) {
+  box-shadow: 10px 10px #E11D48;
+}
+
+.slide.is-accent {
+  --surface: var(--bg);
+  --surface-2: var(--bg);
+}

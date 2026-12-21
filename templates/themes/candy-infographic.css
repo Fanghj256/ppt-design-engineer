@@ -1,0 +1,58 @@
+/* MIT · Candy Infographic */
+:root {
+  --bg: #FAF5EC;
+  --surface: #FFFFFF;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #141418;
+  --ink-muted: #544E48;
+  --accent: #1F4EE8;
+  --accent-alt: #D94E14;
+  --accent-ink: #FFFFFF;
+  --border: #141418;
+  --font-mono: "JetBrains Mono", Consolas, var(--sans);
+  --font-body: var(--sans);
+  --font-display: Impact, "Arial Black", var(--sans);
+  --signal: var(--accent);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .kpi-label {
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide .cover-title {
+  color: var(--signal);
+}
+.slide :is(.step-item,.kpi-item):nth-child(2) {
+  background: #D94E14;
+  color: #111111;
+}
+.slide :is(.step-item,.kpi-item):nth-child(3) {
+  background: #1F4EE8;
+  color: #FFFFFF;
+}
+.slide .bar-row:nth-child(even) > i {
+  --signal: #D94E14;
+}
+.slide .shot-frame rect:nth-of-type(2) {
+  fill: #D94E14;
+}
+
+.slide.is-accent {
+  --surface: var(--bg);
+  --surface-2: var(--bg);
+}

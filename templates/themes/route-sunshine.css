@@ -1,0 +1,59 @@
+/* MIT · Route Sunshine */
+:root {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #111111;
+  --ink-muted: #464646;
+  --accent: #FACC15;
+  --accent-alt: #1D64D8;
+  --accent-ink: #111111;
+  --border: #111111;
+  --font-mono: "JetBrains Mono", Consolas, var(--sans);
+  --font-body: var(--sans);
+  --font-display: Impact, "Arial Black", var(--sans);
+  --signal: var(--ink);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .kpi-label {
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide[data-layout="L01"], .slide.is-dark {
+  --bg: #FACC15;
+  --ink: #111111;
+  --ink-muted: #111111;
+  --surface: #FFFFFF;
+  --surface-2: #E2EAF8;
+  --border: #111111;
+  --accent: #FACC15;
+  --accent-ink: #111111;
+  --signal: #111111;
+}
+.slide .is-browser::before {
+  background: #1D64D8;
+  color: #FFFFFF;
+}
+.slide .step-item:nth-child(2) {
+  background: #1D64D8;
+  color: #FFFFFF;
+}
+.slide .bar-row > i, .slide .shot-frame {
+  --signal: #1D64D8;
+  --accent: #1D64D8;
+}

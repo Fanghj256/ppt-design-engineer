@@ -1,0 +1,57 @@
+/* MIT · Brute Crimson */
+:root {
+  --bg: #0A0A0A;
+  --surface: #161616;
+  --surface-2: color-mix(in srgb, var(--bg), var(--ink) 12%);
+  --ink: #FFFFFF;
+  --ink-muted: #C8C8C8;
+  --accent: #D61F2C;
+  --accent-alt: #FFFFFF;
+  --accent-ink: #FFFFFF;
+  --border: #FFFFFF;
+  --font-mono: "JetBrains Mono", Consolas, var(--sans);
+  --font-body: var(--sans);
+  --font-display: Impact, "Arial Black", var(--sans);
+  --signal: var(--ink);
+}
+
+.slide .cover-meta {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.slide .kpi-label {
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.slide .bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.slide .shot-caption {
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.slide .cover-title {
+  font-style: italic;
+  text-decoration: underline #D61F2C .065em;
+  text-underline-offset: .08em;
+}
+.slide :is(.cover-kicker,.eyebrow) {
+  background: #D61F2C;
+  color: #FFFFFF;
+  transform: skewX(-10deg);
+}
+.slide .is-browser::before {
+  background: #D61F2C;
+  color: #FFFFFF;
+}
+.slide .bar-row > i {
+  --signal: #D61F2C;
+}
+.slide.is-accent {
+  --surface: #161616;
+  --surface-2: #0A0A0A;
+}
