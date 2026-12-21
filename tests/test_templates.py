@@ -1,5 +1,6 @@
 """Offline template contract and optional real-browser checks."""
 import copy
+from html.parser import HTMLParser
 import json
 from tools.compose_deck import bundle, validate_registry
 from tools.build_gallery import STUDIES, artwork, gallery, showcase, write_deck
@@ -176,12 +177,31 @@ class Templates(unittest.TestCase):
         self.assertEqual(len({artwork(t) for t in DATA["themes"]}), 48)
         self.assertEqual({p.name for p in (GALLERY / "previews").glob("*.jpg")},
                          {f"{t['id']}.jpg" for t in DATA["themes"]})
-        links = re.findall(r'(?:src|href)="([^"]+)"', html)
-        self.assertCountEqual(links, [t["preview"] for t in DATA["themes"]])
-        for link in links:
+        links = {"src": [], "href": []}
+
+        class GalleryParser(HTMLParser):
+            def handle_starttag(self, tag, attrs):
+                for name, value in attrs:
+                    if name in links:
+                        links[name].append(value)
+
+        parser = GalleryParser()
+        parser.feed(html)
+        parser.close()
+        self.assertEqual(links["href"], ["https://github.com/Fanghj256/ppt-design-engineer"])
+        self.assertEqual(links["src"], [t["preview"] for t in DATA["themes"]])
+        for link in links["src"]:
             data = (GALLERY / link).read_bytes()
             self.assertLessEqual(len(data), 320000)
             self.assertEqual(jpeg_size(data), (1920, 1080))
+
+    def test_pages_workflow(self):
+        path = ROOT / ".github/workflows/pages.yml"
+        self.assertTrue(path.is_file())
+        workflow = read(path)
+        for declaration in ("pages: write", "id-token: write", "path: gallery",
+                            "uses: actions/upload-pages-artifact", "uses: actions/deploy-pages"):
+            self.assertIn(declaration, workflow)
 
     def test_compose(self):
         listing = compose("--list")

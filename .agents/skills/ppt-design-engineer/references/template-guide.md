@@ -2,7 +2,7 @@
 
 在完整仓库根目录运行命令。单独安装技能后若找不到画廊或工具，先定位完整仓库。
 内置 6 种底盘、48 套原创 MIT 主题（编号 `01`–`48`）。
-打开 `gallery/index.html` 离线看预览，或运行 `python tools/compose_deck.py --list` 浏览全部主题。
+在[在线模板画廊](https://fanghj256.github.io/ppt-design-engineer/)查看预览，离线时打开 `gallery/index.html`。也可以运行 `python tools/compose_deck.py --list` 浏览全部主题。
 
 ## 选一个主题
 

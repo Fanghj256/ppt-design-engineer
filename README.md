@@ -1,6 +1,6 @@
 # PPT Design Engineer · v0.4
 
-**先看画廊挑风格，再让 AI 把你的讲稿、截图和数据填进现成版式。**
+**先在[在线模板画廊](https://fanghj256.github.io/ppt-design-engineer/)挑风格，再让 AI 把你的讲稿、截图和数据填进现成版式。**
 做完用浏览器自动检查排版，最后几处小改动，你可以直接在右侧栏完成。
 
 用 GPT、Claude 或 DeepSeek，都能从同一套版式出发。
@@ -8,10 +8,10 @@
 
 ## 快速开始
 
-1. 下载并解压完整仓库，保留 `templates/`、`gallery/` 和 `tools/`。看不到 `.agents` 时请开启显示隐藏文件。
-2. 在项目里打开 AI 工具，按[安装指南](docs/hosts.md)启用 [ppt-design-engineer](.agents/skills/ppt-design-engineer/)。Claude Code 可将技能文件夹复制到 `.claude/skills/`。
-3. 新开对话，打开本地 `gallery/index.html`。挑一套喜欢的样式，复制主题编号。
-4. 把编号和允许分享的材料一起发给 AI。可以这样说。
+1. 无需下载，直接打开[在线模板画廊](https://fanghj256.github.io/ppt-design-engineer/)，挑一套喜欢的样式，复制主题编号。已有仓库时，也可以离线打开 `gallery/index.html`。
+2. 下载并解压完整仓库，保留 `templates/`、`gallery/` 和 `tools/`。看不到 `.agents` 时请开启显示隐藏文件。
+3. 在项目里打开 AI 工具，按[安装指南](docs/hosts.md)启用 [ppt-design-engineer](.agents/skills/ppt-design-engineer/)。Claude Code 可将技能文件夹复制到 `.claude/skills/`。
+4. 新开对话，把主题编号和允许分享的材料一起发给 AI。可以这样说。
 
 > 用 ppt-design-engineer，选 meridian-light。根据附件里的操作截图，给第一次用这个产品的同事讲 8 分钟。
 > 会议室没网，请做离线 HTML。先给我看大纲，再试做一页前后对比和一页界面特写。
@@ -32,7 +32,7 @@
 ## 画廊里有什么
 
 内置 6 大布局系列 × 48 套原创 MIT 主题（编号 `01`–`48`）。
-打开 `gallery/index.html` 比较同类预览，或运行 `python tools/compose_deck.py --list` 查看全部主题。
+打开[在线模板画廊](https://fanghj256.github.io/ppt-design-engineer/)比较同类预览，离线时打开 `gallery/index.html`。也可以运行 `python tools/compose_deck.py --list` 查看全部主题。
 
 | 主要材料 | 布局系列 | 主题 ID 示例 |
 |---|---|---|
@@ -43,7 +43,7 @@
 | 大屏开场 | 高对比海报（8 套） | `tempo-vermilion`、`route-sunshine` |
 | 复古界面 | 像素与网点（6 套） | `retro-os-window`、`arcade-nebula` |
 
-模板库 `templates/` 和离线画廊 `gallery/index.html` 独立于 [Skill](.agents/skills/ppt-design-engineer/SKILL.md)。AI 每次只读选中的那一套，把更多空间留给你的材料。画廊也可以发布到 GitHub Pages。以后还能把同一套模板接入 DeepSeek harness 或 OpenCode 插件。
+模板库 `templates/` 和离线画廊 `gallery/index.html` 独立于 [Skill](.agents/skills/ppt-design-engineer/SKILL.md)。AI 每次只读选中的那一套，把更多空间留给你的材料。在线画廊托管在 GitHub Pages，随主分支的 `gallery/` 目录自动更新。以后还能把同一套模板接入 DeepSeek harness 或 OpenCode 插件。
 
 ## 想让现场演示动起来
 

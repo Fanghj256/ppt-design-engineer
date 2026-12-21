@@ -30,7 +30,7 @@ license: MIT
 | 原生 PPTX | 按 [PowerPoint 工作流](references/powerpoint.md)制作可编辑对象，沿用指定母版 |
 | 两种都要 | 共用事实和页序，为每个交互选定静态画面或拆成连续页 |
 
-请用户打开 `gallery/index.html`，选 **1 个主题 ID**。
+请用户打开[在线模板画廊](https://fanghj256.github.io/ppt-design-engineer/)，或离线打开 `gallery/index.html`，选 **1 个主题 ID**。
 无法看画廊时，在仓库根目录运行以下命令，按材料推荐少量候选。
 
 ```sh

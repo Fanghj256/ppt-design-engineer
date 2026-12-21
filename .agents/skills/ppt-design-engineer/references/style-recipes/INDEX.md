@@ -1,6 +1,6 @@
 # 自定义风格配方索引
 
-HTML 优先从 `gallery/index.html` 选一套可直接使用的代码模板。
+制作 HTML 时，优先从[在线模板画廊](https://fanghj256.github.io/ppt-design-engineer/)选一套可直接使用的代码模板。离线时打开 `gallery/index.html`。
 用 `templates/registry.json` 核对主题 ID，按[模板速查](../template-guide.md)生成样稿。
 下列八份文字配方仅供自定义或非模板工作参考。已有品牌规范、母版或指定参考图时优先遵循。
 按场景挑一份即可，只看对应的预览。无需读完整套配方。
