@@ -1,5 +1,7 @@
 """Offline template contract and optional real-browser checks."""
+import copy
 import json
+from tools.compose_deck import validate_registry
 import os
 import re
 import struct
@@ -67,6 +69,18 @@ class Templates(unittest.TestCase):
             for key in ("ground", "surface", "ink", "muted", "accent", "accentAlt"):
                 self.assertRegex(t["palette"][key], r"^#[0-9a-fA-F]{6}$")
 
+    def test_invalid_registry(self):
+        for group, field, value in [
+            ("chassis", "css", "../outside.css"), ("themes", "css", "C:/outside.css"),
+            ("themes", "preview", "/outside.jpg"), ("themes", "preview", "previews/../x.jpg"),
+            ("themes", "id", "../escape"), ("themes", "mode", "unknown"),
+            ("themes", "palette", {"ink": "#111111;position:absolute"}),
+        ]:
+            data = copy.deepcopy(DATA)
+            data[group][0][field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                validate_registry(data)
+
     def test_css(self):
         for entry in [*DATA["chassis"], *DATA["themes"], {"css": "chassis/_base.css"}]:
             css = read(LIB / entry["css"])
@@ -124,6 +138,37 @@ class Templates(unittest.TestCase):
 
             self.assertEqual(check(0)["errors"], [])
             clean = read(path)
+            wrapper = """
+            <section id="wrapper" class="slide" data-layout="L04">
+              <div style="position:absolute;inset:0;display:flex;align-items:start">Safe title</div>
+              <footer class="slide-footer">Footer</footer>
+            </section>
+            """
+            path.write_text(clean.replace("</deck-stage>", wrapper + "</deck-stage>"), encoding="utf-8")
+            self.assertEqual(check(0)["warnings"], [])
+            cases = """
+            <section data-layout=" ">Missing ID</section>
+            <section id="cover" data-layout="L03" style="opacity:0">Hidden</section>
+            <section id="chart" class="slide" data-layout="L07">
+              <svg style="position:absolute;top:0;left:0;overflow:visible" width="300" height="100">
+                <text x="1950" y="60" id="offscreen">Label</text>
+                <text x="200" y="1040"><tspan id="tiny" font-size="10">Value</tspan></text>
+                <text x="40" y="40" aria-hidden="true" font-size="8" id="dot">•</text>
+              </svg>
+              <footer class="slide-footer">Footer</footer>
+            </section>
+            """
+            path.write_text(clean.replace("</deck-stage>", cases + "</deck-stage>"), encoding="utf-8")
+            report = check(1)
+            warnings = "\n".join(report["warnings"])
+            self.assertIn("Slide 2 step 0: Missing data-layout", warnings)
+            self.assertEqual(warnings.count("unique slide id"), 3)
+            errors = "\n".join(report["errors"])
+            for issue in ("Active slide is invisible", "Outside stage offscreen",
+                          "Tiny text tiny", "Footer collision tiny"):
+                self.assertIn(issue, errors)
+            self.assertNotIn("Tiny text dot", errors)
+
             path.write_text(clean.replace('class="cover-title"', 'class="cover-title" style="width:3000px"'),
                             encoding="utf-8")
             self.assertIn("Overflow", "\n".join(check(1)["errors"]))

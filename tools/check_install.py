@@ -9,6 +9,7 @@ from urllib.parse import unquote
 
 NAME = "ppt-design-engineer"
 REQUIRED = (
+    "references/template-guide.md", "scripts/validate_deck.cjs",
     "SKILL.md", "LICENSE", "agents/openai.yaml", "assets/deck-stage.js",
     "licenses/frontend-slides.txt", "licenses/garden-skills.txt",
     "scripts/check_pptx.py", "references/3d-workflow.md",

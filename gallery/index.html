@@ -21,7 +21,7 @@ input { width:228px }
 .modes { margin-right:auto; gap:4px; flex-wrap:wrap }
 .modes button { background:transparent; border:0 }
 button[aria-pressed=true],#copy { color:white; background:#1c1e23 }
-button:hover { color:#233eea }
+button:not([aria-pressed=true]):not(#copy):hover { color:#233eea }
 #copy:hover { background:#233eea }
 main { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px 24px }
 .card { text-align:left; padding:0; overflow:hidden; border-radius:14px; transition:box-shadow .18s,border-color .18s }
@@ -128,7 +128,7 @@ dialog::backdrop { background:#0b0d13cf }
  data-tags="运动 Sport" data-id="tempo-vermilion" data-name="朱红运动宣言">
  <img src="previews/tempo-vermilion.jpg" alt="Tempo Vermilion 四页预览">
  <span class="info"><span class="title"><small>10</small>朱红运动宣言
- <span class="colors"><i style="background:#F6F4EF"></i><i style="background:#FFFFFF"></i><i style="background:#141414"></i><i style="background:#E54325"></i><i style="background:#141414"></i></span></span>
+ <span class="colors"><i style="background:#F6F4EF"></i><i style="background:#FFFFFF"></i><i style="background:#141414"></i><i style="background:#C83217"></i><i style="background:#141414"></i></span></span>
  <strong>Tempo Vermilion</strong><span class="note">适合赛事发布与训练计划。</span></span>
 </button>
 <button class="card" data-mode="light" data-family="retro-pixel"

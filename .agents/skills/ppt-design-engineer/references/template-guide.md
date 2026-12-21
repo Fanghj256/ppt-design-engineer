@@ -49,7 +49,8 @@ python tools/compose_deck.py --theme <id> --init <output_dir>
 
 ## 每页选一个槽位
 
-在 `deck-stage` 内使用 `<section class="slide" data-layout="L01">`，每页单独闭合。
+在 `deck-stage` 内使用 `<section class="slide" data-layout="L01" id="cover">`，每页单独闭合。
+每个直属 `<section>` 必须有非空、全稿唯一且稳定的 `id`。缺失或重复会让 `deck-editor.js` 停用整稿编辑器。调整页序时保留原 ID，方便恢复到上次放映的页面。
 按下表换编号和子元素。通用标题区用 `.slide-head`，可选页脚 `.slide-footer` 直接放在页内。
 
 | 编号 | 何时选 | 类名与结构 |
@@ -70,7 +71,7 @@ python tools/compose_deck.py --theme <id> --init <output_dir>
 下面是一页 L04。替换图片和说明，默认框有衬底和内边距，`contain` 保留完整界面。
 
 ```html
-<section class="slide" data-layout="L04">
+<section class="slide" data-layout="L04" id="order-detail">
   <h2 class="slide-head">从订单页查看账单明细</h2>
   <div class="stage-media">
     <figure class="shot-frame">

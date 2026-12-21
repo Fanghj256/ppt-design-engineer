@@ -11,6 +11,7 @@
 .slide[data-layout="L08"] .compare-col { justify-content: flex-start; border-top: 8px solid; }
 .slide[data-layout="L09"] .step-item { background: none; padding: 0 30px; border-left: 2px solid; }
 .slide[data-layout="L10"] .closing-title { border-bottom: 4px solid; padding-bottom: 38px; }
+.slide .kpi-item:first-child .kpi-val { color: var(--signal, var(--accent)); }
 .slide .kpi-val { font-size: 148px; }
 .slide .step-item::before { font: 800 164px/1 var(--font-display); color: var(--signal,var(--accent)); }
 .slide .sec-num { font-size: 300px; }

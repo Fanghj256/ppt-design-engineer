@@ -43,8 +43,5 @@
   --signal: var(--accent);
 }
 .slide .kpi-item:first-child {
-  border-color: var(--accent);
-}
-.slide .kpi-item:first-child .kpi-val {
-  color: var(--accent);
+  border-color: var(--signal, var(--accent));
 }

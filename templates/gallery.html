@@ -21,7 +21,7 @@ input { width:228px }
 .modes { margin-right:auto; gap:4px; flex-wrap:wrap }
 .modes button { background:transparent; border:0 }
 button[aria-pressed=true],#copy { color:white; background:#1c1e23 }
-button:hover { color:#233eea }
+button:not([aria-pressed=true]):not(#copy):hover { color:#233eea }
 #copy:hover { background:#233eea }
 main { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px 24px }
 .card { text-align:left; padding:0; overflow:hidden; border-radius:14px; transition:box-shadow .18s,border-color .18s }
@@ -48,7 +48,7 @@ dialog::backdrop { background:#0b0d13cf }
 }
 </style>
 <header><b>PPT Design Engineer</b><span>v0.4　/　MIT</span></header>
-<h1>演示模板库 <em id="count" aria-live="polite">12</em></h1>
+<h1>演示模板库 <em id="count" aria-live="polite"><!-- count --></em></h1>
 <p>选择主题，放大查看四页示例。复制提示词后，和你的材料一起发给助手。</p>
 <nav aria-label="筛选">
   <div class="modes">

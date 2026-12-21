@@ -1,4 +1,7 @@
+import json
 import re
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path, PurePosixPath
@@ -15,7 +18,17 @@ class PackageTest(unittest.TestCase):
             package(dest)
             with ZipFile(dest / "ppt-design-engineer.zip") as archive:
                 archive.extractall(dest)
-            self.assertEqual(check_install(dest / SKILL.name), [])
+            installed = dest / SKILL.name
+            self.assertEqual(check_install(installed), [])
+            templates = installed / "templates"
+            data = json.loads((templates / "registry.json").read_text(encoding="utf-8"))
+            self.assertEqual((len(data["chassis"]), len(data["themes"])), (6, 12))
+            for entry in data["chassis"] + data["themes"]:
+                self.assertEqual((templates / entry["css"]).read_bytes(),
+                                 (ROOT / "templates" / entry["css"]).read_bytes())
+            subprocess.run([sys.executable, installed / "tools/compose_deck.py",
+                            "--theme", "swiss-ikb", "--init", dest / "demo"], check=True)
+            self.assertTrue((dest / "demo/index.html").is_file())
             self.assertTrue(any("多套" in msg for msg in check_install(dest)))
 
     def test_self_contained_skill(self):
@@ -26,7 +39,9 @@ class PackageTest(unittest.TestCase):
                 for path in ["LICENSE", "SKILL.md", "assets/deck-stage.js",
                              "assets/deck-editor.js", "references/editor.md",
                              "references/pptx-export.md", "scripts/export_capture.cjs",
-                             "scripts/export_pptx.py",
+                             "scripts/export_pptx.py", "references/template-guide.md",
+                             "scripts/validate_deck.cjs", "templates/skeleton.html",
+                             "templates/registry.json", "templates/chassis/_base.css",
                              "licenses/garden-skills.txt", "licenses/frontend-slides.txt",
                              "scripts/check_pptx.py"]:
                     self.assertIn(f"{SKILL.name}/{path}", files)

@@ -10,7 +10,7 @@
   --accent-ink: #0B0B0D;
   --border: #FF3B9A;
   --font-body: var(--sans);
-  --font-display: var(--font-mono), var(--sans);
+  --font-display: "JetBrains Mono", Consolas, var(--sans);
   --signal: var(--accent);
 }
 

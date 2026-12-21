@@ -7,9 +7,8 @@ from html import escape
 from pathlib import Path
 
 from PIL import Image, ImageDraw
-from compose_deck import ROOT, SKILL, bundle, init, read, registry
+from compose_deck import GALLERY, ROOT, SKILL, asset, bundle, init, read, registry, validate_registry
 
-GALLERY = ROOT / "gallery"
 VALIDATOR = SKILL / "scripts/validate_deck.cjs"
 
 # Fictional studies. Each chart shows three successive observations of one rate.
@@ -168,7 +167,7 @@ def showcase(t):
     return f"""
 <section class="slide" data-layout="L01" id="cover">
   <p class="cover-kicker">{series}</p><h1 class="cover-title">{title}</h1>
-  <p class="cover-sub">{sub}</p><p class="cover-meta">VOL. {t['code']}　 /　 示例研究</p>
+  <p class="cover-sub">{sub}</p><p class="cover-meta">VOL. {escape(t['code'])}　 /　 示例研究</p>
   <div class="cover-media">{artwork(t)}</div>
 </section>
 <section class="slide{alt}" data-layout="L03" id="finding">
@@ -189,22 +188,25 @@ def showcase(t):
 </section>"""
 
 def gallery(data):
+    validate_registry(data)
     cards = []
     options = []
     for c in data["chassis"]:
-        options.append(f'<option value="{c["id"]}">{escape(c["name"])} · {escape(c["nameEn"])}</option>')
+        options.append(f'<option value="{escape(c["id"])}">{escape(c["name"])} · {escape(c["nameEn"])}</option>')
     for t in data["themes"]:
-        colors = "".join(f'<i style="background:{t["palette"][k]}"></i>'
+        colors = "".join(f'<i style="background:{escape(t["palette"][k])}"></i>'
                          for k in ("ground", "surface", "ink", "accent", "accentAlt"))
-        cards.append(f"""<button class="card" data-mode="{t['mode']}" data-family="{t['chassis']}"
- data-tags="{escape(' '.join(t['tags']))}" data-id="{t['id']}" data-name="{escape(t['name'])}">
- <img src="{t['preview']}" alt="{escape(t['nameEn'])} 四页预览">
- <span class="info"><span class="title"><small>{t['code']}</small>{escape(t['name'])}
+        cards.append(f"""<button class="card" data-mode="{escape(t['mode'])}" data-family="{escape(t['chassis'])}"
+ data-tags="{escape(' '.join(t['tags']))}" data-id="{escape(t['id'])}" data-name="{escape(t['name'])}">
+ <img src="{escape(t['preview'])}" alt="{escape(t['nameEn'])} 四页预览">
+ <span class="info"><span class="title"><small>{escape(t['code'])}</small>{escape(t['name'])}
  <span class="colors">{colors}</span></span>
  <strong>{escape(t['nameEn'])}</strong><span class="note">{escape(t['bestFor'])}</span></span>
 </button>""")
-    return read(ROOT / "templates/gallery.html").replace("<!-- families -->", "".join(options)).replace(
-        "<!-- cards -->", "\n".join(cards))
+    return (read(ROOT / "templates/gallery.html")
+            .replace("<!-- count -->", str(len(data["themes"])))
+            .replace("<!-- families -->", "".join(options))
+            .replace("<!-- cards -->", "\n".join(cards)))
 
 
 def montage(folder, target):
@@ -240,7 +242,7 @@ const { pathToFileURL } = require("node:url");
     if (!ids.length) {
       const page = await browser.newPage({viewport:{width:1440,height:900}});
       await page.goto(pathToFileURL(gallery).href);
-      await page.screenshot({path:screenshot,fullPage:true});
+      await page.screenshot({path:screenshot});
     }
   } finally {
     await browser.close();
@@ -268,7 +270,7 @@ def main():
         command = ["node", "-e", RENDER, VALIDATOR, tmp, index, args.screenshot]
         subprocess.run([*command, *(t["id"] for t in data["themes"])], check=True)
         for theme in data["themes"]:
-            target = GALLERY / theme["preview"]
+            target = asset(GALLERY, theme["preview"])
             montage(Path(tmp) / theme["id"], target)
             print(target, target.stat().st_size)
         index.write_text(gallery(data), encoding="utf-8")

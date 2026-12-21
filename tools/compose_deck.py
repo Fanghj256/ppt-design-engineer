@@ -1,26 +1,56 @@
 """Bundle one offline template. Requires only Python's standard library."""
 import argparse
 import json
+import re
 import shutil
 from pathlib import Path
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "templates"
-SKILL = ROOT / ".agents/skills/ppt-design-engineer"
+SKILL = ROOT if (ROOT / "SKILL.md").is_file() else ROOT / ".agents/skills/ppt-design-engineer"
+GALLERY = ROOT / "gallery"
 
 
 def read(path):
     return path.read_text(encoding="utf-8")
 
 
+def asset(root, relative):
+    # Registry paths are portable URLs as well as local filenames.
+    if not re.fullmatch(r"(?:[a-z0-9_-]+/)+[a-z0-9_-]+[.](?:css|jpg)", relative):
+        raise ValueError(f"Invalid asset path: {relative}")
+    path = root / relative
+    for part in (path, *path.parents):
+        if part.is_symlink() or getattr(part, "is_junction", lambda: False)():
+            raise ValueError(f"Linked asset path: {part}")
+        if part == root:
+            break
+    return path
+
+
+def validate_registry(data):
+    for entry in [*data["chassis"], *data["themes"]]:
+        if not re.fullmatch(r"[a-z0-9-]+", entry["id"]):
+            raise ValueError("Invalid registry id")
+        asset(LIB, entry["css"])
+    for theme in data["themes"]:
+        asset(GALLERY, theme["preview"])
+        if theme["mode"] not in ("light", "dark", "mixed"):
+            raise ValueError("Invalid theme mode")
+        if not all(re.fullmatch(r"#[0-9a-fA-F]{6}", color) for color in theme["palette"].values()):
+            raise ValueError("Invalid palette color")
+
+
 def registry():
-    return json.loads(read(LIB / "registry.json"))
+    data = json.loads(read(LIB / "registry.json"))
+    validate_registry(data)
+    return data
 
 
 def bundle(data, theme):
     family = next(c for c in data["chassis"] if c["id"] == theme["chassis"])
-    return "\n".join(read(LIB / file) for file in
+    return "\n".join(read(asset(LIB, file)) for file in
                      ("chassis/_base.css", family["css"], theme["css"]))
 
 

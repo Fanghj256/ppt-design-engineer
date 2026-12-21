@@ -10,7 +10,7 @@
   --accent-ink: #111111;
   --border: #111111;
   --font-body: var(--sans);
-  --font-display: var(--font-mono), var(--sans);
+  --font-display: "JetBrains Mono", Consolas, var(--sans);
   --signal: #111111;
 }
 
@@ -44,6 +44,7 @@
 }
 .slide .is-browser::before {
   background: #FFD23F;
+  color: #111111;
 }
 .slide .step-item:nth-child(2)::before {
   background: #F04438;

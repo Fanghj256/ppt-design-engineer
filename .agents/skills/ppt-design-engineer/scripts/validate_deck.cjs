@@ -32,15 +32,21 @@ async function inspect({ index, step }) {
   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
   const errors = [], warnings = [];
-  if (!step && slide.matches(".slide:not([data-layout]), .slide[data-layout='']"))
+  if (!step && !slide.dataset.layout?.trim())
     warnings.push("Missing data-layout");
+  if (!step && document.querySelector("[data-deck-editor]") &&
+      (!slide.id.trim() || [...stage.querySelectorAll(":scope > section")]
+        .some(other => other !== slide && other.id === slide.id)))
+    warnings.push("Editor requires a unique slide id");
   for (const img of images)
     if (!img.complete || !img.naturalWidth) errors.push("Broken image " + img.src);
   const visible = el => el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  if (!visible(slide)) errors.push("Active slide is invisible");
   const footer = slide.querySelector(".slide-footer");
   const safe = footer && visible(footer) && footer.getBoundingClientRect();
   for (const el of [slide, ...slide.querySelectorAll("*")]) {
-    if (!visible(el) || el.closest("svg *")) continue;
+    const svgText = el.matches("svg text, svg tspan");
+    if (!visible(el) || (el.matches("svg *") && !svgText)) continue;
     const label = el.id || el.getAttribute("class") || el.localName;
     const box = el.getBoundingClientRect();
     if (el.clientWidth && el.clientHeight &&
@@ -54,13 +60,22 @@ async function inspect({ index, step }) {
       range.selectNodeContents(node);
       rects.push(...range.getClientRects());
     }
-    if (rects.length && parseFloat(getComputedStyle(el).fontSize) < 14)
+    const decorative = svgText && el.closest('[aria-hidden="true"]') && !/[\p{L}\p{N}]/u.test(el.textContent);
+    if (!decorative && rects.length && parseFloat(getComputedStyle(el).fontSize) < 14)
       errors.push("Tiny text " + label);
-    if (rects.length || el.matches("img,svg,video,canvas,iframe")) rects.push(box);
-    if (rects.some(r => r.left < -2 || r.top < -2 || r.right > 1922 || r.bottom > 1082))
+    const media = el.matches("img,svg,video,canvas,iframe");
+    const style = getComputedStyle(el);
+    const paintedLeaf = !el.childElementCount && (style.backgroundColor !== "rgba(0, 0, 0, 0)" ||
+      style.backgroundImage !== "none" || ["Top","Right","Bottom","Left"].some(side =>
+        parseFloat(style["border" + side + "Width"]) > 0));
+    if (media || svgText || paintedLeaf) rects.push(box);
+    // A wide text container can leave the stage even when its glyphs fit.
+    // Its unused space does not, however, obscure a footer.
+    const bounds = rects.length ? [...rects, box] : rects;
+    if (bounds.some(r => r.left < -2 || r.top < -2 || r.right > 1922 || r.bottom > 1082))
       errors.push("Outside stage " + label);
-    if (safe && !footer.contains(el) && !el.contains(footer) &&
-        [box, ...rects].some(r => r.width && r.height && r.left < safe.right &&
+    if (safe && !footer.contains(el) &&
+        rects.some(r => r.width && r.height && r.left < safe.right &&
           r.right > safe.left && r.bottom > safe.top && r.top < safe.bottom))
       errors.push("Footer collision " + label);
   }

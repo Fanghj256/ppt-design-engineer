@@ -45,6 +45,7 @@ deck-stage:not(:defined) { visibility: hidden; }
   --accent: #222; --accent-ink: white;
 }
 .slide.is-accent {
+  --signal: var(--ink);
   --bg: var(--accent); --ink: var(--accent-ink); --ink-muted: var(--ink);
   --surface: color-mix(in srgb, var(--bg), var(--ink) 8%);
   --surface-2: color-mix(in srgb, var(--bg), var(--ink) 16%);
@@ -79,7 +80,7 @@ deck-stage:not(:defined) { visibility: hidden; }
   letter-spacing: .09em;
   color: var(--signal, var(--accent));
 }
-.slide:is(.is-accent,.is-dark,.is-light) { --signal: var(--ink); }
+.slide:is(.is-dark,.is-light) { --signal: var(--ink); }
 .cover-meta, .shot-caption, .quote-attr { font-size: 24px; color: var(--ink-muted); }
 .slide:is([data-layout="L01"],[data-layout="L02"],[data-layout="L06"],[data-layout="L10"]) { justify-content: center; }
 .slide .cover-title { font-size: 144px; }

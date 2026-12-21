@@ -1,5 +1,5 @@
 :root { --grid-gap: 24px; --pad-x: 78px; --font-display: Impact, "Arial Black", var(--sans); }
-.slide[data-layout="L01"] .cover-title { font-size: 172px; font-weight: 950; -webkit-text-stroke: 3px; }
+.slide[data-layout="L01"] .cover-title { font-size: 172px; font-weight: 900; }
 .slide[data-layout="L02"] .sec-num { font-size: 320px; }
 .slide[data-layout="L03"] .split-grid { gap: 38px; }
 .slide[data-layout="L04"] .slide-head { border-bottom: 3px solid; padding-bottom: 20px; }
