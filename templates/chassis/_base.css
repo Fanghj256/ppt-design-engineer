@@ -140,6 +140,7 @@ deck-stage:not(:defined) { visibility: hidden; }
   color: var(--ink);
   font: 20px/1.3 var(--font-mono);
 }
+.slide.is-accent .shot-frame.is-browser::before { background: var(--bg); color: var(--ink); }
 .shot-frame.is-doc { padding: 48px; gap: 14px; }
 .is-doc > :is(img,svg) { background: white; box-shadow: 0 6px 24px #0002; }
 .shot-frame.is-photo { padding: 0; border: none; }

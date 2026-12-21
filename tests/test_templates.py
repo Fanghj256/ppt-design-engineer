@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,6 +89,8 @@ class Templates(unittest.TestCase):
                 validate_registry(data)
 
     def test_css(self):
+        self.assertIn(".slide.is-accent .shot-frame.is-browser::before { background: var(--bg); color: var(--ink); }",
+                      read(LIB / "chassis/_base.css"))
         self.assertEqual({p.name for p in (LIB / "themes").glob("*.css")},
                          {f"{t['id']}.css" for t in DATA["themes"]})
         for entry in [*DATA["chassis"], *DATA["themes"], {"css": "chassis/_base.css"}]:
@@ -105,6 +108,63 @@ class Templates(unittest.TestCase):
             if entry["css"].startswith("chassis/"):
                 for layout in LAYOUTS:
                     self.assertIn(f'[data-layout="{layout}"]', css)
+
+    @unittest.skipUnless(os.getenv("PPTX_EXPORT_CHANNEL"), "Set PPTX_EXPORT_CHANNEL for Chrome/Edge")
+    def test_accent_browser_header_contrast(self):
+        script = """
+        const { launch } = require(process.argv[1]);
+        const styles = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+        (async () => {
+          const browser = await launch();
+          try {
+            const page = await browser.newPage();
+            await page.setContent('<style></style><section class="slide is-accent" data-layout="L03">' +
+              '<div class="shot-frame is-browser" data-bar="Sample"></div></section>');
+            const results = await page.evaluate(styles => {
+              const sheet = document.querySelector("style");
+              const frame = document.querySelector(".shot-frame");
+              return styles.map(css => {
+                sheet.textContent = css;
+                const header = getComputedStyle(frame, "::before");
+                const slide = getComputedStyle(frame.parentElement);
+                return [header.color, header.backgroundColor, slide.color, slide.backgroundColor];
+              });
+            }, styles);
+            console.log(JSON.stringify(results));
+          } finally { await browser.close(); }
+        })();
+        """
+        styles = [bundle(DATA, theme) for theme in DATA["themes"]]
+        colors = json.loads(subprocess.check_output(["node", "-e", script, VALIDATE],
+                                                   input=json.dumps(styles).encode()))
+
+        def luminance(rgb):
+            self.assertRegex(rgb, r"^rgb\(\d+, \d+, \d+\)$")
+            channels = [int(n) / 255 for n in re.findall(r"\d+", rgb)]
+            r, g, b = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in channels]
+            return .2126*r + .7152*g + .0722*b
+
+        self.assertEqual(len(colors), 48)
+        for theme, (fg, bg, ink, ground) in zip(DATA["themes"], colors):
+            with self.subTest(theme=theme["id"]):
+                self.assertEqual((fg, bg), (ink, ground))
+                dark, light = sorted(map(luminance, (fg, bg)))
+                self.assertGreaterEqual((light + .05) / (dark + .05), 4.5)
+
+    def test_showcase_escapes_text(self):
+        raw, safe = '<b>"A&B"</b>', '&lt;b&gt;&quot;A&amp;B&quot;&lt;/b&gt;'
+        for theme in DATA["themes"]:
+            study = dict(STUDIES[theme["id"]])
+            study["study"] = [raw, raw, raw, raw + "，后", raw, raw, [30, 50, 70], raw, raw + "|" + raw]
+            if study.get("comparison"):
+                study["comparison"] = [raw] * 4
+            with self.subTest(theme=theme["id"]), patch.dict(STUDIES, {theme["id"]: study}):
+                html = showcase(theme)
+                self.assertNotIn(raw, html)
+                self.assertIn(f'<h2>{safe}<br>后</h2>', html)
+                self.assertIn(f'data-bar="{safe}　 /　 {safe}"', html)
+                self.assertIn(f'aria-label="{safe}"', html)
+                self.assertIn(f'<h3>{safe}</h3><p>{safe}</p>', html)
 
     def test_gallery(self):
         html = read(GALLERY / "index.html")

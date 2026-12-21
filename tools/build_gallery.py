@@ -323,6 +323,9 @@ def artwork(theme):
 
 
 def chart(theme, metric, values):
+    metric = escape(metric)
+    if not all(isinstance(v, (int, float)) and 0 <= v <= 100 for v in values):
+        raise ValueError("Expected numeric percentages")
     if theme["chassis"] in ("dark-instrument", "editorial-magazine"):
         points = [(100+i*310, 520-v*4) for i, v in enumerate(values)]
         path = " ".join(f"{x},{y}" for x, y in points)
@@ -360,9 +363,11 @@ def chart(theme, metric, values):
 def showcase(t):
     study = STUDIES[t["id"]]
     series, title, sub, finding, copy, metric, values, action, *steps = study["study"]
+    graphic = chart(t, metric, values)
+    series, title, sub, finding, copy, metric, action = map(escape, (series, title, sub, finding, copy, metric, action))
     alt = " is-dark" if t["mode"] == "mixed" else ""
-    items = "".join(f'<div class="step-item"><h3>{verb}</h3><p>{detail}</p></div>'
-                    for verb, detail in (s.split("|") for s in steps))
+    items = "".join(f'<div class="step-item"><h3>{escape(verb)}</h3><p>{escape(detail)}</p></div>'
+                    for verb, detail in (s.split("|", 1) for s in steps))
     bars = "".join(f'<div class="bar-row"><span>第 {i} 轮</span><i style="--value:{v}%"></i>'
                    f'<b>{v}%</b></div>' for i, v in enumerate(values, 1))
     kpis = "".join(f'<div class="kpi-item"><b class="kpi-val">{v}</b><span class="kpi-label">{label}</span></div>'
@@ -370,7 +375,7 @@ def showcase(t):
                                     (f"+{values[-1]-values[0]}", "提升百分点")])
     layout, guide = "L09", f'<div class="step-track">{items}</div>'
     if study.get("comparison"):
-        left, before, right, after = study["comparison"]
+        left, before, right, after = map(escape, study["comparison"])
         layout, action = "L08", f"{left}与{right}"
         guide = f"""<div class="compare-grid">
           <div class="compare-col"><p class="eyebrow">A / 01</p><h3>{left}</h3><p>{before}</p></div>
@@ -386,7 +391,7 @@ def showcase(t):
   <div class="split-grid">
     <div class="split-copy"><p class="eyebrow">01 / OBSERVATION</p><h2>{finding.replace("，", "<br>")}</h2><p>{copy}</p></div>
     <figure class="split-media"><div class="shot-frame is-browser" data-bar="{series}　 /　 {metric}">
-      {chart(t, metric, values)}</div><figcaption class="shot-caption">{metric}　 /　 模拟数据</figcaption></figure>
+      {graphic}</div><figcaption class="shot-caption">{metric}　 /　 模拟数据</figcaption></figure>
   </div>
 </section>
 <section class="slide" data-layout="L07" id="metrics">
