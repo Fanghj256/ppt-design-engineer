@@ -10,7 +10,7 @@
   --accent-ink: #FFFFFF;
   --border: color-mix(in srgb, var(--bg), var(--ink) 16%);
   --font-body: var(--sans);
-  --font-display: Georgia, "Noto Serif SC", "Songti SC", var(--sans);
+  --font-display: var(--serif);
   --signal: #674079;
   --radius: 36px;
 }

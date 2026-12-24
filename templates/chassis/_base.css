@@ -1,7 +1,7 @@
 /* MIT · 1920 × 1080. deck-stage owns scaling and navigation. */
 :root {
   --sans: "Segoe UI Variable", "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --serif: Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, Cambria, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", Consolas, monospace;
   --font-display: var(--sans);
   --font-body: var(--sans);
@@ -32,6 +32,7 @@ deck-stage:not(:defined) { visibility: hidden; }
   background: var(--bg);
   color: var(--ink);
   font: 34px/1.55 var(--font-body);
+  font-variant-numeric: lining-nums tabular-nums;
   overflow-wrap: anywhere;
 }
 .slide.is-dark {
