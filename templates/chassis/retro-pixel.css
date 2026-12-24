@@ -1,8 +1,8 @@
 :root { --grid-gap: 44px; --shadow: 10px 10px 0 var(--border); }
 .slide[data-layout="L01"] .cover-media { padding: 28px; border: 2px solid; box-shadow: var(--shadow); background: var(--surface); }
 .slide[data-layout="L02"] .sec-num { font-family: var(--font-mono); }
-.slide[data-layout="L03"] .shot-frame { border: 2px solid var(--border); }
-.slide[data-layout="L04"] .stage-media { padding: 24px; border: 2px solid; }
+.slide[data-layout="L03"] .shot-frame:not(.is-photo) { border: 2px solid var(--border); }
+.slide[data-layout="L04"] .shot-frame:not(.is-photo) { border: 2px solid var(--border); }
 .slide[data-layout="L05"] .shot-caption { font-family: var(--font-mono); }
 .slide[data-layout="L06"] .quote-text { background: var(--surface); padding: 56px; box-shadow: var(--shadow); }
 .slide[data-layout="L07"] .kpi-item { border: 2px solid var(--border); box-shadow: var(--shadow); }

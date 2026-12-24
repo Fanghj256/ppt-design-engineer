@@ -57,5 +57,5 @@
                     linear-gradient(rgb(27 79 216 / 5%) 1px, transparent 1px);
   background-size: 48px 48px;
 }
-.slide .shot-frame { border: 3px solid var(--ink); }
+.slide .shot-frame:not(.is-photo) { border: 3px solid var(--ink); }
 .slide .cover-kicker { font-family: var(--font-mono); }

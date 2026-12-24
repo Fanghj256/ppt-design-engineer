@@ -144,7 +144,7 @@ deck-stage:not(:defined) { visibility: hidden; }
 .slide.is-accent .shot-frame.is-browser::before { background: var(--bg); color: var(--ink); }
 .shot-frame.is-doc { padding: 48px; gap: 14px; }
 .is-doc > :is(img,svg) { background: white; box-shadow: 0 6px 24px #0002; }
-.shot-frame.is-photo { padding: 0; border: none; }
+.shot-frame.is-photo { padding: 0; background: none; border: none; outline: none; box-shadow: none; }
 .shot-frame.is-photo img { object-fit: cover; object-position: var(--focus,center); }
 [data-layout="L06"] .quote-text { font-size: 106px; max-width: 22em; }
 [data-layout="L07"] .kpi-row { align-items: stretch; }

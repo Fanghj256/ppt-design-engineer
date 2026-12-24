@@ -48,6 +48,6 @@
   border-top-color: var(--accent);
 }
 
-.slide .shot-frame {
+.slide .shot-frame:not(.is-photo) {
   border-left: 3px solid var(--accent);
 }

@@ -152,6 +152,102 @@ class Templates(unittest.TestCase):
                 dark, light = sorted(map(luminance, (fg, bg)))
                 self.assertGreaterEqual((light + .05) / (dark + .05), 4.5)
 
+    @unittest.skipUnless(os.getenv("PPTX_EXPORT_CHANNEL"), "Set PPTX_EXPORT_CHANNEL for Chrome/Edge")
+    def test_image_frame_contracts(self):
+        script = """
+        const { launch } = require(process.argv[1]);
+        const styles = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+        (async () => {
+          const browser = await launch();
+          try {
+            const page = await browser.newPage();
+            await page.setContent(
+              '<style></style>' +
+              '<section class="slide" data-layout="L03">' +
+                '<div class="shot-frame is-photo"></div>' +
+                '<div class="shot-frame is-browser" data-bar="Sample">' +
+                  '<svg viewBox="0 0 20 10"><rect width="5" height="5" fill="#112233"/><rect x="6" width="5" height="5" fill="#112233"/></svg>' +
+                '</div>' +
+              '</section>' +
+              '<section class="slide" data-layout="L04"><figure class="stage-media">' +
+                '<div class="shot-frame is-photo"></div>' +
+                '<div class="shot-frame is-browser" data-bar="Stage"></div>' +
+              '</figure></section>' +
+              '<section class="slide" data-layout="L05"><div class="media-grid cols-3">' +
+                '<figure class="media-card"><div class="shot-frame is-photo"></div></figure>' +
+                '<figure class="media-card"><div class="shot-frame is-browser" data-bar="Card"></div></figure>' +
+                '<figure class="media-card"><div class="shot-frame is-doc"></div></figure>' +
+              '</div></section>'
+            );
+            const results = await page.evaluate(styles => {
+              const sheet = document.querySelector("style");
+              const photos = [...document.querySelectorAll(".shot-frame.is-photo")];
+              const browsers = [...document.querySelectorAll(".shot-frame.is-browser")];
+              const secondRect = browsers[0].querySelector("rect:nth-of-type(2)");
+              const stage = document.querySelector('[data-layout="L04"] .stage-media');
+              const cards = [...document.querySelectorAll('[data-layout="L05"] .media-card')];
+              const box = el => {
+                const s = getComputedStyle(el);
+                return {
+                  bg: s.backgroundColor,
+                  bgImage: s.backgroundImage,
+                  outline: s.outlineStyle,
+                  shadow: s.boxShadow,
+                  pad: [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft],
+                  border: [s.borderTopWidth, s.borderRightWidth, s.borderBottomWidth, s.borderLeftWidth],
+                  borderStyles: [s.borderTopStyle, s.borderRightStyle, s.borderBottomStyle, s.borderLeftStyle],
+                };
+              };
+              return styles.map(css => {
+                sheet.textContent = css;
+                return {
+                  photos: photos.map(box),
+                  stage: box(stage),
+                  cards: cards.map(box),
+                  browsers: browsers.map(box),
+                  rectFill: getComputedStyle(secondRect).fill,
+                };
+              });
+            }, styles);
+            console.log(JSON.stringify(results));
+          } finally { await browser.close(); }
+        })();
+        """
+        styles = [bundle(DATA, theme) for theme in DATA["themes"]]
+        results = json.loads(subprocess.check_output(["node", "-e", script, VALIDATE],
+                                                     input=json.dumps(styles).encode()))
+        self.assertEqual(len(results), 48)
+        zero = ["0px", "0px", "0px", "0px"]
+        for theme, res in zip(DATA["themes"], results):
+            with self.subTest(theme=theme["id"]):
+                for photo in res["photos"]:
+                    self.assertEqual(photo["pad"], zero)
+                    self.assertEqual(photo["border"], zero)
+                    self.assertEqual(photo["bg"], "rgba(0, 0, 0, 0)")
+                    self.assertEqual(photo["bgImage"], "none")
+                    self.assertEqual(photo["outline"], "none")
+                    self.assertEqual(photo["shadow"], "none")
+                self.assertEqual(res["stage"]["border"], zero)
+                self.assertEqual(res["stage"]["bg"], "rgba(0, 0, 0, 0)")
+                self.assertEqual(res["stage"]["bgImage"], "none")
+                self.assertEqual(res["stage"]["shadow"], "none")
+                self.assertEqual(res["stage"]["pad"],
+                                 ["16px", "16px", "16px", "16px"] if theme["chassis"] == "modern-product" else zero)
+                for card in res["cards"]:
+                    self.assertEqual(card["bg"], "rgba(0, 0, 0, 0)")
+                    self.assertEqual(card["bgImage"], "none")
+                    self.assertEqual(card["shadow"], "none")
+                    if theme["chassis"] == "swiss-grid":
+                        self.assertEqual(card["border"][1:], ["0px", "0px", "0px"])
+                        self.assertEqual(card["pad"][1:], ["0px", "0px", "0px"])
+                    else:
+                        self.assertEqual(card["border"], zero)
+                        self.assertEqual(card["pad"], zero)
+                for frame in res["browsers"]:
+                    self.assertNotIn("0px", frame["border"])
+                    self.assertNotIn("none", frame["borderStyles"])
+                self.assertEqual(res["rectFill"], "rgb(17, 34, 51)")
+
     def test_showcase_escapes_text(self):
         raw, safe = '<b>"A&B"</b>', '&lt;b&gt;&quot;A&amp;B&quot;&lt;/b&gt;'
         for theme in DATA["themes"]:

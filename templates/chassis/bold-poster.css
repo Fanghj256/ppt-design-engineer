@@ -3,7 +3,7 @@
 .slide[data-layout="L02"] .sec-num { font-size: 320px; }
 .slide[data-layout="L03"] .split-grid { gap: 38px; }
 .slide[data-layout="L04"] .slide-head { border-bottom: 3px solid; padding-bottom: 20px; }
-.slide[data-layout="L05"] .media-card { border: 3px solid; }
+.slide[data-layout="L05"] .shot-frame:not(.is-photo) { border: 3px solid; }
 .slide[data-layout="L06"] .quote-text { font-size: 145px; }
 .slide[data-layout="L07"] .kpi-item { border: 3px solid; }
 .slide[data-layout="L08"] .compare-col { border: 3px solid; }

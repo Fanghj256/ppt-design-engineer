@@ -55,6 +55,6 @@
 
 .slide .cover-title, .slide .split-copy h2 { font-weight: 400; }
 .slide .cover-kicker { letter-spacing: .22em; }
-.slide .shot-frame { outline: 1px solid var(--signal); outline-offset: 9px; }
+.slide .shot-frame:not(.is-photo) { outline: 1px solid var(--signal); outline-offset: 9px; }
 .slide .shot-caption { padding-top: 12px; }
 .slide .kpi-val { font-weight: 400; }

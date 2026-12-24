@@ -55,5 +55,5 @@
 .slide .cover-title { font-style: italic; }
 .slide .cover-kicker { letter-spacing: .14em; border-bottom: 5px double; }
 .slide .kpi-val { color: var(--signal); }
-.slide .shot-frame { border: 2px solid var(--border); }
+.slide .shot-frame:not(.is-photo) { border: 2px solid var(--border); }
 .slide[data-layout="L07"] .kpi-item { border-color: var(--signal); }

@@ -34,7 +34,7 @@
   line-height: 1.45;
 }
 
-.slide[data-layout] :is(.step-item,.kpi-item,.compare-col,.media-card,.shot-frame) {
+.slide[data-layout] :is(.step-item,.kpi-item,.compare-col,.shot-frame:not(.is-photo)) {
   border: 2.5px solid #121417;
 }
 .slide[data-layout] .slide-head {

@@ -53,7 +53,7 @@
 }
 
 .slide .bar-row > i { height: 6px; }
-.slide .shot-frame { border: none; background: var(--bg); }
+.slide .shot-frame:not(.is-browser, .is-photo) { border: none; background: var(--bg); }
 .slide .kpi-label, .slide .bar-row b { font-family: var(--font-mono); }
 .slide[data-layout="L07"] .kpi-item { border-top: 1px solid var(--border); }
 .slide .cover-title { font-weight: 500; }

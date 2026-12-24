@@ -48,9 +48,6 @@
 .slide .bar-row:nth-child(even) > i {
   --signal: #D94E14;
 }
-.slide .shot-frame rect:nth-of-type(2) {
-  fill: #D94E14;
-}
 
 .slide.is-accent {
   --surface: var(--bg);

@@ -56,4 +56,4 @@
 .slide .cover-kicker { border-bottom: 4px double var(--accent-alt); }
 .slide .cover-title { font-weight: 600; }
 .slide .kpi-val { color: var(--signal); font-style: italic; }
-.slide .shot-frame { border: 1px solid var(--accent-alt); }
+.slide .shot-frame:not(.is-photo) { border: 1px solid var(--accent-alt); }
